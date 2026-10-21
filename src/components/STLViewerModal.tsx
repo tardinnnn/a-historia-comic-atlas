@@ -38,11 +38,11 @@ function Viewer({ artifact, onClose }: { artifact: Artifact; onClose: () => void
       const { width: w, height: h } = c;
       ctx.clearRect(0, 0, w, h);
       const cy = Math.cos(r.y), sy = Math.sin(r.y), cx = Math.cos(r.x), sx = Math.sin(r.x);
-      const proj = (p: number[]) => {
+      const proj = (p: [number, number, number]): [number, number] => {
         const x = p[0], y = p[1] - 0.9, z = p[2];
         const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
         const y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
-        const s = 240 / (z2 + 4);
+        const s = 520 / (z2 + 4);
         return [w / 2 + x1 * s, h / 2 - y2 * s];
       };
       ctx.strokeStyle = color;
@@ -50,7 +50,7 @@ function Viewer({ artifact, onClose }: { artifact: Artifact; onClose: () => void
       ctx.lineWidth = 0.7;
       ctx.beginPath();
       for (const t of tris) {
-        const [a, b, cc] = t.map(proj);
+        const [a, b, cc] = t.map(proj) as [[number, number], [number, number], [number, number]];
         ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(cc[0], cc[1]); ctx.closePath();
       }
       ctx.stroke();
