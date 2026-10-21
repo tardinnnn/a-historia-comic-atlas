@@ -7,8 +7,8 @@ export type Tri = [Vec, Vec, Vec];
 function lathe(profile: [number, number][], seg = 32): Tri[] {
   const tris: Tri[] = [];
   for (let i = 0; i < profile.length - 1; i++) {
-    const [r1, y1] = profile[i];
-    const [r2, y2] = profile[i + 1];
+    const [r1, y1] = profile[i]!;
+    const [r2, y2] = profile[i + 1]!;
     for (let s = 0; s < seg; s++) {
       const a1 = (s / seg) * Math.PI * 2;
       const a2 = ((s + 1) / seg) * Math.PI * 2;
@@ -24,7 +24,7 @@ function box(w: number, h: number, d: number): Tri[] {
   const x = w / 2, z = d / 2;
   const v: Vec[] = [[-x,0,-z],[x,0,-z],[x,0,z],[-x,0,z],[-x,h,-z],[x,h,-z],[x,h,z],[-x,h,z]];
   const f = [[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]];
-  return f.flatMap(([a,b,c,d]) => [[v[a],v[b],v[c]],[v[a],v[c],v[d]]] as Tri[]);
+  return (f as [number,number,number,number][]).flatMap(([a,b,c,d]) => [[v[a]!,v[b]!,v[c]!],[v[a]!,v[c]!,v[d]!]] as Tri[]);
 }
 
 export function buildMesh(shape: ArtifactShape): Tri[] {

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [eraId, setEraId] = useState(ERAS[0].id);
+  const [eraId, setEraId] = useState(ERAS[0]!.id);
   const era = ERAS.find((e) => e.id === eraId)!;
   const [active, setActive] = useState<Set<DisciplineId>>(new Set(["historia", "filosofia", "geografia"]));
   const [showLens, setShowLens] = useState(true);
