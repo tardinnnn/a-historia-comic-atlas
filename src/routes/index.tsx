@@ -1,24 +1,104 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Box, Layers, Volume2, VolumeX } from "lucide-react";
+import { ERAS, DISCIPLINES, type DisciplineId, type Work } from "@/data/chronos";
+import { ScenarioBackground } from "@/components/ScenarioBackground";
+import { DisciplineLensPanel } from "@/components/DisciplineLensPanel";
+import { MasterpieceCard, MasterpieceModal } from "@/components/MasterpieceCard";
+import { STLViewerModal } from "@/components/STLViewerModal";
+import { useAmbient } from "@/hooks/use-ambient";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Chronos Imersivo — Estudo histórico multidisciplinar" },
+      { name: "description", content: "Estude a Segunda Guerra, o Holocausto e a Semana de 1922 por imersão, com 11 lentes disciplinares e modelos 3D em STL." },
+      { property: "og:title", content: "Chronos Imersivo" },
+      { property: "og:description", content: "Imersão histórica com 11 áreas do conhecimento, obras centrais e laboratório 3D." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [eraId, setEraId] = useState(ERAS[0]!.id);
+  const era = ERAS.find((e) => e.id === eraId)!;
+  const [active, setActive] = useState<Set<DisciplineId>>(new Set(["historia", "filosofia", "geografia"]));
+  const [showLens, setShowLens] = useState(true);
+  const [sound, setSound] = useState(false);
+  const [work, setWork] = useState<Work | null>(null);
+  const [artifact, setArtifact] = useState<(typeof era.artifacts)[number] | null>(null);
+  useAmbient(sound, era.drone);
+
+  const toggle = (id: DisciplineId) => setActive((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative min-h-screen font-sans text-foreground" style={{ ["--era" as string]: era.accent }}>
+      <ScenarioBackground era={era} />
+
+      <header className="flex items-center justify-between px-6 py-4">
+        <div className="font-mono text-xs uppercase tracking-[0.3em]">
+          <span className="text-era">Chronos</span> Imersivo
+        </div>
+        <button onClick={() => setSound((s) => !s)} className="holo flex items-center gap-2 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase">
+          {sound ? <Volume2 className="h-4 w-4 text-era" /> : <VolumeX className="h-4 w-4" />} Ambiente
+        </button>
+      </header>
+
+      <main className="flex flex-col gap-6 px-6 pb-32 lg:flex-row lg:items-start lg:justify-between">
+        <section className="max-w-2xl flex-1">
+          <AnimatePresence mode="wait">
+            <motion.div key={era.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }}>
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">{era.theme} · Ato {era.year}</p>
+              <h1 className="mt-2 font-display text-6xl leading-none md:text-8xl">{era.title}</h1>
+              <p className="mt-3 max-w-lg text-lg text-foreground/80">{era.subtitle}</p>
+            </motion.div>
+          </AnimatePresence>
+
+          <h2 className="mt-12 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Obras e imagens centrais</h2>
+          <div className="mt-3 flex gap-3 overflow-x-auto pb-2">
+            {era.works.map((w) => <MasterpieceCard key={w.id} work={w} onOpen={() => setWork(w)} />)}
+            {era.artifacts.map((a) => (
+              <motion.button key={a.id} whileHover={{ y: -4 }} onClick={() => setArtifact(a)} className="holo w-56 shrink-0 rounded-md p-4 text-left">
+                <Box className="h-6 w-6 text-era" />
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-era">Artefato 3D · STL</p>
+                <h3 className="mt-1 font-display text-xl leading-tight">{a.name}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{a.note}</p>
+              </motion.button>
+            ))}
+          </div>
+        </section>
+
+        <AnimatePresence>
+          {showLens && (
+            <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 30 }}>
+              <DisciplineLensPanel era={era} active={active} onToggle={toggle}
+                onAll={(on) => setActive(new Set(on ? DISCIPLINES.map((d) => d.id) : []))} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+
+      <nav className="holo fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-md p-1.5">
+        {ERAS.map((e) => (
+          <button key={e.id} onClick={() => setEraId(e.id)}
+            className={`rounded-sm px-3 py-2 text-left transition ${e.id === eraId ? "bg-era text-primary-foreground" : "hover:bg-accent"}`}>
+            <span className="block font-mono text-sm font-semibold">{e.year}</span>
+            <span className="hidden text-[10px] opacity-80 md:block">{e.title}</span>
+          </button>
+        ))}
+        <span className="mx-1 h-8 w-px bg-border" />
+        <button onClick={() => setShowLens((s) => !s)} aria-label="Lentes disciplinares"
+          className={`rounded-sm p-3 ${showLens ? "text-era" : "text-muted-foreground"} hover:bg-accent`}>
+          <Layers className="h-5 w-5" />
+        </button>
+      </nav>
+
+      <MasterpieceModal work={work} onClose={() => setWork(null)} />
+      <STLViewerModal artifact={artifact} onClose={() => setArtifact(null)} />
     </div>
   );
 }
