@@ -44,9 +44,9 @@ export function buildMesh(shape: ArtifactShape): Tri[] {
 export function toSTL(name: string, tris: Tri[], scale = 20): string {
   const out = [`solid ${name}`];
   for (const [a, b, c] of tris) {
-    const u = [b[0]-a[0], b[1]-a[1], b[2]-a[2]];
-    const v = [c[0]-a[0], c[1]-a[1], c[2]-a[2]];
-    const n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]];
+    const u: Vec = [b[0]-a[0], b[1]-a[1], b[2]-a[2]];
+    const v: Vec = [c[0]-a[0], c[1]-a[1], c[2]-a[2]];
+    const n: Vec = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]];
     const l = Math.hypot(...n) || 1;
     // STL uses Z-up: swap Y/Z
     const z = (p: Vec) => `${(p[0]*scale).toFixed(4)} ${(-p[2]*scale).toFixed(4)} ${(p[1]*scale).toFixed(4)}`;

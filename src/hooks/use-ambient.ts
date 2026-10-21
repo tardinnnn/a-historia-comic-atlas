@@ -22,7 +22,7 @@ export function useAmbient(enabled: boolean, freq: number) {
     }
     const { ctx, oscs, gain } = ref.current;
     void ctx.resume();
-    oscs.forEach((o, i) => o.frequency.linearRampToValueAtTime(freq * [1, 1.5, 2.01][i], ctx.currentTime + 1.5));
+    oscs.forEach((o, i) => o.frequency.linearRampToValueAtTime(freq * [1, 1.5, 2.01][i]!, ctx.currentTime + 1.5));
     gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 1);
   }, [enabled, freq]);
 
