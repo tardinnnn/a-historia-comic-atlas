@@ -46,7 +46,7 @@ export function GlobalHeader() {
           <AnimatePresence>
             {open && (
               <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-                className="holo absolute left-1/2 top-full mt-2 w-72 -translate-x-1/2 rounded-md py-2">
+                className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-md border border-era/40 bg-background/95 py-2 shadow-2xl backdrop-blur-xl">
                 {CHAPTERS.map((c) => (
                   <li key={c.id}>
                     <Link to="/" hash={`cap-${c.id}`} onClick={() => setOpen(false)}
