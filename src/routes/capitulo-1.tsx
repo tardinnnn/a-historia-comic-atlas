@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { ScenarioBackground } from "@/components/ScenarioBackground";
 import { TOPICS, REGIONS, SOURCES } from "@/data/chapter1";
 
@@ -72,19 +71,18 @@ function Chapter1() {
               {(idx === 0 || TOPICS[idx - 1]!.region !== t.region) && (
                 <p className="mb-8 font-display text-3xl text-era">{t.region}</p>
               )}
-              <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-15%" }} transition={{ duration: 0.8 }}>
+              <div>
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-era">{t.period}</p>
                 <h2 className="mt-2 font-display text-5xl leading-tight md:text-6xl">{t.title}</h2>
                 <p className="mt-4 max-w-3xl text-lg text-foreground/90">{t.intro}</p>
-              </motion.div>
+              </div>
 
               <div className="mt-10 space-y-6">
                 {t.sections.map((s, i) => (
-                  <motion.div key={s.h} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 0.6 }}
-                    className="holo max-w-3xl rounded-md p-6">
+                  <div key={s.h} className="holo max-w-3xl rounded-md p-6">
                     <h3 className="flex gap-3 font-display text-2xl"><span className="font-mono text-base text-era">{String(i + 1).padStart(2, "0")}</span>{s.h}</h3>
                     <p className="mt-3 leading-relaxed text-foreground/85">{s.p}</p>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
