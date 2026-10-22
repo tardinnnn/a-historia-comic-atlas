@@ -79,10 +79,6 @@ function Index() {
           ))}
           <span className="mx-2 h-5 w-px bg-border" />
           <Link to="/capitulo-1" className="px-2.5 py-1.5 font-mono text-[11px] uppercase text-era hover:underline">Cap. 1</Link>
-          <button onClick={() => setShowLens((s) => !s)} aria-label="Lentes disciplinares"
-            className={`rounded-full p-2 transition hover:bg-accent ${showLens ? "text-era" : "text-muted-foreground"}`}>
-            <Layers className="h-4 w-4" />
-          </button>
           <button onClick={() => setSound((s) => !s)} aria-label="Som ambiente" className="rounded-full p-2 transition hover:bg-accent">
             {sound ? <Volume2 className="h-4 w-4 text-era" /> : <VolumeX className="h-4 w-4 text-muted-foreground" />}
           </button>
@@ -135,14 +131,6 @@ function Index() {
           </div>
         </section>
 
-        <AnimatePresence>
-          {showLens && (
-            <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 30 }}>
-              <DisciplineLensPanel era={era} active={active} onToggle={toggle}
-                onAll={(on) => setActive(new Set(on ? DISCIPLINES.map((d) => d.id) : []))} />
-            </motion.div>
-          )}
-        </AnimatePresence>
           </>
         )}
       </main>
