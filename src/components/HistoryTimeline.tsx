@@ -59,8 +59,7 @@ export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: 
             className="flex items-center gap-1 rounded-sm border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/90 transition hover:bg-accent disabled:opacity-30">
             Próximo <ChevronRight className="h-4 w-4 text-era" />
           </button>
-          </div>
-        )}
+        </div>
       </div>
       <AnimatePresence initial={false}>
         {open && (
