@@ -61,37 +61,48 @@ function Index() {
     <div className="relative min-h-screen font-sans text-foreground" style={{ ["--era" as string]: cs ? cs.accent : era.accent }}>
       <ScenarioBackground scene={scene} />
 
-      <header className="flex items-center justify-between px-6 py-4">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
         <div className="font-mono text-xs uppercase tracking-[0.3em]">
           <span className="text-era">Chronos</span> Imersivo
         </div>
-        <div className="flex gap-2">
-          <Link to="/capitulo-1" className="holo rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase text-era">Cap. 1 · Primeiras Civilizações</Link>
-          <button onClick={() => setSound((s) => !s)} className="holo flex items-center gap-2 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase">
-            {sound ? <Volume2 className="h-4 w-4 text-era" /> : <VolumeX className="h-4 w-4" />} Ambiente
+        <div className="flex flex-wrap items-center gap-1">
+          {ERAS.map((e) => (
+            <button key={e.id} onClick={() => { setEraId(e.id); setEvent(null); }} title={e.title}
+              className={`relative px-2.5 py-1.5 font-mono text-xs transition ${!event && e.id === eraId ? "text-era" : "text-muted-foreground hover:text-foreground"}`}>
+              {e.year}
+              {!event && e.id === eraId && <motion.span layoutId="era-underline" className="absolute inset-x-2 bottom-0 h-0.5 bg-era" />}
+            </button>
+          ))}
+          <span className="mx-2 h-5 w-px bg-border" />
+          <Link to="/capitulo-1" className="px-2.5 py-1.5 font-mono text-[11px] uppercase text-era hover:underline">Cap. 1</Link>
+          <button onClick={() => setShowLens((s) => !s)} aria-label="Lentes disciplinares"
+            className={`rounded-full p-2 transition hover:bg-accent ${showLens ? "text-era" : "text-muted-foreground"}`}>
+            <Layers className="h-4 w-4" />
+          </button>
+          <button onClick={() => setSound((s) => !s)} aria-label="Som ambiente" className="rounded-full p-2 transition hover:bg-accent">
+            {sound ? <Volume2 className="h-4 w-4 text-era" /> : <VolumeX className="h-4 w-4 text-muted-foreground" />}
           </button>
         </div>
       </header>
 
-      <main className="flex flex-col gap-6 px-6 pb-12 lg:flex-row lg:items-start lg:justify-between">
+      <main className="flex flex-col gap-6 px-6 pb-80 lg:flex-row lg:items-start lg:justify-between">
         {event ? (
-          <section className="max-w-3xl flex-1">
+          <section className="max-w-3xl flex-1 pt-6">
             <AnimatePresence mode="wait">
-              <motion.div key={event.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }}>
+              <motion.div key={event.id} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} transition={{ duration: 0.6 }}>
                 <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Cap. {event.chapter} · {CHAPTERS[event.chapter - 1]!.title} · {formatYear(event.year)}</p>
-                <h1 className="mt-2 font-display text-6xl leading-none md:text-7xl">{event.title}</h1>
+                <h1 className="mt-2 font-display text-6xl leading-none drop-shadow-lg md:text-8xl">{event.title}</h1>
                 <p className="mt-2 font-mono text-sm text-muted-foreground">{event.period}</p>
-                <p className="mt-3 max-w-xl text-lg text-foreground/85">{event.summary}</p>
-                <div className="holo mt-8 rounded-md p-5">
-                  <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-era">Estudo</h2>
-                  <ul className="mt-3 space-y-3">
-                    {event.details.map((d, i) => (
-                      <li key={d} className="flex gap-3"><span className="font-mono text-era">{String(i + 1).padStart(2, "0")}</span><span>{d}</span></li>
-                    ))}
-                  </ul>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/90 drop-shadow">{event.summary}</p>
+                <ul className="mt-8 max-w-2xl space-y-4">
+                  {event.details.map((d, i) => (
+                    <li key={d} className="flex gap-4 leading-relaxed drop-shadow"><span className="font-mono text-sm text-era">{String(i + 1).padStart(2, "0")}</span><span className="text-foreground/90">{d}</span></li>
+                  ))}
+                </ul>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {event.chapter === 1 && <Link to="/capitulo-1" className="rounded-sm bg-era px-4 py-2 font-mono text-[11px] font-semibold uppercase text-primary-foreground transition hover:brightness-110">Ler o estudo completo do Capítulo 1</Link>}
+                  <button onClick={() => setEvent(null)} className="rounded-sm px-4 py-2 font-mono text-[11px] uppercase text-foreground/80 ring-1 ring-foreground/25 transition hover:bg-accent hover:text-foreground">Voltar aos atos</button>
                 </div>
-                {event.chapter === 1 && <Link to="/capitulo-1" className="holo mt-4 mr-2 inline-block rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase text-era">Ler o estudo completo do Capítulo 1</Link>}
-                <button onClick={() => setEvent(null)} className="holo mt-4 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase">Voltar aos atos</button>
               </motion.div>
             </AnimatePresence>
           </section>
@@ -133,22 +144,6 @@ function Index() {
       </main>
 
       <HistoryTimeline selectedId={event?.id ?? null} onSelect={selectEvent} />
-
-
-      <nav className="holo fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-md p-1.5">
-        {ERAS.map((e) => (
-          <button key={e.id} onClick={() => { setEraId(e.id); setEvent(null); }}
-            className={`rounded-sm px-3 py-2 text-left transition ${!event && e.id === eraId ? "bg-era text-primary-foreground" : "hover:bg-accent"}`}>
-            <span className="block font-mono text-sm font-semibold">{e.year}</span>
-            <span className="hidden text-[10px] opacity-80 md:block">{e.title}</span>
-          </button>
-        ))}
-        <span className="mx-1 h-8 w-px bg-border" />
-        <button onClick={() => setShowLens((s) => !s)} aria-label="Lentes disciplinares"
-          className={`rounded-sm p-3 ${showLens ? "text-era" : "text-muted-foreground"} hover:bg-accent`}>
-          <Layers className="h-5 w-5" />
-        </button>
-      </nav>
 
       <MasterpieceModal work={work} onClose={() => setWork(null)} />
       <STLViewerModal artifact={artifact} onClose={() => setArtifact(null)} />
