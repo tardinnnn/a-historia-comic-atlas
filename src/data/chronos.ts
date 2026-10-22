@@ -22,6 +22,8 @@ export const DISCIPLINES: { id: DisciplineId; name: string; focus: string }[] = 
   { id: "urbana", name: "Geografia Urbana", focus: "Arquitetura de controle e zoneamento" },
 ];
 
+export type SceneFx = { smoke: number; fog: boolean; dust: number };
+
 export type ArtifactShape = "capsule" | "urn" | "block" | "sculpture";
 
 export type Work = {
@@ -44,6 +46,7 @@ export type Era = {
   bg: string;
   accent: string;
   drone: number; // ambient base frequency (Hz)
+  fx: SceneFx;
   lenses: Record<DisciplineId, string>;
   works: Work[];
   artifacts: { id: string; name: string; shape: ArtifactShape; note: string }[];
@@ -55,7 +58,7 @@ export const ERAS: Era[] = [
   {
     id: "1939", year: "1939", theme: "Segunda Guerra", title: "Início da Guerra",
     subtitle: "Invasão da Polônia e colapso da ordem europeia",
-    bg: bg1939, accent: "oklch(0.78 0.08 75)", drone: 55,
+    bg: bg1939, accent: "oklch(0.78 0.08 75)", drone: 55, fx: { smoke: 8, fog: true, dust: 20 },
     lenses: {
       historia: "1º de setembro: a Alemanha invade a Polônia; Reino Unido e França declaram guerra dois dias depois.",
       sociologia: "Anos de propaganda produziram conformismo; a dissidência já fora reprimida pela Gestapo.",
@@ -80,7 +83,7 @@ export const ERAS: Era[] = [
   {
     id: "1941", year: "1941", theme: "Holocausto", title: "Guetos e Cerco",
     subtitle: "Gueto de Varsóvia e a Operação Barbarossa",
-    bg: bg1941, accent: "oklch(0.75 0.06 240)", drone: 49,
+    bg: bg1941, accent: "oklch(0.75 0.06 240)", drone: 49, fx: { smoke: 4, fog: true, dust: 30 },
     lenses: {
       historia: "O Gueto de Varsóvia confina mais de 400 mil pessoas em 3,4 km².",
       sociologia: "Conselhos judaicos (Judenräte) forçados a administrar a própria opressão.",
@@ -105,7 +108,7 @@ export const ERAS: Era[] = [
   {
     id: "1943", year: "1943", theme: "Holocausto", title: "Resistência e Deportação",
     subtitle: "Levante do Gueto de Varsóvia",
-    bg: bg1943, accent: "oklch(0.68 0.17 35)", drone: 41,
+    bg: bg1943, accent: "oklch(0.68 0.17 35)", drone: 41, fx: { smoke: 12, fog: false, dust: 45 },
     lenses: {
       historia: "19 de abril: começa o Levante do Gueto, que resiste por quase um mês.",
       sociologia: "A resistência rompe com o conformismo imposto e cria nova coesão.",
@@ -130,7 +133,7 @@ export const ERAS: Era[] = [
   {
     id: "1945", year: "1945", theme: "Holocausto", title: "Libertação e Julgamentos",
     subtitle: "Campos libertados e o Tribunal de Nuremberg",
-    bg: bg1945, accent: "oklch(0.8 0.1 85)", drone: 62,
+    bg: bg1945, accent: "oklch(0.8 0.1 85)", drone: 62, fx: { smoke: 3, fog: true, dust: 15 },
     lenses: {
       historia: "27 de janeiro: Auschwitz é libertado. Em novembro começa Nuremberg.",
       sociologia: "Sobreviventes enfrentam o retorno a sociedades que os excluíram.",
@@ -155,7 +158,7 @@ export const ERAS: Era[] = [
   {
     id: "1922", year: "1922", theme: "Arte Brasileira", title: "Semana de Arte Moderna",
     subtitle: "São Paulo rompe com o academicismo",
-    bg: bg1922, accent: "oklch(0.8 0.16 70)", drone: 110,
+    bg: bg1922, accent: "oklch(0.8 0.16 70)", drone: 110, fx: { smoke: 0, fog: false, dust: 25 },
     lenses: {
       historia: "13 a 17 de fevereiro, Theatro Municipal de São Paulo, centenário da Independência.",
       sociologia: "Elite cafeeira patrocina uma vanguarda que critica a própria elite.",
