@@ -90,6 +90,7 @@ function Index() {
                     ))}
                   </ul>
                 </div>
+                {event.chapter === 1 && <Link to="/capitulo-1" className="holo mt-4 mr-2 inline-block rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase text-era">Ler o estudo completo do Capítulo 1</Link>}
                 <button onClick={() => setEvent(null)} className="holo mt-4 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase">Voltar aos atos</button>
               </motion.div>
             </AnimatePresence>
