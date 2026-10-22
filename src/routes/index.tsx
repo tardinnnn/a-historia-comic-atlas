@@ -1,18 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Box, Layers, Volume2, VolumeX } from "lucide-react";
-import { ERAS, DISCIPLINES, type DisciplineId, type Work } from "@/data/chronos";
+import { Box } from "lucide-react";
+import { ERAS, type Work, type SceneFx } from "@/data/chronos";
 import { ScenarioBackground } from "@/components/ScenarioBackground";
-import { DisciplineLensPanel } from "@/components/DisciplineLensPanel";
-import { SubjectNav } from "@/components/SubjectNav";
 import { MasterpieceCard, MasterpieceModal } from "@/components/MasterpieceCard";
 import { STLViewerModal } from "@/components/STLViewerModal";
-import { useAmbient } from "@/hooks/use-ambient";
-import { HistoryTimeline } from "@/components/HistoryTimeline";
-import { CHAPTERS, formatYear, type TimelineEvent } from "@/data/timeline";
-import type { SceneFx } from "@/data/chronos";
-import cap1 from "@/assets/bg-cap1.jpg";
+import { HistoryTimeline, type DockItem } from "@/components/HistoryTimeline";
+import { DriftParticles } from "@/components/ImmersiveFx";
+import { CHAPTERS, TIMELINE, formatYear } from "@/data/timeline";
+import { TOPICS, SOURCES } from "@/data/chapter1";
+import { useSound } from "@/hooks/use-sound";
 import cap2 from "@/assets/bg-cap2.jpg";
 import cap3 from "@/assets/bg-cap3.jpg";
 import cap4 from "@/assets/bg-cap4.jpg";
@@ -20,7 +18,6 @@ import cap5 from "@/assets/bg-cap5.jpg";
 import cap6 from "@/assets/bg-1939.jpg";
 
 const CHAPTER_SCENE: Record<number, { bg: string; accent: string; fx: SceneFx }> = {
-  1: { bg: cap1, accent: "oklch(0.78 0.11 65)", fx: { smoke: 3, fog: true, dust: 35 } },
   2: { bg: cap2, accent: "oklch(0.8 0.1 80)", fx: { smoke: 6, fog: false, dust: 20 } },
   3: { bg: cap3, accent: "oklch(0.75 0.05 240)", fx: { smoke: 7, fog: true, dust: 10 } },
   4: { bg: cap4, accent: "oklch(0.78 0.09 195)", fx: { smoke: 0, fog: true, dust: 15 } },
@@ -28,13 +25,15 @@ const CHAPTER_SCENE: Record<number, { bg: string; accent: string; fx: SceneFx }>
   6: { bg: cap6, accent: "oklch(0.78 0.08 75)", fx: { smoke: 8, fog: true, dust: 20 } },
 };
 
+type Scene = { bg: string; accent: string; fx: SceneFx; chapter: number };
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Chronos Imersivo — Estudo histórico multidisciplinar" },
-      { name: "description", content: "Estude a Segunda Guerra, o Holocausto e a Semana de 1922 por imersão, com 11 lentes disciplinares e modelos 3D em STL." },
+      { name: "description", content: "Leia a história em rolagem contínua: das primeiras civilizações à nova ordem mundial, com textos completos, cenários imersivos e linha do tempo." },
       { property: "og:title", content: "Chronos Imersivo" },
-      { property: "og:description", content: "Imersão histórica com 11 áreas do conhecimento, obras centrais e laboratório 3D." },
+      { property: "og:description", content: "Estudo histórico em rolagem contínua, com cenários que mudam a cada tema." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -45,80 +44,82 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [eraId, setEraId] = useState(ERAS[0]!.id);
   const era = ERAS.find((e) => e.id === eraId)!;
-  const [active, setActive] = useState<Set<DisciplineId>>(new Set(["historia", "filosofia", "geografia"]));
-  const [showLens, setShowLens] = useState(true);
-  const [sound, setSound] = useState(false);
   const [work, setWork] = useState<Work | null>(null);
   const [artifact, setArtifact] = useState<(typeof era.artifacts)[number] | null>(null);
-  const [event, setEvent] = useState<TimelineEvent | null>(null);
-  useAmbient(sound, event ? 40 + event.chapter * 12 : era.drone);
-  const cs = event ? CHAPTER_SCENE[event.chapter]! : null;
-  const scene = cs ? { id: event!.id, bg: cs.bg, fx: cs.fx } : { id: era.id, bg: era.bg, fx: era.fx };
-  const selectEvent = (e: TimelineEvent) => { setEvent(e); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const [activeId, setActiveId] = useState<string>("");
+  const { setFreq } = useSound();
 
-  const toggle = (id: DisciplineId) => setActive((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const { dock, scenes } = useMemo(() => {
+    const dock: DockItem[] = [];
+    const scenes: Record<string, Scene> = {};
+    TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: 1, label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 1 }; });
+    TIMELINE.filter((e) => e.chapter > 1).forEach((e) => {
+      dock.push({ id: e.id, chapter: e.chapter, label: formatYear(e.year), title: e.title });
+      scenes[e.id] = { ...CHAPTER_SCENE[e.chapter]!, chapter: e.chapter };
+    });
+    dock.sort((a, b) => a.chapter - b.chapter);
+    return { dock, scenes };
+  }, []);
+
+  useEffect(() => {
+    const h = decodeURIComponent(window.location.hash.slice(1));
+    if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: "start" }), 50);
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActiveId(e.target.id)),
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    document.querySelectorAll("[data-topic]").forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
+  // atualiza o endereço (#tema) só quando a rolagem para, para não interromper o salto suave
+  const activeRef = useRef(activeId);
+  activeRef.current = activeId;
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const id = activeRef.current;
+        if (id && window.location.hash !== `#${id}`) history.replaceState(history.state, "", `#${id}`);
+      }, "onscrollend" in window ? 0 : 900);
+    };
+    const evt = "onscrollend" in window ? "scrollend" : "scroll";
+    window.addEventListener(evt, onScroll, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener(evt, onScroll); };
+  }, []);
+
+  const sc = scenes[activeId];
+  useEffect(() => { setFreq(sc ? 40 + sc.chapter * 12 : era.drone); }, [sc, era.drone, setFreq]);
+
+  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scene = sc ? { id: activeId, bg: sc.bg, fx: sc.fx } : { id: era.id, bg: era.bg, fx: era.fx };
 
   return (
-    <div className="relative min-h-screen font-sans text-foreground" style={{ ["--era" as string]: cs ? cs.accent : era.accent }}>
+    <div className="relative min-h-screen font-sans text-foreground" style={{ ["--era" as string]: sc ? sc.accent : era.accent }}>
       <ScenarioBackground scene={scene} />
+      <DriftParticles />
 
-      <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
-        <div className="flex items-center gap-2">
-          <SubjectNav current={active} onEnter={(id) => { setActive(new Set([id])); setShowLens(true); setEvent(null); }} />
-          <div className="font-mono text-xs uppercase tracking-[0.3em]">
-            <span className="text-era">Chronos</span> Imersivo
+      <main className="relative z-[2] mx-auto max-w-4xl px-6 pb-48">
+        {/* Abertura: atos de 1939–1945 / 1922 */}
+        <section id="topo" data-topic className="flex min-h-[85vh] scroll-mt-20 flex-col justify-center py-16">
+          <div className="flex flex-wrap gap-1">
+            {ERAS.map((e) => (
+              <button key={e.id} onClick={() => setEraId(e.id)} title={e.title}
+                className={`relative px-2.5 py-1.5 font-mono text-xs transition ${e.id === eraId ? "text-era" : "text-muted-foreground hover:text-foreground"}`}>
+                {e.year}
+                {e.id === eraId && <motion.span layoutId="era-underline" className="absolute inset-x-2 bottom-0 h-0.5 bg-era" />}
+              </button>
+            ))}
           </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-1">
-          {ERAS.map((e) => (
-            <button key={e.id} onClick={() => { setEraId(e.id); setEvent(null); }} title={e.title}
-              className={`relative px-2.5 py-1.5 font-mono text-xs transition ${!event && e.id === eraId ? "text-era" : "text-muted-foreground hover:text-foreground"}`}>
-              {e.year}
-              {!event && e.id === eraId && <motion.span layoutId="era-underline" className="absolute inset-x-2 bottom-0 h-0.5 bg-era" />}
-            </button>
-          ))}
-          <span className="mx-2 h-5 w-px bg-border" />
-          <Link to="/capitulo-1" className="px-2.5 py-1.5 font-mono text-[11px] uppercase text-era hover:underline">Cap. 1</Link>
-          <button onClick={() => setSound((s) => !s)} aria-label="Som ambiente" className="rounded-full p-2 transition hover:bg-accent">
-            {sound ? <Volume2 className="h-4 w-4 text-era" /> : <VolumeX className="h-4 w-4 text-muted-foreground" />}
-          </button>
-        </div>
-      </header>
-
-      <main className="flex flex-col gap-6 px-6 pb-80 lg:flex-row lg:items-start lg:justify-between">
-        {event ? (
-          <section className="max-w-3xl flex-1 pt-6">
-            <AnimatePresence mode="wait">
-              <motion.div key={event.id} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} transition={{ duration: 0.6 }}>
-                <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Cap. {event.chapter} · {CHAPTERS[event.chapter - 1]!.title} · {formatYear(event.year)}</p>
-                <h1 className="mt-2 font-display text-6xl leading-none drop-shadow-lg md:text-8xl">{event.title}</h1>
-                <p className="mt-2 font-mono text-sm text-muted-foreground">{event.period}</p>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/90 drop-shadow">{event.summary}</p>
-                <ul className="mt-8 max-w-2xl space-y-4">
-                  {event.details.map((d, i) => (
-                    <li key={d} className="flex gap-4 leading-relaxed drop-shadow"><span className="font-mono text-sm text-era">{String(i + 1).padStart(2, "0")}</span><span className="text-foreground/90">{d}</span></li>
-                  ))}
-                </ul>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {event.chapter === 1 && <Link to="/capitulo-1" className="rounded-sm bg-era px-4 py-2 font-mono text-[11px] font-semibold uppercase text-primary-foreground transition hover:brightness-110">Ler o estudo completo do Capítulo 1</Link>}
-                  <button onClick={() => setEvent(null)} className="rounded-sm px-4 py-2 font-mono text-[11px] uppercase text-foreground/80 ring-1 ring-foreground/25 transition hover:bg-accent hover:text-foreground">Voltar aos atos</button>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </section>
-        ) : (
-          <>
-        <section className="max-w-2xl flex-1">
           <AnimatePresence mode="wait">
-            <motion.div key={era.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }}>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">{era.theme} · Ato {era.year}</p>
+            <motion.div key={era.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.5 }}>
+              <p className="mt-6 font-mono text-xs uppercase tracking-[0.3em] text-era">{era.theme} · Ato {era.year}</p>
               <h1 className="mt-2 font-display text-6xl leading-none md:text-8xl">{era.title}</h1>
               <p className="mt-3 max-w-lg text-lg text-foreground/80">{era.subtitle}</p>
             </motion.div>
           </AnimatePresence>
-
-          <h2 className="mt-12 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Obras e imagens centrais</h2>
-          <div className="mt-3 flex gap-3 overflow-x-auto pb-2">
+          <div className="mt-8 flex gap-3 overflow-x-auto pb-2">
             {era.works.map((w) => <MasterpieceCard key={w.id} work={w} onOpen={() => setWork(w)} />)}
             {era.artifacts.map((a) => (
               <motion.button key={a.id} whileHover={{ y: -4 }} onClick={() => setArtifact(a)} className="holo w-56 shrink-0 rounded-md p-4 text-left">
@@ -129,13 +130,59 @@ function Index() {
               </motion.button>
             ))}
           </div>
+          <button onClick={() => jump("cap-1")} className="mt-10 self-start font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground">↓ Role para começar a leitura</button>
         </section>
 
-          </>
-        )}
+        {CHAPTERS.map((c) => (
+          <section key={c.id} id={`cap-${c.id}`} className="scroll-mt-20">
+            <header className="pb-6 pt-24">
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Capítulo {c.id}</p>
+              <h2 className="mt-2 font-display text-5xl leading-none md:text-7xl">{c.title}</h2>
+            </header>
+
+            {c.id === 1
+              ? TOPICS.map((t) => (
+                  <article key={t.id} id={t.id} data-topic className="scroll-mt-20 py-16">
+                    <p className="font-mono text-xs uppercase tracking-[0.25em] text-era">{t.region} · {t.period}</p>
+                    <h3 className="mt-2 font-display text-4xl leading-tight md:text-5xl">{t.title}</h3>
+                    <p className="mt-4 max-w-3xl text-lg text-foreground/90">{t.intro}</p>
+                    <div className="mt-8 space-y-6">
+                      {t.sections.map((s, i) => (
+                        <div key={s.h} className="max-w-[75ch] border-l border-era/40 py-1 pl-6">
+                          <h4 className="flex gap-3 font-display text-2xl"><span className="font-mono text-base text-era">{String(i + 1).padStart(2, "0")}</span>{s.h}</h4>
+                          <p className="mt-3 text-[1.05rem] leading-[1.85] text-foreground/85">{s.p}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-8 grid max-w-3xl gap-6 md:grid-cols-2">
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-era">Legado e destaques</p>
+                        <ul className="mt-3 space-y-2 text-sm">{t.facts.map((f) => <li key={f}>• {f}</li>)}</ul>
+                      </div>
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-era">Para aprofundar</p>
+                        <ul className="mt-3 space-y-2 text-sm">{t.sources.map((k) => <li key={k}><em>{SOURCES[k]!.book}</em> — {SOURCES[k]!.author}</li>)}</ul>
+                      </div>
+                    </div>
+                  </article>
+                ))
+              : TIMELINE.filter((e) => e.chapter === c.id).map((e) => (
+                  <article key={e.id} id={e.id} data-topic className="scroll-mt-20 py-12">
+                    <p className="font-mono text-xs uppercase tracking-[0.25em] text-era">{formatYear(e.year)} · {e.period}</p>
+                    <h3 className="mt-2 font-display text-4xl leading-tight">{e.title}</h3>
+                    <p className="mt-3 max-w-3xl text-lg text-foreground/90">{e.summary}</p>
+                    <ul className="mt-6 max-w-[75ch] space-y-4 border-l border-era/40 pl-6">
+                      {e.details.map((d, i) => (
+                        <li key={d} className="flex gap-4 leading-[1.8]"><span className="font-mono text-sm text-era">{String(i + 1).padStart(2, "0")}</span><span className="text-foreground/85">{d}</span></li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+          </section>
+        ))}
       </main>
 
-      <HistoryTimeline selectedId={event?.id ?? null} onSelect={selectEvent} />
+      <HistoryTimeline items={dock} activeId={activeId} onSelect={jump} />
 
       <MasterpieceModal work={work} onClose={() => setWork(null)} />
       <STLViewerModal artifact={artifact} onClose={() => setArtifact(null)} />
