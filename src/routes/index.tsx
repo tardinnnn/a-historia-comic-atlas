@@ -87,35 +87,29 @@ function Index() {
 
       <main className="relative z-[2] mx-auto max-w-4xl px-6 pb-48">
         {/* Abertura: atos de 1939–1945 / 1922 */}
-        <section id="topo" data-topic className="flex min-h-[85vh] scroll-mt-20 flex-col justify-center py-16">
-          <div className="flex flex-wrap gap-1">
-            {ERAS.map((e) => (
-              <button key={e.id} onClick={() => setEraId(e.id)} title={e.title}
-                className={`relative px-2.5 py-1.5 font-mono text-xs transition ${e.id === eraId ? "text-era" : "text-muted-foreground hover:text-foreground"}`}>
-                {e.year}
-                {e.id === eraId && <motion.span layoutId="era-underline" className="absolute inset-x-2 bottom-0 h-0.5 bg-era" />}
-              </button>
+        <section id="topo" data-topic className="flex min-h-[90vh] scroll-mt-20 flex-col justify-center py-20">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Bem-vindo ao</p>
+          <h1 className="mt-2 font-display text-6xl leading-none md:text-8xl">Chronos Imersivo</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground/80">
+            Um estudo de história para ler como uma viagem: das primeiras civilizações à nova ordem mundial, em seis capítulos e mais de cem temas.
+          </p>
+          <div className="mt-12 grid max-w-3xl gap-x-10 gap-y-8 sm:grid-cols-2">
+            {[
+              ["Leitura contínua", "Role a página e siga a história do começo ao fim, com textos completos em cada tema."],
+              ["Cenários que mudam", "Fundo, cores e som ambiente se transformam conforme o período que você lê."],
+              ["Linha do tempo", "No rodapé, veja onde está, pule para qualquer tema ou avance com Anterior e Próximo."],
+              ["Troca rápida de capítulo", "A barra fixa à esquerda leva a qualquer capítulo, à sua introdução ou à conclusão."],
+              ["Introdução e conclusão", "Cada capítulo abre com uma pergunta-guia e fecha com o que você aprendeu."],
+              ["Livros para aprofundar", "Indicações de autores e obras de referência ao fim de cada tema."],
+            ].map(([t, d], i) => (
+              <div key={t} className="border-l border-era/40 pl-5">
+                <p className="font-mono text-xs text-era">{String(i + 1).padStart(2, "0")}</p>
+                <h2 className="mt-1 font-display text-2xl leading-tight">{t}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/75">{d}</p>
+              </div>
             ))}
           </div>
-          <AnimatePresence mode="wait">
-            <motion.div key={era.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.5 }}>
-              <p className="mt-6 font-mono text-xs uppercase tracking-[0.3em] text-era">{era.theme} · Ato {era.year}</p>
-              <h1 className="mt-2 font-display text-6xl leading-none md:text-8xl">{era.title}</h1>
-              <p className="mt-3 max-w-lg text-lg text-foreground/80">{era.subtitle}</p>
-            </motion.div>
-          </AnimatePresence>
-          <div className="mt-8 flex gap-3 overflow-x-auto pb-2">
-            {era.works.map((w) => <MasterpieceCard key={w.id} work={w} onOpen={() => setWork(w)} />)}
-            {era.artifacts.map((a) => (
-              <motion.button key={a.id} whileHover={{ y: -4 }} onClick={() => setArtifact(a)} className="holo w-56 shrink-0 rounded-md p-4 text-left">
-                <Box className="h-6 w-6 text-era" />
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-era">Artefato 3D · STL</p>
-                <h3 className="mt-1 font-display text-xl leading-tight">{a.name}</h3>
-                <p className="mt-1 text-xs text-muted-foreground">{a.note}</p>
-              </motion.button>
-            ))}
-          </div>
-          <button onClick={() => jump("cap-1")} className="mt-10 self-start font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground">↓ Role para começar a leitura</button>
+          <button onClick={() => jump("cap-1")} className="mt-12 self-start rounded-md bg-era px-5 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-background">Começar a leitura →</button>
         </section>
 
         {CHAPTERS.map((c) => (
