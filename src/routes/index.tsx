@@ -82,10 +82,11 @@ function Index() {
       t = setTimeout(() => {
         const id = activeRef.current;
         if (id && window.location.hash !== `#${id}`) history.replaceState(history.state, "", `#${id}`);
-      }, 300);
+      }, "onscrollend" in window ? 0 : 900);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener("scroll", onScroll); };
+    const evt = "onscrollend" in window ? "scrollend" : "scroll";
+    window.addEventListener(evt, onScroll, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener(evt, onScroll); };
   }, []);
 
   const sc = scenes[activeId];

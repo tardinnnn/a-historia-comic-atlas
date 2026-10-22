@@ -23,9 +23,10 @@ export function HistoryTimeline({ items: all, activeId, onSelect }: { items: Doc
       if (box && el) box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2, behavior: "smooth" });
     };
     let t: ReturnType<typeof setTimeout> | undefined;
-    const onScroll = () => { clearTimeout(t); t = setTimeout(center, 250); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener("scroll", onScroll); };
+    const onScroll = () => { clearTimeout(t); t = setTimeout(center, "onscrollend" in window ? 0 : 900); };
+    const evt = "onscrollend" in window ? "scrollend" : "scroll";
+    window.addEventListener(evt, onScroll, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener(evt, onScroll); };
   }, [open]);
 
   return (
