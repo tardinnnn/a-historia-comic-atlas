@@ -75,23 +75,22 @@ function Index() {
 
       <main className="flex flex-col gap-6 px-6 pb-12 lg:flex-row lg:items-start lg:justify-between">
         {event ? (
-          <section className="max-w-3xl flex-1">
+          <section className="max-w-3xl flex-1 pt-6">
             <AnimatePresence mode="wait">
-              <motion.div key={event.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }}>
+              <motion.div key={event.id} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} transition={{ duration: 0.6 }}>
                 <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Cap. {event.chapter} · {CHAPTERS[event.chapter - 1]!.title} · {formatYear(event.year)}</p>
-                <h1 className="mt-2 font-display text-6xl leading-none md:text-7xl">{event.title}</h1>
+                <h1 className="mt-2 font-display text-6xl leading-none drop-shadow-lg md:text-8xl">{event.title}</h1>
                 <p className="mt-2 font-mono text-sm text-muted-foreground">{event.period}</p>
-                <p className="mt-3 max-w-xl text-lg text-foreground/85">{event.summary}</p>
-                <div className="holo mt-8 rounded-md p-5">
-                  <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-era">Estudo</h2>
-                  <ul className="mt-3 space-y-3">
-                    {event.details.map((d, i) => (
-                      <li key={d} className="flex gap-3"><span className="font-mono text-era">{String(i + 1).padStart(2, "0")}</span><span>{d}</span></li>
-                    ))}
-                  </ul>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/90 drop-shadow">{event.summary}</p>
+                <ul className="mt-8 max-w-2xl space-y-4">
+                  {event.details.map((d, i) => (
+                    <li key={d} className="flex gap-4 leading-relaxed drop-shadow"><span className="font-mono text-sm text-era">{String(i + 1).padStart(2, "0")}</span><span className="text-foreground/90">{d}</span></li>
+                  ))}
+                </ul>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {event.chapter === 1 && <Link to="/capitulo-1" className="rounded-sm bg-era px-4 py-2 font-mono text-[11px] font-semibold uppercase text-primary-foreground transition hover:brightness-110">Ler o estudo completo do Capítulo 1</Link>}
+                  <button onClick={() => setEvent(null)} className="rounded-sm px-4 py-2 font-mono text-[11px] uppercase text-foreground/80 ring-1 ring-foreground/25 transition hover:bg-accent hover:text-foreground">Voltar aos atos</button>
                 </div>
-                {event.chapter === 1 && <Link to="/capitulo-1" className="holo mt-4 mr-2 inline-block rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase text-era">Ler o estudo completo do Capítulo 1</Link>}
-                <button onClick={() => setEvent(null)} className="holo mt-4 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase">Voltar aos atos</button>
               </motion.div>
             </AnimatePresence>
           </section>
