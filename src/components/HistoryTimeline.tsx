@@ -5,7 +5,7 @@ import { CHAPTERS } from "@/data/timeline";
 
 export type DockItem = { id: string; chapter: number; label: string; title: string };
 
-export function HistoryTimeline({ items: all, activeId, onSelect }: { items: DockItem[]; activeId: string | null; onSelect: (id: string) => void }) {
+export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: { items: DockItem[]; activeId: string | null; onSelect: (id: string) => void }) {
   const [chapter, setChapter] = useState<number | null>(null);
   const [open, setOpen] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
