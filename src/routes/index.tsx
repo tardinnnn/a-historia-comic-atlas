@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Box } from "lucide-react";
 import { ERAS, type Work, type SceneFx } from "@/data/chronos";
@@ -72,9 +72,21 @@ function Index() {
     return () => obs.disconnect();
   }, []);
 
+  // atualiza o endereço (#tema) só quando a rolagem para, para não interromper o salto suave
+  const activeRef = useRef(activeId);
+  activeRef.current = activeId;
   useEffect(() => {
-    if (activeId && window.location.hash !== `#${activeId}`) history.replaceState(history.state, "", `#${activeId}`);
-  }, [activeId]);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const id = activeRef.current;
+        if (id && window.location.hash !== `#${id}`) history.replaceState(history.state, "", `#${id}`);
+      }, 300);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener("scroll", onScroll); };
+  }, []);
 
   const sc = scenes[activeId];
   useEffect(() => { setFreq(sc ? 40 + sc.chapter * 12 : era.drone); }, [sc, era.drone, setFreq]);
