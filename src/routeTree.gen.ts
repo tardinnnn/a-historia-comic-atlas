@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Capitulo1RouteImport } from './routes/capitulo-1'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Capitulo1Route = Capitulo1RouteImport.update({
+  id: '/capitulo-1',
+  path: '/capitulo-1',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/capitulo-1': typeof Capitulo1Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/capitulo-1': typeof Capitulo1Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/capitulo-1': typeof Capitulo1Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/capitulo-1'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/capitulo-1'
+  id: '__root__' | '/' | '/capitulo-1'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  Capitulo1Route: typeof Capitulo1Route
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capitulo-1': {
+      id: '/capitulo-1'
+      path: '/capitulo-1'
+      fullPath: '/capitulo-1'
+      preLoaderRoute: typeof Capitulo1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  Capitulo1Route: Capitulo1Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
