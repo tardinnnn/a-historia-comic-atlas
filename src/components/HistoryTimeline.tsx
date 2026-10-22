@@ -5,10 +5,10 @@ import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react"
 export type DockItem = { id: string; chapter: number; label: string; title: string };
 
 export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: { items: DockItem[]; activeId: string | null; onSelect: (id: string) => void }) {
-  const [chapter, setChapter] = useState<number | null>(null);
+  const chapter: number | null = null;
   const [open, setOpen] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
-  const items = useMemo(() => all.filter((e) => chapter === null || e.chapter === chapter), [all, chapter]);
+  const items = useMemo(() => all.filter(() => chapter === null), [all, chapter]);
   const idx = all.findIndex((e) => e.id === activeId);
   const step = (d: number) => {
     const next = all[Math.max(0, Math.min(all.length - 1, idx + d))];
