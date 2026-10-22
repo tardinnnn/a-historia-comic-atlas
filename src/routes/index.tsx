@@ -9,6 +9,23 @@ import { MasterpieceCard, MasterpieceModal } from "@/components/MasterpieceCard"
 import { STLViewerModal } from "@/components/STLViewerModal";
 import { useAmbient } from "@/hooks/use-ambient";
 import { HistoryTimeline } from "@/components/HistoryTimeline";
+import { CHAPTERS, formatYear, type TimelineEvent } from "@/data/timeline";
+import type { SceneFx } from "@/data/chronos";
+import cap1 from "@/assets/bg-cap1.jpg";
+import cap2 from "@/assets/bg-cap2.jpg";
+import cap3 from "@/assets/bg-cap3.jpg";
+import cap4 from "@/assets/bg-cap4.jpg";
+import cap5 from "@/assets/bg-cap5.jpg";
+import cap6 from "@/assets/bg-1939.jpg";
+
+const CHAPTER_SCENE: Record<number, { bg: string; accent: string; fx: SceneFx }> = {
+  1: { bg: cap1, accent: "oklch(0.78 0.11 65)", fx: { smoke: 3, fog: true, dust: 35 } },
+  2: { bg: cap2, accent: "oklch(0.8 0.1 80)", fx: { smoke: 6, fog: false, dust: 20 } },
+  3: { bg: cap3, accent: "oklch(0.75 0.05 240)", fx: { smoke: 7, fog: true, dust: 10 } },
+  4: { bg: cap4, accent: "oklch(0.78 0.09 195)", fx: { smoke: 0, fog: true, dust: 15 } },
+  5: { bg: cap5, accent: "oklch(0.72 0.15 50)", fx: { smoke: 14, fog: false, dust: 30 } },
+  6: { bg: cap6, accent: "oklch(0.78 0.08 75)", fx: { smoke: 8, fog: true, dust: 20 } },
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,13 +49,17 @@ function Index() {
   const [sound, setSound] = useState(false);
   const [work, setWork] = useState<Work | null>(null);
   const [artifact, setArtifact] = useState<(typeof era.artifacts)[number] | null>(null);
-  useAmbient(sound, era.drone);
+  const [event, setEvent] = useState<TimelineEvent | null>(null);
+  useAmbient(sound, event ? 40 + event.chapter * 12 : era.drone);
+  const cs = event ? CHAPTER_SCENE[event.chapter]! : null;
+  const scene = cs ? { id: event!.id, bg: cs.bg, fx: cs.fx } : { id: era.id, bg: era.bg, fx: era.fx };
+  const selectEvent = (e: TimelineEvent) => { setEvent(e); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
   const toggle = (id: DisciplineId) => setActive((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
   return (
-    <div className="relative min-h-screen font-sans text-foreground" style={{ ["--era" as string]: era.accent }}>
-      <ScenarioBackground era={era} />
+    <div className="relative min-h-screen font-sans text-foreground" style={{ ["--era" as string]: cs ? cs.accent : era.accent }}>
+      <ScenarioBackground scene={scene} />
 
       <header className="flex items-center justify-between px-6 py-4">
         <div className="font-mono text-xs uppercase tracking-[0.3em]">
@@ -50,6 +71,28 @@ function Index() {
       </header>
 
       <main className="flex flex-col gap-6 px-6 pb-12 lg:flex-row lg:items-start lg:justify-between">
+        {event ? (
+          <section className="max-w-3xl flex-1">
+            <AnimatePresence mode="wait">
+              <motion.div key={event.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }}>
+                <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Cap. {event.chapter} · {CHAPTERS[event.chapter - 1]!.title} · {formatYear(event.year)}</p>
+                <h1 className="mt-2 font-display text-6xl leading-none md:text-7xl">{event.title}</h1>
+                <p className="mt-2 font-mono text-sm text-muted-foreground">{event.period}</p>
+                <p className="mt-3 max-w-xl text-lg text-foreground/85">{event.summary}</p>
+                <div className="holo mt-8 rounded-md p-5">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-era">Estudo</h2>
+                  <ul className="mt-3 space-y-3">
+                    {event.details.map((d, i) => (
+                      <li key={d} className="flex gap-3"><span className="font-mono text-era">{String(i + 1).padStart(2, "0")}</span><span>{d}</span></li>
+                    ))}
+                  </ul>
+                </div>
+                <button onClick={() => setEvent(null)} className="holo mt-4 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase">Voltar aos atos</button>
+              </motion.div>
+            </AnimatePresence>
+          </section>
+        ) : (
+          <>
         <section className="max-w-2xl flex-1">
           <AnimatePresence mode="wait">
             <motion.div key={era.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }}>
@@ -81,15 +124,17 @@ function Index() {
             </motion.div>
           )}
         </AnimatePresence>
+          </>
+        )}
       </main>
 
-      <HistoryTimeline />
+      <HistoryTimeline selectedId={event?.id ?? null} onSelect={selectEvent} />
 
 
       <nav className="holo fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-md p-1.5">
         {ERAS.map((e) => (
-          <button key={e.id} onClick={() => setEraId(e.id)}
-            className={`rounded-sm px-3 py-2 text-left transition ${e.id === eraId ? "bg-era text-primary-foreground" : "hover:bg-accent"}`}>
+          <button key={e.id} onClick={() => { setEraId(e.id); setEvent(null); }}
+            className={`rounded-sm px-3 py-2 text-left transition ${!event && e.id === eraId ? "bg-era text-primary-foreground" : "hover:bg-accent"}`}>
             <span className="block font-mono text-sm font-semibold">{e.year}</span>
             <span className="hidden text-[10px] opacity-80 md:block">{e.title}</span>
           </button>
