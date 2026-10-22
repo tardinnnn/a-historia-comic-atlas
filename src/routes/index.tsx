@@ -5,6 +5,7 @@ import { Box, Layers, Volume2, VolumeX } from "lucide-react";
 import { ERAS, DISCIPLINES, type DisciplineId, type Work } from "@/data/chronos";
 import { ScenarioBackground } from "@/components/ScenarioBackground";
 import { DisciplineLensPanel } from "@/components/DisciplineLensPanel";
+import { SubjectNav } from "@/components/SubjectNav";
 import { MasterpieceCard, MasterpieceModal } from "@/components/MasterpieceCard";
 import { STLViewerModal } from "@/components/STLViewerModal";
 import { useAmbient } from "@/hooks/use-ambient";
@@ -62,8 +63,11 @@ function Index() {
       <ScenarioBackground scene={scene} />
 
       <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
-        <div className="font-mono text-xs uppercase tracking-[0.3em]">
-          <span className="text-era">Chronos</span> Imersivo
+        <div className="flex items-center gap-2">
+          <SubjectNav current={active} onEnter={(id) => { setActive(new Set([id])); setShowLens(true); setEvent(null); }} />
+          <div className="font-mono text-xs uppercase tracking-[0.3em]">
+            <span className="text-era">Chronos</span> Imersivo
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-1">
           {ERAS.map((e) => (
