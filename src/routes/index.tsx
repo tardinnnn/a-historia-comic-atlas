@@ -54,6 +54,11 @@ function Index() {
   const [lenses, setLenses] = useState<Set<DisciplineId>>(() => new Set<DisciplineId>(["historia"]));
   const toggleLens = (id: DisciplineId) => setLenses((p) => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n; });
   const allLenses = (on: boolean) => setLenses(new Set(on ? DISCIPLINES.map((d) => d.id) : []));
+  useEffect(() => {
+    const on = (e: Event) => setLenses(new Set([(e as CustomEvent<DisciplineId>).detail]));
+    window.addEventListener("chronos:materia", on);
+    return () => window.removeEventListener("chronos:materia", on);
+  }, []);
   const lensProps = { active: lenses, onToggle: toggleLens, onAll: allLenses };
 
   const { dock, scenes } = useMemo(() => {

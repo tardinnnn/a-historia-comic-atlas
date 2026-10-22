@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { CHAPTERS } from "@/data/timeline";
 import { useSound } from "@/hooks/use-sound";
+import { SubjectMenu } from "@/components/SubjectMenu";
 
 export function GlobalHeader() {
   const { sound, toggle } = useSound();
@@ -34,9 +35,12 @@ export function GlobalHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-scrim/55 backdrop-blur-md">
       <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 md:px-6">
-        <Link to="/" hash="topo" className="font-mono text-xs uppercase tracking-[0.3em]">
-          <span className="text-era">Chronos</span> <span className="hidden sm:inline">Imersivo</span>
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link to="/" hash="topo" className="font-mono text-xs uppercase tracking-[0.3em]">
+            <span className="text-era">Chronos</span> <span className="hidden sm:inline">Imersivo</span>
+          </Link>
+          <SubjectMenu />
+        </div>
 
         <div ref={ref} className="relative">
           <button onClick={() => setOpen((o) => !o)} aria-expanded={open}
@@ -46,7 +50,7 @@ export function GlobalHeader() {
           <AnimatePresence>
             {open && (
               <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-                className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-md border border-era/40 bg-background/95 py-2 shadow-2xl backdrop-blur-xl">
+                className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-md border border-era/40 bg-background py-2 shadow-2xl">
                 {CHAPTERS.map((c) => (
                   <li key={c.id}>
                     <Link to="/" hash={`cap-${c.id}`} onClick={() => setOpen(false)}
