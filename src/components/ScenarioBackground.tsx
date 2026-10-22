@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useMemo } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import type { SceneFx } from "@/data/chronos";
 
 export type Scene = { id: string; bg: string; fx: SceneFx };
@@ -21,11 +21,19 @@ export function ScenarioBackground({ scene }: { scene: Scene }) {
     dx: `${(rnd(i, 9) - 0.5) * 12}vw`, o: 0.3 + rnd(i, 10) * 0.6,
   })), [dust]);
 
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 40, damping: 20 }), sy = useSpring(my, { stiffness: 40, damping: 20 });
+  useEffect(() => {
+    const f = (e: PointerEvent) => { mx.set((e.clientX / window.innerWidth - 0.5) * -30); my.set((e.clientY / window.innerHeight - 0.5) * -20); };
+    window.addEventListener("pointermove", f);
+    return () => window.removeEventListener("pointermove", f);
+  }, [mx, my]);
+
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden bg-scrim">
       <AnimatePresence mode="sync">
-        <motion.div key={scene.id} className="absolute inset-0"
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }}>
+        <motion.div key={scene.id} className="absolute -inset-8" style={{ x: sx, y: sy }}
+          initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }}>
           <img src={scene.bg} alt="" width={1920} height={1088} className="fx-pan absolute inset-0 h-full w-full object-cover" />
         </motion.div>
       </AnimatePresence>
