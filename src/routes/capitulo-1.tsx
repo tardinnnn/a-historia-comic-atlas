@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ScenarioBackground } from "@/components/ScenarioBackground";
 import { TOPICS, REGIONS, SOURCES } from "@/data/chapter1";
+import { DriftParticles, Tilt, ParallaxLayer } from "@/components/ImmersiveFx";
 
 export const Route = createFileRoute("/capitulo-1")({
   head: () => ({
@@ -35,6 +36,7 @@ function Chapter1() {
   return (
     <div className="relative min-h-screen font-sans text-foreground" style={{ ["--era" as string]: topic.accent }}>
       <ScenarioBackground scene={{ id: topic.bg, bg: topic.bg, fx: topic.fx }} />
+      <DriftParticles />
       <div className="fixed left-0 top-0 z-50 h-1 bg-era transition-all duration-700" style={{ width: `${progress * 100}%` }} />
 
       <header className="sticky top-0 z-40 flex items-center justify-between bg-scrim/60 px-6 py-3 backdrop-blur">
@@ -42,7 +44,7 @@ function Chapter1() {
         <p className="hidden font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:block">{topic.region} · {topic.title}</p>
       </header>
 
-      <div className="mx-auto flex max-w-6xl gap-10 px-6">
+      <div className="relative z-[2] mx-auto flex max-w-6xl gap-10 px-6">
         <aside className="sticky top-20 hidden h-[calc(100vh-6rem)] w-56 shrink-0 overflow-y-auto py-8 lg:block">
           {REGIONS.map((r) => (
             <div key={r} className="mb-5">
@@ -71,27 +73,27 @@ function Chapter1() {
               {(idx === 0 || TOPICS[idx - 1]!.region !== t.region) && (
                 <p className="mb-8 font-display text-3xl text-era">{t.region}</p>
               )}
-              <div>
+              <ParallaxLayer speed={0.12}>
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-era">{t.period}</p>
                 <h2 className="mt-2 font-display text-5xl leading-tight md:text-6xl">{t.title}</h2>
                 <p className="mt-4 max-w-3xl text-lg text-foreground/90">{t.intro}</p>
-              </div>
+              </ParallaxLayer>
 
               <div className="mt-10 space-y-6">
                 {t.sections.map((s, i) => (
-                  <div key={s.h} className="holo max-w-3xl rounded-md p-6">
+                  <Tilt key={s.h} className="max-w-[75ch] border-l border-era/40 py-2 pl-6">
                     <h3 className="flex gap-3 font-display text-2xl"><span className="font-mono text-base text-era">{String(i + 1).padStart(2, "0")}</span>{s.h}</h3>
-                    <p className="mt-3 leading-relaxed text-foreground/85">{s.p}</p>
-                  </div>
+                    <p className="mt-3 text-[1.05rem] leading-[1.85] text-foreground/85">{s.p}</p>
+                  </Tilt>
                 ))}
               </div>
 
               <div className="mt-6 grid max-w-3xl gap-4 md:grid-cols-2">
-                <div className="holo rounded-md p-5">
+                <div className="py-2">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-era">Legado e destaques</p>
                   <ul className="mt-3 space-y-2 text-sm">{t.facts.map((f) => <li key={f}>• {f}</li>)}</ul>
                 </div>
-                <div className="holo rounded-md p-5">
+                <div className="py-2">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-era">Para aprofundar</p>
                   <ul className="mt-3 space-y-2 text-sm">{t.sources.map((k) => <li key={k}><em>{SOURCES[k]!.book}</em> — {SOURCES[k]!.author}</li>)}</ul>
                 </div>
