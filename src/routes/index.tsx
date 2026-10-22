@@ -10,6 +10,7 @@ import { HistoryTimeline, type DockItem } from "@/components/HistoryTimeline";
 import { DriftParticles } from "@/components/ImmersiveFx";
 import { CHAPTERS, TIMELINE, formatYear } from "@/data/timeline";
 import { TOPICS, SOURCES } from "@/data/chapter1";
+import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
 import cap2 from "@/assets/bg-cap2.jpg";
 import cap3 from "@/assets/bg-cap3.jpg";
@@ -119,9 +120,17 @@ function Index() {
 
         {CHAPTERS.map((c) => (
           <section key={c.id} id={`cap-${c.id}`} className="scroll-mt-20">
-            <header className="pb-6 pt-24">
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Capítulo {c.id}</p>
+            <header className="flex min-h-[90vh] flex-col justify-center pb-6 pt-24">
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Capítulo {c.id} · Introdução</p>
               <h2 className="mt-2 font-display text-5xl leading-none md:text-7xl">{c.title}</h2>
+              <p className="mt-6 max-w-2xl text-xl leading-relaxed text-foreground/85">{CHAPTER_GUIDES[c.id]?.intro}</p>
+              <p className="mt-6 max-w-2xl border-l-2 border-era pl-4 font-display text-2xl italic">{CHAPTER_GUIDES[c.id]?.question}</p>
+              <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-era">Neste capítulo</p>
+              <ul className="mt-3 flex max-w-3xl flex-wrap gap-x-5 gap-y-1 text-sm text-foreground/75">
+                {(c.id === 1 ? TOPICS.map((t) => ({ id: t.id, title: t.title })) : TIMELINE.filter((e) => e.chapter === c.id)).map((t) => (
+                  <li key={t.id}><button onClick={() => jump(t.id)} className="hover:text-era">{t.title}</button></li>
+                ))}
+              </ul>
             </header>
 
             {c.id === 1
@@ -162,6 +171,21 @@ function Index() {
                     </ul>
                   </article>
                 ))}
+            <div id={`cap-${c.id}-fim`} className="flex min-h-[80vh] scroll-mt-20 flex-col justify-center py-20">
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-era">Capítulo {c.id} · Conclusão</p>
+              <h3 className="mt-2 font-display text-4xl leading-tight md:text-6xl">O que você aprendeu</h3>
+              <p className="mt-4 max-w-2xl text-lg text-foreground/85">{CHAPTER_GUIDES[c.id]?.conclusion}</p>
+              <ol className="mt-8 max-w-[75ch] space-y-4 border-l border-era/40 pl-6">
+                {CHAPTER_GUIDES[c.id]?.takeaways.map((k, i) => (
+                  <li key={k} className="flex gap-4 leading-[1.8]"><span className="font-mono text-sm text-era">{String(i + 1).padStart(2, "0")}</span><span>{k}</span></li>
+                ))}
+              </ol>
+              {c.id < CHAPTERS.length && (
+                <button onClick={() => jump(`cap-${c.id + 1}`)} className="mt-10 self-start rounded-md bg-era px-5 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-background">
+                  Seguir para o Capítulo {c.id + 1} →
+                </button>
+              )}
+            </div>
           </section>
         ))}
       </main>
