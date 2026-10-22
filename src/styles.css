@@ -160,3 +160,43 @@
     color: var(--color-foreground);
   }
 }
+
+/* Fundos animados: fumaça, névoa e poeira */
+@keyframes smoke-rise {
+  0% { transform: translate3d(0, 20vh, 0) scale(0.6); opacity: 0; }
+  20% { opacity: var(--smoke-o, 0.35); }
+  100% { transform: translate3d(var(--smoke-dx, 8vw), -70vh, 0) scale(1.8); opacity: 0; }
+}
+@keyframes fog-drift {
+  from { transform: translateX(-25%); }
+  to { transform: translateX(0%); }
+}
+@keyframes dust-fall {
+  0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translate3d(var(--dust-dx, 6vw), 110vh, 0); opacity: 0; }
+}
+@keyframes bg-pan {
+  0% { transform: scale(1.1) translate(0, 0); }
+  50% { transform: scale(1.14) translate(-1.5%, -1%); }
+  100% { transform: scale(1.1) translate(0, 0); }
+}
+.fx-smoke {
+  position: absolute; border-radius: 9999px; filter: blur(40px);
+  background: radial-gradient(circle, color-mix(in oklab, var(--foreground) 55%, transparent), transparent 70%);
+  animation: smoke-rise linear infinite;
+}
+.fx-fog {
+  position: absolute; inset: auto 0 0 0; height: 45%; width: 200%;
+  background: repeating-radial-gradient(ellipse 30% 60% at 20% 80%, color-mix(in oklab, var(--foreground) 12%, transparent), transparent 60%);
+  filter: blur(30px); animation: fog-drift 60s linear infinite alternate;
+}
+.fx-dust {
+  position: absolute; top: 0; width: 3px; height: 3px; border-radius: 9999px;
+  background: var(--era); box-shadow: 0 0 6px var(--era);
+  animation: dust-fall linear infinite;
+}
+.fx-pan { animation: bg-pan 40s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-smoke, .fx-fog, .fx-dust, .fx-pan { animation: none; }
+}
