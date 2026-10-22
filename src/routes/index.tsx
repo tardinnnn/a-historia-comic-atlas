@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Box, Layers, Volume2, VolumeX } from "lucide-react";
@@ -65,9 +65,12 @@ function Index() {
         <div className="font-mono text-xs uppercase tracking-[0.3em]">
           <span className="text-era">Chronos</span> Imersivo
         </div>
-        <button onClick={() => setSound((s) => !s)} className="holo flex items-center gap-2 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase">
-          {sound ? <Volume2 className="h-4 w-4 text-era" /> : <VolumeX className="h-4 w-4" />} Ambiente
-        </button>
+        <div className="flex gap-2">
+          <Link to="/capitulo-1" className="holo rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase text-era">Cap. 1 · Primeiras Civilizações</Link>
+          <button onClick={() => setSound((s) => !s)} className="holo flex items-center gap-2 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase">
+            {sound ? <Volume2 className="h-4 w-4 text-era" /> : <VolumeX className="h-4 w-4" />} Ambiente
+          </button>
+        </div>
       </header>
 
       <main className="flex flex-col gap-6 px-6 pb-12 lg:flex-row lg:items-start lg:justify-between">
