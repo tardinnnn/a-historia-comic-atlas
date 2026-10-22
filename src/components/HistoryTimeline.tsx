@@ -10,7 +10,11 @@ export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: 
   const [open, setOpen] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
   const items = useMemo(() => all.filter((e) => chapter === null || e.chapter === chapter), [all, chapter]);
-  const scroll = (d: number) => ref.current?.scrollBy({ left: d * 480, behavior: "smooth" });
+  const idx = all.findIndex((e) => e.id === activeId);
+  const step = (d: number) => {
+    const next = all[Math.max(0, Math.min(all.length - 1, idx + d))];
+    if (next) onSelect(next.id);
+  };
   const pills = [{ id: null as number | null, label: "Todos" }, ...CHAPTERS.map((c) => ({ id: c.id as number | null, label: `${c.id}. ${c.title}` }))];
 
   // mantém o nó ativo visível na doca (só quando a rolagem da página termina, para não interrompê-la)
@@ -44,8 +48,17 @@ export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: 
                   className={`shrink-0 whitespace-nowrap text-xs transition ${chapter === p.id ? "text-era" : "text-muted-foreground hover:text-foreground"}`}>{p.label}</button>
               ))}
             </div>
-            <button onClick={() => scroll(-1)} aria-label="Voltar" className="rounded-full p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"><ChevronLeft className="h-4 w-4" /></button>
-            <button onClick={() => scroll(1)} aria-label="Avançar" className="rounded-full p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"><ChevronRight className="h-4 w-4" /></button>
+          </div>
+        )}
+        <div className="flex shrink-0 items-center gap-1">
+          <button onClick={() => step(-1)} disabled={idx <= 0} aria-label="Retroceder no tempo"
+            className="flex items-center gap-1 rounded-sm border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/90 transition hover:bg-accent disabled:opacity-30">
+            <ChevronLeft className="h-4 w-4 text-era" /> Anterior
+          </button>
+          <button onClick={() => step(1)} disabled={idx >= all.length - 1} aria-label="Avançar no tempo"
+            className="flex items-center gap-1 rounded-sm border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/90 transition hover:bg-accent disabled:opacity-30">
+            Próximo <ChevronRight className="h-4 w-4 text-era" />
+          </button>
           </div>
         )}
       </div>
