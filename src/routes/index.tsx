@@ -8,6 +8,7 @@ import { DisciplineLensPanel } from "@/components/DisciplineLensPanel";
 import { MasterpieceCard, MasterpieceModal } from "@/components/MasterpieceCard";
 import { STLViewerModal } from "@/components/STLViewerModal";
 import { useAmbient } from "@/hooks/use-ambient";
+import { HistoryTimeline } from "@/components/HistoryTimeline";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,7 +49,7 @@ function Index() {
         </button>
       </header>
 
-      <main className="flex flex-col gap-6 px-6 pb-32 lg:flex-row lg:items-start lg:justify-between">
+      <main className="flex flex-col gap-6 px-6 pb-12 lg:flex-row lg:items-start lg:justify-between">
         <section className="max-w-2xl flex-1">
           <AnimatePresence mode="wait">
             <motion.div key={era.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6 }}>
@@ -81,6 +82,9 @@ function Index() {
           )}
         </AnimatePresence>
       </main>
+
+      <HistoryTimeline />
+
 
       <nav className="holo fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-md p-1.5">
         {ERAS.map((e) => (
