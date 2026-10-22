@@ -1,21 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
-import { CHAPTERS } from "@/data/timeline";
 
 export type DockItem = { id: string; chapter: number; label: string; title: string };
 
 export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: { items: DockItem[]; activeId: string | null; onSelect: (id: string) => void }) {
-  const [chapter, setChapter] = useState<number | null>(null);
+  const chapter: number | null = null;
   const [open, setOpen] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
-  const items = useMemo(() => all.filter((e) => chapter === null || e.chapter === chapter), [all, chapter]);
+  const items = useMemo(() => all.filter(() => chapter === null), [all, chapter]);
   const idx = all.findIndex((e) => e.id === activeId);
   const step = (d: number) => {
     const next = all[Math.max(0, Math.min(all.length - 1, idx + d))];
     if (next) onSelect(next.id);
   };
-  const pills = [{ id: null as number | null, label: "Todos" }, ...CHAPTERS.map((c) => ({ id: c.id as number | null, label: `${c.id}. ${c.title}` }))];
 
   // mantém o nó ativo visível na doca (só quando a rolagem da página termina, para não interrompê-la)
   const activeRef = useRef(activeId);
@@ -40,16 +38,6 @@ export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: 
           {open ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
           Linha do tempo
         </button>
-        {open && (
-          <div className="flex min-w-0 items-center gap-1">
-            <div className="hidden min-w-0 gap-4 overflow-x-auto [scrollbar-width:none] md:flex">
-              {pills.map((p) => (
-                <button key={String(p.id)} onClick={() => setChapter(p.id)}
-                  className={`shrink-0 whitespace-nowrap text-xs transition ${chapter === p.id ? "text-era" : "text-muted-foreground hover:text-foreground"}`}>{p.label}</button>
-              ))}
-            </div>
-          </div>
-        )}
         <div className="flex shrink-0 items-center gap-1">
           <button onClick={() => step(-1)} disabled={idx <= 0} aria-label="Retroceder no tempo"
             className="flex items-center gap-1 rounded-sm border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/90 transition hover:bg-accent disabled:opacity-30">

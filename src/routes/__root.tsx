@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import { SoundProvider } from "@/hooks/use-sound";
 import { GlobalHeader } from "@/components/GlobalHeader";
-import { ChapterSideNav } from "@/components/ChapterSideNav";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -127,7 +126,6 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SoundProvider>
         <GlobalHeader />
-        <ChapterSideNav />
         <Outlet />
       </SoundProvider>
     </QueryClientProvider>
