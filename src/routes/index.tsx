@@ -82,6 +82,9 @@ function Index() {
         </AnimatePresence>
       </main>
 
+      <HistoryTimeline />
+
+
       <nav className="holo fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-md p-1.5">
         {ERAS.map((e) => (
           <button key={e.id} onClick={() => setEraId(e.id)}
