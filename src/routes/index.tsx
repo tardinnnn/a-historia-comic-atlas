@@ -72,22 +72,6 @@ function Index() {
     return () => obs.disconnect();
   }, []);
 
-  // atualiza o endereço (#tema) só quando a rolagem para, para não interromper o salto suave
-  const activeRef = useRef(activeId);
-  activeRef.current = activeId;
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const onScroll = () => {
-      clearTimeout(t);
-      t = setTimeout(() => {
-        const id = activeRef.current;
-        if (id && window.location.hash !== `#${id}`) history.replaceState(history.state, "", `#${id}`);
-      }, "onscrollend" in window ? 0 : 900);
-    };
-    const evt = "onscrollend" in window ? "scrollend" : "scroll";
-    window.addEventListener(evt, onScroll, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener(evt, onScroll); };
-  }, []);
 
   const sc = scenes[activeId];
   useEffect(() => { setFreq(sc ? 40 + sc.chapter * 12 : era.drone); }, [sc, era.drone, setFreq]);
