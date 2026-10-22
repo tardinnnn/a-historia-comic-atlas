@@ -12,6 +12,8 @@ import { CHAPTERS, TIMELINE, formatYear } from "@/data/timeline";
 import { TOPICS, SOURCES } from "@/data/chapter1";
 import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
+import { TopicLenses } from "@/components/TopicLenses";
+import { DISCIPLINES, type DisciplineId } from "@/data/chronos";
 import cap2 from "@/assets/bg-cap2.jpg";
 import cap3 from "@/assets/bg-cap3.jpg";
 import cap4 from "@/assets/bg-cap4.jpg";
@@ -49,6 +51,10 @@ function Index() {
   const [artifact, setArtifact] = useState<(typeof era.artifacts)[number] | null>(null);
   const [activeId, setActiveId] = useState<string>("");
   const { setFreq } = useSound();
+  const [lenses, setLenses] = useState<Set<DisciplineId>>(() => new Set<DisciplineId>(["historia"]));
+  const toggleLens = (id: DisciplineId) => setLenses((p) => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const allLenses = (on: boolean) => setLenses(new Set(on ? DISCIPLINES.map((d) => d.id) : []));
+  const lensProps = { active: lenses, onToggle: toggleLens, onAll: allLenses };
 
   const { dock, scenes } = useMemo(() => {
     const dock: DockItem[] = [];
@@ -151,6 +157,7 @@ function Index() {
                         <ul className="mt-3 space-y-2 text-sm">{t.sources.map((k) => <li key={k}><em>{SOURCES[k]!.book}</em> — {SOURCES[k]!.author}</li>)}</ul>
                       </div>
                     </div>
+                    <TopicLenses title={t.title} {...lensProps} />
                   </article>
                 ))
               : TIMELINE.filter((e) => e.chapter === c.id).map((e) => (
@@ -163,6 +170,7 @@ function Index() {
                         <li key={d} className="flex gap-4 leading-[1.8]"><span className="font-mono text-sm text-era">{String(i + 1).padStart(2, "0")}</span><span className="text-foreground/85">{d}</span></li>
                       ))}
                     </ul>
+                    <TopicLenses title={e.title} {...lensProps} />
                   </article>
                 ))}
             <div id={`cap-${c.id}-fim`} className="flex min-h-[80vh] scroll-mt-20 flex-col justify-center py-20">
