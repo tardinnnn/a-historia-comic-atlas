@@ -6,6 +6,11 @@ import fenicia from "@/assets/c1-fenicia.jpg";
 import oriente from "@/assets/c1-oriente.jpg";
 import egeu from "@/assets/c1-egeu.jpg";
 import americas from "@/assets/c1-americas.jpg";
+import egitoNovo from "@/assets/c1-egito-novo.jpg";
+import assiria from "@/assets/c1-assiria.jpg";
+import vedica from "@/assets/c1-vedica.jpg";
+import china from "@/assets/c1-china.jpg";
+import micenas from "@/assets/c1-micenas.jpg";
 import type { SceneFx } from "@/data/chronos";
 
 export type Source = { book: string; author: string };
@@ -68,7 +73,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "egito-medio-novo", region: "Oriente Médio e África", title: "Antigo Egito — Médio e Novo Império", period: "c. 2055 – 30 a.C.",
-    bg: egito, accent: "oklch(0.75 0.12 55)", fx: { smoke: 3, fog: false, dust: 30 },
+    bg: egitoNovo, accent: "oklch(0.75 0.12 55)", fx: { smoke: 3, fog: false, dust: 30 },
     intro: "Depois da crise, o Egito se reergueu duas vezes, chegou ao auge como império militar e, por fim, caiu sob o domínio de potências estrangeiras.",
     sections: [
       { h: "O Médio Império e Osíris", p: "Mentuhotep II reunificou o país a partir de Tebas (c. 2055 a.C.). Houve obras de irrigação no Faium e florescimento da literatura. A religião se tornou mais acessível: o culto a Osíris, deus da morte e do renascimento, prometia vida eterna não só ao faraó, mas a qualquer pessoa que passasse pelo julgamento da alma." },
@@ -107,7 +112,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "assiria", region: "Oriente Médio e África", title: "Assíria", period: "c. 2025 – 609 a.C.",
-    bg: guerra, accent: "oklch(0.65 0.16 30)", fx: { smoke: 16, fog: false, dust: 45 },
+    bg: assiria, accent: "oklch(0.65 0.16 30)", fx: { smoke: 16, fog: false, dust: 45 },
     intro: "A partir da cidade de Assur, no alto Tigre, os assírios criaram a máquina de guerra mais temida da Antiguidade e o maior império que o mundo havia visto até então.",
     sections: [
       { h: "Independência e ascensão", p: "Assur começou como centro comercial que negociava estanho e tecidos com a Anatólia. Depois de períodos sob domínio babilônico e de Mitanni, a Assíria se tornou independente no século XIV a.C. e, a partir do século IX a.C., iniciou uma expansão constante." },
@@ -146,7 +151,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "vedica", region: "Extremo Oriente", title: "A Era Védica e o Hinduísmo", period: "c. 1500 – 500 a.C.",
-    bg: oriente, accent: "oklch(0.78 0.15 60)", fx: { smoke: 5, fog: true, dust: 20 },
+    bg: vedica, accent: "oklch(0.78 0.15 60)", fx: { smoke: 5, fog: true, dust: 20 },
     intro: "A chegada de povos de língua indo-ariana ao norte da Índia deu origem a uma cultura de pastores e guerreiros cujos hinos sagrados formam a base do hinduísmo.",
     sections: [
       { h: "Os arianos", p: "Por volta de 1500 a.C., grupos que falavam uma língua indo-europeia (aparentada ao persa, ao grego e ao latim) migraram da Ásia Central para o Punjab. Eram pastores seminômades, com cavalos e carros. Os historiadores hoje falam mais em migração gradual do que em uma invasão militar súbita. Com o tempo, ocuparam o vale do Ganges e passaram à agricultura com ferro." },
@@ -159,7 +164,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "china", region: "Extremo Oriente", title: "A Antiga Civilização Chinesa", period: "c. 2070 – 256 a.C.",
-    bg: oriente, accent: "oklch(0.65 0.15 25)", fx: mist,
+    bg: china, accent: "oklch(0.65 0.15 25)", fx: mist,
     intro: "No vale do Rio Amarelo, a China desenvolveu uma civilização com escrita, bronze e filosofia própria, que se manteria contínua até os dias de hoje.",
     sections: [
       { h: "Dinastia Xia", p: "Segundo a tradição, a Xia foi a primeira dinastia, fundada por Yu, o Grande, que teria controlado as enchentes do Rio Amarelo. Por muito tempo considerada lendária, ela é hoje associada por muitos arqueólogos à cultura de Erlitou (c. 1900–1500 a.C.), com palácios e os primeiros bronzes." },
@@ -185,7 +190,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "micenica", region: "Europa", title: "A Civilização Micênica", period: "c. 1600 – 1100 a.C.",
-    bg: egeu, accent: "oklch(0.75 0.11 70)", fx: { smoke: 6, fog: false, dust: 25 },
+    bg: micenas, accent: "oklch(0.75 0.11 70)", fx: { smoke: 6, fog: false, dust: 25 },
     intro: "Os primeiros gregos construíram reinos guerreiros no continente, herdaram a cultura de Creta e deixaram as memórias que inspiraram Homero.",
     sections: [
       { h: "Cidades fortificadas", p: "Micenas, Tirinto, Pilos e Tebas eram cidadelas no alto de colinas, protegidas por muralhas de blocos tão enormes que os gregos posteriores diziam ter sido erguidas por gigantes, os ciclopes. A Porta dos Leões, em Micenas, e os túmulos de cúpula (tholos) mostram o poder dos reis (wanax)." },
