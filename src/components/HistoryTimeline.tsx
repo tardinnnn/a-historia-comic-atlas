@@ -32,20 +32,20 @@ export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: 
   }, [open]);
 
   return (
-    <nav aria-label="Linha do tempo" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-scrim/70 backdrop-blur-md">
+    <nav aria-label="Linha do tempo" className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-ink bg-scrim/90 backdrop-blur-md">
       <div className="flex items-center justify-between gap-3 px-4 pt-2 md:px-6">
-        <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-era">
+        <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-mustard">
           {open ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
           Linha do tempo
         </button>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button onClick={() => step(-1)} disabled={idx <= 0} aria-label="Retroceder no tempo"
-            className="flex items-center gap-1 rounded-sm border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/90 transition hover:bg-accent disabled:opacity-30">
-            <ChevronLeft className="h-4 w-4 text-era" /> Anterior
+            className="btn-comic flex items-center gap-1 bg-cobalt px-2.5 py-1 font-condensed text-[11px] uppercase tracking-[0.1em] text-paper disabled:opacity-40">
+            <ChevronLeft className="h-4 w-4" /> Anterior
           </button>
           <button onClick={() => step(1)} disabled={idx >= all.length - 1} aria-label="Avançar no tempo"
-            className="flex items-center gap-1 rounded-sm border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/90 transition hover:bg-accent disabled:opacity-30">
-            Próximo <ChevronRight className="h-4 w-4 text-era" />
+            className="btn-comic flex items-center gap-1 bg-cobalt px-2.5 py-1 font-condensed text-[11px] uppercase tracking-[0.1em] text-paper disabled:opacity-40">
+            Próximo <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -57,9 +57,9 @@ export function HistoryTimeline({ items: all = [], activeId = null, onSelect }: 
                 const on = e.id === activeId;
                 return (
                   <button key={e.id} data-dock={e.id} onClick={() => onSelect(e.id)} aria-current={on ? "true" : undefined}
-                    className={`flex w-40 shrink-0 flex-col rounded-sm border-t-2 px-3 py-2 text-left transition ${on ? "border-era bg-era/15" : "border-border hover:bg-accent"}`}>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-era">{e.label}</span>
-                    <span className="mt-0.5 line-clamp-1 text-sm">{e.title}</span>
+                    className={`flex w-40 shrink-0 flex-col border-2 border-ink px-3 py-2 text-left shadow-[3px_3px_0_0_var(--ink)] transition ${on ? "bg-mustard text-ink" : "bg-card text-foreground hover:bg-accent"}`}>
+                    <span className={`font-mono text-[10px] uppercase tracking-wider ${on ? "text-ink/80" : "text-mustard"}`}>{e.label}</span>
+                    <span className="mt-0.5 line-clamp-1 font-condensed text-sm uppercase tracking-wide">{e.title}</span>
                   </button>
                 );
               })}
