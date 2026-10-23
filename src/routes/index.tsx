@@ -174,13 +174,13 @@ function renderTopics(c: number, lensProps: LensProps) {
       <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-14">
         <p className="inline-block bg-vivid-red px-3 py-1 font-condensed text-xs uppercase tracking-[0.2em] text-paper shadow-[3px_3px_0_0_var(--ink)]">{t.region} · {t.period}</p>
         <h3 className="headline mt-3 text-4xl leading-tight text-paper drop-shadow-[3px_3px_0_var(--ink)] md:text-5xl">{t.title}</h3>
-        <p className="mt-4 max-w-3xl border-l-[6px] border-mustard bg-card/85 p-4 text-lg text-foreground/95">{t.intro}</p>
+        <p className="mt-4 max-w-3xl border-l-[6px] border-era bg-card/85 p-4 text-lg text-foreground/95">{t.intro}</p>
         <div className="mt-8 space-y-5">
           {t.sections.map((s, i) => (
             <div key={s.h} className="panel max-w-[75ch] p-4">
               <h4 className="flex items-baseline gap-3">
-                <span className="inline-block bg-mustard px-2 py-0.5 font-mono text-sm text-ink">{String(i + 1).padStart(2, "0")}</span>
-                <span className="headline text-xl text-mustard">{s.h}</span>
+                <span className="inline-block bg-era px-2 py-0.5 font-mono text-sm text-ink">{String(i + 1).padStart(2, "0")}</span>
+                <span className="headline text-xl text-era">{s.h}</span>
               </h4>
               <p className="mt-3 text-[1.05rem] leading-[1.85] text-foreground/90">{s.p}</p>
             </div>
@@ -188,11 +188,11 @@ function renderTopics(c: number, lensProps: LensProps) {
         </div>
         <div className="mt-8 grid max-w-3xl gap-5 md:grid-cols-2">
           <div className="panel p-4">
-            <p className="font-condensed text-[12px] uppercase tracking-[0.2em] text-mustard">Legado e destaques</p>
+            <p className="font-condensed text-[12px] uppercase tracking-[0.2em] text-era">Legado e destaques</p>
             <ul className="mt-3 space-y-2 text-sm text-foreground/90">{t.facts.map((f) => <li key={f}>★ {f}</li>)}</ul>
           </div>
           <div className="panel p-4">
-            <p className="font-condensed text-[12px] uppercase tracking-[0.2em] text-mustard">Para aprofundar</p>
+            <p className="font-condensed text-[12px] uppercase tracking-[0.2em] text-era">Para aprofundar</p>
             <ul className="mt-3 space-y-2 text-sm text-foreground/90">{t.sources.map((k) => <li key={k}><em>{SOURCES[k]!.book}</em> — {SOURCES[k]!.author}</li>)}</ul>
           </div>
         </div>
