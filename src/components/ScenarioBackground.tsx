@@ -37,6 +37,8 @@ export function ScenarioBackground({ scene }: { scene: Scene }) {
           <img src={scene.bg} alt="" width={1920} height={1088} className="fx-pan absolute inset-0 h-full w-full object-cover" />
         </motion.div>
       </AnimatePresence>
+      {/* Pontilhado de meio-tom clássico de HQ sobre a ilustração */}
+      <div className="halftone absolute inset-0 opacity-25 mix-blend-overlay" />
       {fog && <div className="fx-fog" />}
       {smokes.map((s, i) => (
         <span key={`s${scene.id}${i}`} className="fx-smoke" style={{

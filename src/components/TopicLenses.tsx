@@ -17,24 +17,24 @@ const VIEW: Record<DisciplineId, (t: string) => string> = {
 
 type Props = { title: string; active: Set<DisciplineId>; onToggle: (id: DisciplineId) => void; onAll: (on: boolean) => void };
 
-/** Lentes disciplinares no fluxo do texto: botões + análise visível de cada lente ativa. */
+/** Lentes disciplinares no fluxo do texto: botões + análise visível de cada lente ativa, em caixas de legenda de HQ. */
 export function TopicLenses({ title, active, onToggle, onAll }: Props) {
   return (
-    <div className="mt-10 max-w-3xl border-t border-era/30 pt-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-era">Lentes disciplinares ({active.size}/11)</p>
+    <div className="mt-10 max-w-3xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-y-[3px] border-ink bg-vivid-red px-3 py-1.5">
+        <p className="font-condensed text-xs uppercase tracking-[0.2em] text-paper">Lentes disciplinares ({active.size}/11)</p>
         <div className="flex gap-2">
-          <button onClick={() => onAll(true)} className="rounded-sm border border-era/50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-foreground/85 hover:text-foreground">Todas</button>
-          <button onClick={() => onAll(false)} className="rounded-sm border border-era/50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-foreground/85 hover:text-foreground">Nenhuma</button>
+          <button onClick={() => onAll(true)} className="border-2 border-ink bg-paper px-2 py-0.5 font-condensed text-[11px] uppercase tracking-wider text-ink shadow-[2px_2px_0_0_var(--ink)] hover:bg-mustard">Todas</button>
+          <button onClick={() => onAll(false)} className="border-2 border-ink bg-paper px-2 py-0.5 font-condensed text-[11px] uppercase tracking-wider text-ink shadow-[2px_2px_0_0_var(--ink)] hover:bg-mustard">Nenhuma</button>
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <div className="mt-3 flex flex-wrap gap-2">
         {DISCIPLINES.map((d) => {
           const Icon = LENS_ICONS[d.id];
           const on = active.has(d.id);
           return (
             <button key={d.id} onClick={() => onToggle(d.id)} aria-pressed={on}
-              className={`flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs transition ${on ? "border-2 border-era text-era" : "border-border text-muted-foreground hover:text-foreground"}`}>
+              className={`flex items-center gap-1.5 border-2 border-ink px-2.5 py-1 font-condensed text-xs uppercase tracking-wide shadow-[2px_2px_0_0_var(--ink)] transition ${on ? "bg-mustard text-ink" : "bg-card text-muted-foreground hover:text-foreground"}`}>
               <Icon className="h-3.5 w-3.5" /> {d.name}
             </button>
           );
@@ -42,9 +42,9 @@ export function TopicLenses({ title, active, onToggle, onAll }: Props) {
       </div>
       <div className="mt-5 space-y-4">
         {DISCIPLINES.filter((d) => active.has(d.id)).map((d) => (
-          <div key={d.id} className="border-l-2 border-era pl-4">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-era">{d.name} · {d.focus}</p>
-            <p className="mt-1 leading-relaxed text-foreground/85">{VIEW[d.id](title)}</p>
+          <div key={d.id} className="border-2 border-ink bg-card p-4 shadow-[4px_4px_0_0_var(--ink)]">
+            <p className="inline-block bg-cobalt px-2 py-0.5 font-condensed text-[11px] uppercase tracking-wider text-paper">{d.name}</p>
+            <p className="mt-2 leading-relaxed text-foreground/90">{VIEW[d.id](title)}</p>
           </div>
         ))}
       </div>

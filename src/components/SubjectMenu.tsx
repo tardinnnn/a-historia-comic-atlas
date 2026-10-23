@@ -28,16 +28,16 @@ export function SubjectMenu() {
   return (
     <div ref={ref} className="relative">
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open}
-        className="flex items-center gap-2 rounded-sm px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/90 transition hover:bg-accent">
-        Matéria <span className="hidden normal-case tracking-normal text-era md:inline">· {cur[2]}</span>
-        <ChevronDown className={`h-3.5 w-3.5 text-era transition ${open ? "rotate-180" : ""}`} />
+        className="btn-comic flex items-center gap-2 bg-cobalt px-3 py-1.5 font-condensed text-xs uppercase tracking-[0.15em] text-paper">
+        Matéria <span className="hidden normal-case tracking-normal text-paper/80 md:inline">· {cur[2]}</span>
+        <ChevronDown className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <ul className="absolute left-0 top-full z-50 mt-2 w-64 rounded-md border border-era/40 bg-background py-2 shadow-2xl">
+        <ul className="absolute left-0 top-full z-50 mt-3 w-64 border-[3px] border-ink bg-background py-2 shadow-[6px_6px_0_0_var(--ink)]">
           {OPTIONS.map(([id, icon, name]) => (
             <li key={id}>
               <button onClick={() => pick(id)}
-                className={`flex w-full gap-3 px-4 py-2 text-left text-sm transition hover:bg-accent ${id === sel ? "text-era" : ""}`}>
+                className={`flex w-full gap-3 px-4 py-2 text-left font-condensed text-sm uppercase tracking-wide transition hover:bg-accent ${id === sel ? "text-mustard" : ""}`}>
                 <span>{icon}</span>{name}
               </button>
             </li>
