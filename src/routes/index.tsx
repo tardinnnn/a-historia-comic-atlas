@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [eraId, setEraId] = useState(ERAS[0]!.id);
+  const [eraId] = useState(ERAS[0]!.id);
   const era = ERAS.find((e) => e.id === eraId)!;
   const [work, setWork] = useState<Work | null>(null);
   const [artifact, setArtifact] = useState<(typeof era.artifacts)[number] | null>(null);
@@ -120,9 +120,7 @@ function Index() {
           <button onClick={() => jump("cap-1")} className="btn-comic mt-12 self-start bg-mustard px-6 py-3 font-condensed text-sm uppercase tracking-[0.2em] text-ink">Começar a leitura →</button>
         </section>
 
-        {TIMELINE.length >= 0 && (
-          <ChapterSections jump={jump} lensProps={lensProps} />
-        )}
+        <ChapterSections jump={jump} lensProps={lensProps} />
       </main>
 
       <HistoryTimeline items={dock} activeId={activeId} onSelect={jump} />
@@ -136,8 +134,6 @@ function Index() {
 type LensProps = { active: Set<DisciplineId>; onToggle: (id: DisciplineId) => void; onAll: (on: boolean) => void };
 
 function ChapterSections({ jump, lensProps }: { jump: (id: string) => void; lensProps: LensProps }) {
-  const { setEraId } = { setEraId: (_v: string) => {} };
-  void setEraId;
   const CHAPTERS = [1, 2, 3, 4, 5, 6];
   return (
     <>
