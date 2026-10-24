@@ -235,3 +235,26 @@
 @media (prefers-reduced-motion: reduce) {
   .fx-smoke, .fx-fog, .fx-dust, .fx-pan { animation: none; }
 }
+
+/* Página de revista (padrão "Mundo Estranho"): folha clara, texto preto, colunas */
+@utility mag-page {
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 0 var(--ink);
+}
+/* Faixa vermelha de seção, como no sumário da revista */
+@utility mag-bar {
+  background-color: var(--vivid-red);
+  color: var(--paper);
+  border-radius: 9999px 0 0 9999px;
+  box-shadow: 0 4px 0 0 color-mix(in oklab, var(--ink) 35%, transparent);
+}
+/* Selo preto pequeno acima da manchete */
+@utility mag-kicker {
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
