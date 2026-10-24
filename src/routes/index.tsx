@@ -185,7 +185,7 @@ function renderTopics(c: number, lensProps: LensProps) {
           <div className="mt-8 gap-8 md:columns-2">
             {t.sections.map((s) => (
               <div key={s.h} className="mb-6 break-inside-avoid">
-                <h4 className="font-condensed text-2xl font-bold uppercase leading-tight" style={{ color: "var(--era)" }}>{s.h}</h4>
+                <h4 className="font-condensed text-2xl font-bold uppercase leading-tight" style={{ color: "color-mix(in oklab, var(--era) 55%, var(--ink))" }}>{s.h}</h4>
                 <p className="mt-2 text-[1rem] leading-[1.7]">{s.p}</p>
               </div>
             ))}
