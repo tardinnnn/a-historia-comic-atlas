@@ -140,16 +140,22 @@ function ChapterSections({ jump, lensProps }: { jump: (id: string) => void; lens
       {CHAPTERS.map((c) => (
         <section key={c} id={`cap-${c}`} className="scroll-mt-24">
           <header className="flex min-h-[85vh] flex-col justify-center pb-6 pt-24">
-            <p className="ribbon inline-block self-start bg-cobalt px-6 py-1.5 font-condensed text-xs uppercase tracking-[0.3em] text-paper shadow-[4px_4px_0_0_var(--ink)]">Capítulo {c} · Introdução</p>
-            <h2 className="headline mt-4 text-5xl leading-none text-paper drop-shadow-[4px_4px_0_var(--ink)] md:text-7xl">{chapterTitle(c)}</h2>
-            <p className="mt-6 max-w-2xl border-l-[6px] border-mustard bg-card/85 p-4 text-xl leading-relaxed text-foreground/90">{CHAPTER_GUIDES[c]?.intro}</p>
-            <p className="panel-paper mt-6 max-w-2xl p-5 font-display text-2xl italic leading-snug">{CHAPTER_GUIDES[c]?.question}</p>
-            <p className="mt-8 font-condensed text-[12px] uppercase tracking-[0.25em] text-mustard">Neste capítulo</p>
-            <ul className="mt-3 flex max-w-3xl flex-wrap gap-2">
-              {chapterTopics(c).map((t) => (
-                <li key={t.id}><button onClick={() => jump(t.id)} className="btn-comic bg-card px-3 py-1 font-condensed text-xs uppercase tracking-wide text-foreground hover:bg-accent">{t.title}</button></li>
-              ))}
-            </ul>
+            <div className="mag-page p-6 md:p-10">
+              <h2 className="mag-bar headline -mr-6 px-6 py-2 text-3xl leading-none md:-mr-10 md:text-5xl">{c}. {chapterTitle(c)}</h2>
+              <p className="mt-6 text-lg font-semibold leading-relaxed">{CHAPTER_GUIDES[c]?.intro}</p>
+              <p className="mt-4 border-l-[6px] border-vivid-red pl-4 font-condensed text-2xl font-bold uppercase leading-snug">{CHAPTER_GUIDES[c]?.question}</p>
+              <p className="mt-8 font-condensed text-sm font-bold uppercase tracking-[0.2em] text-vivid-red">Neste capítulo</p>
+              <ol className="mt-2 space-y-1">
+                {chapterTopics(c).map((t, i) => (
+                  <li key={t.id}>
+                    <button onClick={() => jump(t.id)} className="flex items-baseline gap-3 text-left hover:text-vivid-red">
+                      <span className="headline w-10 shrink-0 text-right text-xl">{i + 1}.</span>
+                      <span className="font-condensed text-lg font-semibold">{t.title}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </header>
           {renderTopics(c, lensProps)}
           <Conclusion id={c} jump={jump} />
@@ -171,29 +177,28 @@ function chapterTopics(c: number): { id: string; title: string }[] {
 function renderTopics(c: number, lensProps: LensProps) {
   if (c === 1) {
     return TOPICS.map((t) => (
-      <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-14">
-        <p className="inline-block bg-vivid-red px-3 py-1 font-condensed text-xs uppercase tracking-[0.2em] text-paper shadow-[3px_3px_0_0_var(--ink)]">{t.region} · {t.period}</p>
-        <h3 className="headline mt-3 text-4xl leading-tight text-paper drop-shadow-[3px_3px_0_var(--ink)] md:text-5xl">{t.title}</h3>
-        <p className="mt-4 max-w-3xl border-l-[6px] border-era bg-card/85 p-4 text-lg text-foreground/95">{t.intro}</p>
-        <div className="mt-8 space-y-5">
-          {t.sections.map((s, i) => (
-            <div key={s.h} className="panel max-w-[75ch] p-4">
-              <h4 className="flex items-baseline gap-3">
-                <span className="inline-block bg-era px-2 py-0.5 font-mono text-sm text-ink">{String(i + 1).padStart(2, "0")}</span>
-                <span className="headline text-xl text-era">{s.h}</span>
-              </h4>
-              <p className="mt-3 text-[1.05rem] leading-[1.85] text-foreground/90">{s.p}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 grid max-w-3xl gap-5 md:grid-cols-2">
-          <div className="panel p-4">
-            <p className="font-condensed text-[12px] uppercase tracking-[0.2em] text-era">Legado e destaques</p>
-            <ul className="mt-3 space-y-2 text-sm text-foreground/90">{t.facts.map((f) => <li key={f}>★ {f}</li>)}</ul>
+      <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-10">
+        <div className="mag-page p-6 md:p-10">
+          <p className="mag-kicker inline-block px-2 py-0.5 text-xs">{t.region} · {t.period}</p>
+          <h3 className="mt-2 font-condensed text-4xl font-bold leading-[1.05] md:text-6xl">{t.title}</h3>
+          <p className="mt-4 text-lg font-semibold leading-relaxed">{t.intro}</p>
+          <div className="mt-8 gap-8 md:columns-2">
+            {t.sections.map((s) => (
+              <div key={s.h} className="mb-6 break-inside-avoid">
+                <h4 className="font-condensed text-2xl font-bold uppercase leading-tight" style={{ color: "color-mix(in oklab, var(--era) 55%, var(--ink))" }}>{s.h}</h4>
+                <p className="mt-2 text-[1rem] leading-[1.7]">{s.p}</p>
+              </div>
+            ))}
           </div>
-          <div className="panel p-4">
-            <p className="font-condensed text-[12px] uppercase tracking-[0.2em] text-era">Para aprofundar</p>
-            <ul className="mt-3 space-y-2 text-sm text-foreground/90">{t.sources.map((k) => <li key={k}><em>{SOURCES[k]!.book}</em> — {SOURCES[k]!.author}</li>)}</ul>
+          <div className="mt-4 grid gap-5 md:grid-cols-2">
+            <div className="border-2 border-ink p-4" style={{ background: "color-mix(in oklab, var(--era) 22%, var(--paper))" }}>
+              <p className="font-condensed text-lg font-bold uppercase">Legado e destaques</p>
+              <ul className="mt-2 space-y-2 text-sm">{t.facts.map((f) => <li key={f}>▸ {f}</li>)}</ul>
+            </div>
+            <div className="border-2 border-ink p-4">
+              <p className="font-condensed text-lg font-bold uppercase">Para aprofundar</p>
+              <ul className="mt-2 space-y-2 text-sm">{t.sources.map((k) => <li key={k}><em>{SOURCES[k]!.book}</em> — {SOURCES[k]!.author}</li>)}</ul>
+            </div>
           </div>
         </div>
         <TopicLenses title={t.title} {...lensProps} />
@@ -201,18 +206,19 @@ function renderTopics(c: number, lensProps: LensProps) {
     ));
   }
   return TIMELINE.filter((e) => e.chapter === c).map((e) => (
-    <article key={e.id} id={e.id} data-topic className="scroll-mt-24 py-12">
-      <p className="inline-block bg-vivid-red px-3 py-1 font-condensed text-xs uppercase tracking-[0.2em] text-paper shadow-[3px_3px_0_0_var(--ink)]">{formatYear(e.year)} · {e.period}</p>
-      <h3 className="headline mt-3 text-4xl leading-tight text-paper drop-shadow-[3px_3px_0_var(--ink)]">{e.title}</h3>
-      <p className="mt-3 max-w-3xl border-l-[6px] border-mustard bg-card/85 p-4 text-lg text-foreground/95">{e.summary}</p>
-      <ul className="mt-6 max-w-[75ch] space-y-4">
-        {e.details.map((d, i) => (
-          <li key={d} className="panel flex gap-4 p-4 leading-[1.8]">
-            <span className="inline-block h-fit shrink-0 bg-cobalt px-2 py-0.5 font-mono text-sm text-paper">{String(i + 1).padStart(2, "0")}</span>
-            <span className="text-foreground/90">{d}</span>
-          </li>
-        ))}
-      </ul>
+    <article key={e.id} id={e.id} data-topic className="scroll-mt-24 py-10">
+      <div className="mag-page p-6 md:p-10">
+        <p className="mag-kicker inline-block px-2 py-0.5 text-xs">{formatYear(e.year)} · {e.period}</p>
+        <h3 className="mt-2 font-condensed text-4xl font-bold leading-[1.05] md:text-5xl">{e.title}</h3>
+        <p className="mt-4 text-lg font-semibold leading-relaxed">{e.summary}</p>
+        <div className="mt-6 gap-8 md:columns-2">
+          {e.details.map((d, i) => (
+            <p key={d} className="mb-4 break-inside-avoid leading-[1.7]">
+              <span className="headline mr-2 text-vivid-red">{i + 1}.</span>{d}
+            </p>
+          ))}
+        </div>
+      </div>
       <TopicLenses title={e.title} {...lensProps} />
     </article>
   ));
