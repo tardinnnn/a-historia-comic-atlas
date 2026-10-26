@@ -7,6 +7,7 @@ export const CHAPTERS: (Chapter & { parts: number[] })[] = [
   { id: 3, title: "Idade Média", parts: [3] },
   { id: 4, title: "Idade Moderna", parts: [4] },
   { id: 5, title: "Idade Contemporânea", parts: [5] },
+  { id: 6, title: "História do Brasil", parts: [7] },
 ];
 
 /** Era (1–5) a que pertence um bloco de conteúdo. */
