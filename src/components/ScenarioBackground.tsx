@@ -33,7 +33,7 @@ export function ScenarioBackground({ scene }: { scene: Scene }) {
     <div className="fixed inset-0 -z-10 overflow-hidden bg-scrim">
       <AnimatePresence mode="sync">
         <motion.div key={scene.id} className="absolute -inset-8" style={{ x: sx, y: sy }}
-          initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }}>
+          initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
           <img src={scene.bg} alt="" width={1920} height={1088} className="fx-pan absolute inset-0 h-full w-full object-cover" />
         </motion.div>
       </AnimatePresence>
