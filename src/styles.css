@@ -238,7 +238,9 @@
 
 /* Página de revista (padrão "Mundo Estranho"): folha clara, texto preto, colunas */
 @utility mag-page {
-  background-color: var(--paper);
+  /* Folha translúcida: deixa a ilustração de fundo aparecer por trás do texto */
+  background-color: color-mix(in oklab, var(--paper) 68%, transparent);
+  backdrop-filter: blur(1.5px);
   color: var(--ink);
   border: 3px solid var(--ink);
   box-shadow: 8px 8px 0 0 var(--ink);
