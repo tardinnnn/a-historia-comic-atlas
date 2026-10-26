@@ -12,6 +12,7 @@ import { PRE_TOPICS, PRE_SOURCES } from "@/data/chapter0";
 import { MEDIA_TOPICS, MEDIA_SOURCES } from "@/data/chapter-media";
 import { MODERNA_TOPICS, MODERNA_SOURCES } from "@/data/chapter-moderna";
 import { CONTEMP_TOPICS, CONTEMP_SOURCES } from "@/data/chapter-contemporanea";
+import { BRASIL_TOPICS, BRASIL_SOURCES } from "@/data/chapter-brasil";
 import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
 import { DISCIPLINES, type DisciplineId } from "@/data/chronos";
@@ -68,11 +69,12 @@ function Index() {
     const dock: DockItem[] = [];
     const scenes: Record<string, Scene> = {};
     PRE_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(0), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 0 }; });
+    BRASIL_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(7), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 7 }; });
     CONTEMP_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(5), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 5 }; });
     MODERNA_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(4), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 4 }; });
     MEDIA_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(3), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 3 }; });
     TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(1), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 1 }; });
-    TIMELINE.filter((e) => e.chapter > 6).forEach((e) => {
+    TIMELINE.filter((e) => e.chapter > 7).forEach((e) => {
       dock.push({ id: e.id, chapter: eraOf(e.chapter), label: formatYear(e.year), title: e.title });
       scenes[e.id] = { ...CHAPTER_SCENE[e.chapter]!, chapter: e.chapter };
     });
@@ -117,7 +119,7 @@ function Index() {
           <p className="ribbon inline-block self-start bg-vivid-red px-6 py-1.5 font-condensed text-xs uppercase tracking-[0.3em] text-paper shadow-[4px_4px_0_0_var(--ink)]">Bem-vindo ao</p>
           <h1 className="headline mt-4 text-6xl leading-none text-paper drop-shadow-[4px_4px_0_var(--ink)] md:text-8xl">Chronos <span className="text-mustard">Imersivo</span></h1>
           <p className="mt-5 max-w-2xl border-l-[6px] border-mustard bg-card/85 p-4 text-lg leading-relaxed text-foreground/90">
-            Um estudo de história para ler como uma viagem: das primeiras civilizações à nova ordem mundial, em cinco grandes eras — da Pré-História à Idade Contemporânea e mais de cem temas.
+            Um estudo de história para ler como uma viagem: das primeiras civilizações à nova ordem mundial, em cinco grandes eras — da Pré-História à Idade Contemporânea —, mais um capítulo de História do Brasil e mais de cem temas.
           </p>
           <div className="mt-12 grid max-w-3xl gap-x-10 gap-y-6 sm:grid-cols-2">
             {[
@@ -156,6 +158,7 @@ const ERA_INTRO: Record<number, { intro: string; question: string }> = {
   2: { intro: "Com a escrita nascem as primeiras civilizações: impérios no Oriente, cidades gregas e o poder de Roma.", question: "O que os povos antigos inventaram que ainda usamos hoje?" },
   3: { intro: "Da queda de Roma às grandes navegações: reinos, igrejas, califados e impérios que redesenharam o mundo.", question: "A Idade Média foi mesmo a 'Idade das Trevas'?" },
   4: { intro: "Navegações, Renascimento, reformas religiosas e impérios coloniais colocam o mundo inteiro em contato.", question: "Como o encontro entre continentes mudou a vida de todos?" },
+  6: { intro: "Dos povos originários aos dias de hoje: colônia, império, repúblicas, ditaduras e democracia na formação do Brasil.", question: "Como o passado explica o Brasil de hoje?" },
   5: { intro: "Das revoluções do século XVIII às guerras mundiais e ao mundo globalizado de hoje.", question: "Como chegamos ao mundo em que vivemos agora?" },
 };
 
@@ -193,6 +196,7 @@ function ChapterSections({ jump, lensProps }: { jump: (id: string) => void; lens
 }
 
 function chapterTopics(c: number): { id: string; title: string }[] {
+  if (c === 7) return BRASIL_TOPICS.map((t) => ({ id: t.id, title: t.title }));
   if (c === 5) return CONTEMP_TOPICS.map((t) => ({ id: t.id, title: t.title }));
   if (c === 4) return MODERNA_TOPICS.map((t) => ({ id: t.id, title: t.title }));
   if (c === 3) return MEDIA_TOPICS.map((t) => ({ id: t.id, title: t.title }));
@@ -202,9 +206,9 @@ function chapterTopics(c: number): { id: string; title: string }[] {
 }
 
 function renderTopics(c: number, lensProps: LensProps) {
-  if (c <= 5) {
-    const list = c === 0 ? PRE_TOPICS : c === 3 ? MEDIA_TOPICS : c === 4 ? MODERNA_TOPICS : c === 5 ? CONTEMP_TOPICS : TOPICS;
-    const src = c === 0 ? PRE_SOURCES : c === 3 ? MEDIA_SOURCES : c === 4 ? MODERNA_SOURCES : c === 5 ? CONTEMP_SOURCES : SOURCES;
+  if (c <= 5 || c === 7) {
+    const list = c === 0 ? PRE_TOPICS : c === 3 ? MEDIA_TOPICS : c === 4 ? MODERNA_TOPICS : c === 5 ? CONTEMP_TOPICS : c === 7 ? BRASIL_TOPICS : TOPICS;
+    const src = c === 0 ? PRE_SOURCES : c === 3 ? MEDIA_SOURCES : c === 4 ? MODERNA_SOURCES : c === 5 ? CONTEMP_SOURCES : c === 7 ? BRASIL_SOURCES : SOURCES;
     return list.map((t) => (
       <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-10">
         <div className="mag-page p-6 md:p-10">
@@ -266,7 +270,7 @@ function Conclusion({ id: c, era, jump }: { id: number; era: number; jump: (id: 
           </li>
         ))}
       </ol>
-      {era < 5 && ERA_LIST[era - 1]!.parts.at(-1) === c && (
+      {era < ERA_LIST.length && ERA_LIST[era - 1]!.parts.at(-1) === c && (
         <button onClick={() => jump(`cap-${era + 1}`)} className="btn-comic mt-10 self-start bg-mustard px-6 py-3 font-condensed text-sm uppercase tracking-[0.2em] text-ink">
           Seguir para {ERA_LIST[era]!.title} →
         </button>
