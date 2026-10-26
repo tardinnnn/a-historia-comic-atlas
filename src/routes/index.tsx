@@ -6,11 +6,12 @@ import { MasterpieceModal } from "@/components/MasterpieceCard";
 import { STLViewerModal } from "@/components/STLViewerModal";
 import { HistoryTimeline, type DockItem } from "@/components/HistoryTimeline";
 import { DriftParticles } from "@/components/ImmersiveFx";
-import { TIMELINE, formatYear } from "@/data/timeline";
+import { TIMELINE, CHAPTERS as ERA_LIST, eraOf, formatYear } from "@/data/timeline";
 import { TOPICS, SOURCES } from "@/data/chapter1";
 import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
 import { DISCIPLINES, type DisciplineId } from "@/data/chronos";
+import cap1 from "@/assets/bg-cap1.jpg";
 import cap2 from "@/assets/bg-cap2.jpg";
 import cap3 from "@/assets/bg-cap3.jpg";
 import cap4 from "@/assets/bg-cap4.jpg";
@@ -18,6 +19,7 @@ import cap5 from "@/assets/bg-cap5.jpg";
 import cap6 from "@/assets/bg-cap6.jpg";
 
 const CHAPTER_SCENE: Record<number, { bg: string; accent: string; fx: SceneFx }> = {
+  0: { bg: cap1, accent: "var(--vivid-red)", fx: { smoke: 4, fog: true, dust: 25 } },
   2: { bg: cap2, accent: "var(--mustard)", fx: { smoke: 6, fog: false, dust: 20 } },
   3: { bg: cap3, accent: "var(--cobalt)", fx: { smoke: 7, fog: true, dust: 10 } },
   4: { bg: cap4, accent: "var(--mustard)", fx: { smoke: 0, fog: true, dust: 15 } },
@@ -61,9 +63,9 @@ function Index() {
   const { dock, scenes } = useMemo(() => {
     const dock: DockItem[] = [];
     const scenes: Record<string, Scene> = {};
-    TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: 1, label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 1 }; });
-    TIMELINE.filter((e) => e.chapter > 1).forEach((e) => {
-      dock.push({ id: e.id, chapter: e.chapter, label: formatYear(e.year), title: e.title });
+    TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(1), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 1 }; });
+    TIMELINE.filter((e) => e.chapter !== 1).forEach((e) => {
+      dock.push({ id: e.id, chapter: eraOf(e.chapter), label: formatYear(e.year), title: e.title });
       scenes[e.id] = { ...CHAPTER_SCENE[e.chapter]!, chapter: e.chapter };
     });
     dock.sort((a, b) => a.chapter - b.chapter);
@@ -98,7 +100,7 @@ function Index() {
           <p className="ribbon inline-block self-start bg-vivid-red px-6 py-1.5 font-condensed text-xs uppercase tracking-[0.3em] text-paper shadow-[4px_4px_0_0_var(--ink)]">Bem-vindo ao</p>
           <h1 className="headline mt-4 text-6xl leading-none text-paper drop-shadow-[4px_4px_0_var(--ink)] md:text-8xl">Chronos <span className="text-mustard">Imersivo</span></h1>
           <p className="mt-5 max-w-2xl border-l-[6px] border-mustard bg-card/85 p-4 text-lg leading-relaxed text-foreground/90">
-            Um estudo de história para ler como uma viagem: das primeiras civilizações à nova ordem mundial, em seis capítulos e mais de cem temas.
+            Um estudo de história para ler como uma viagem: das primeiras civilizações à nova ordem mundial, em cinco grandes eras — da Pré-História à Idade Contemporânea e mais de cem temas.
           </p>
           <div className="mt-12 grid max-w-3xl gap-x-10 gap-y-6 sm:grid-cols-2">
             {[
@@ -132,20 +134,27 @@ function Index() {
 
 type LensProps = { active: Set<DisciplineId>; onToggle: (id: DisciplineId) => void; onAll: (on: boolean) => void };
 
+const ERA_INTRO: Record<number, { intro: string; question: string }> = {
+  1: { intro: "Milhões de anos antes da escrita, nossos ancestrais aprenderam a fazer ferramentas, dominar o fogo, plantar e criar animais.", question: "Como um grupo de caçadores nômades virou a humanidade que constrói cidades?" },
+  2: { intro: "Com a escrita nascem as primeiras civilizações: impérios no Oriente, cidades gregas e o poder de Roma.", question: "O que os povos antigos inventaram que ainda usamos hoje?" },
+  3: { intro: "Da queda de Roma às grandes navegações: reinos, igrejas, califados e impérios que redesenharam o mundo.", question: "A Idade Média foi mesmo a 'Idade das Trevas'?" },
+  4: { intro: "Navegações, Renascimento, reformas religiosas e impérios coloniais colocam o mundo inteiro em contato.", question: "Como o encontro entre continentes mudou a vida de todos?" },
+  5: { intro: "Das revoluções do século XVIII às guerras mundiais e ao mundo globalizado de hoje.", question: "Como chegamos ao mundo em que vivemos agora?" },
+};
+
 function ChapterSections({ jump, lensProps }: { jump: (id: string) => void; lensProps: LensProps }) {
-  const CHAPTERS = [1, 2, 3, 4, 5, 6];
   return (
     <>
-      {CHAPTERS.map((c) => (
-        <section key={c} id={`cap-${c}`} className="scroll-mt-24">
+      {ERA_LIST.map((era) => (
+        <section key={era.id} id={`cap-${era.id}`} className="scroll-mt-24">
           <header className="flex min-h-[85vh] flex-col justify-center pb-6 pt-24">
             <div className="mag-page p-6 md:p-10">
-              <h2 className="mag-bar headline -mr-6 px-6 py-2 text-3xl leading-none md:-mr-10 md:text-5xl">{c}. {chapterTitle(c)}</h2>
-              <p className="mt-6 text-lg font-semibold leading-relaxed">{CHAPTER_GUIDES[c]?.intro}</p>
-              <p className="mt-4 border-l-[6px] border-vivid-red pl-4 font-condensed text-2xl font-bold uppercase leading-snug">{CHAPTER_GUIDES[c]?.question}</p>
+              <h2 className="mag-bar headline -mr-6 px-6 py-2 text-3xl leading-none md:-mr-10 md:text-5xl">{era.id}. {era.title}</h2>
+              <p className="mt-6 text-lg font-semibold leading-relaxed">{ERA_INTRO[era.id]?.intro}</p>
+              <p className="mt-4 border-l-[6px] border-vivid-red pl-4 font-condensed text-2xl font-bold uppercase leading-snug">{ERA_INTRO[era.id]?.question}</p>
               <p className="mt-8 font-condensed text-sm font-bold uppercase tracking-[0.2em] text-vivid-red">Neste capítulo</p>
               <ol className="mt-2 space-y-1">
-                {chapterTopics(c).map((t, i) => (
+                {era.parts.flatMap(chapterTopics).map((t, i) => (
                   <li key={t.id}>
                     <button onClick={() => jump(t.id)} className="flex items-baseline gap-3 text-left hover:text-vivid-red">
                       <span className="headline w-10 shrink-0 text-right text-xl">{i + 1}.</span>
@@ -156,16 +165,14 @@ function ChapterSections({ jump, lensProps }: { jump: (id: string) => void; lens
               </ol>
             </div>
           </header>
-          {renderTopics(c, lensProps)}
-          <Conclusion id={c} jump={jump} />
+          {era.parts.map((p) => renderTopics(p, lensProps))}
+          <div id={`cap-${era.id}-fim`} className="scroll-mt-24">
+            {era.parts.filter((p) => CHAPTER_GUIDES[p]).map((p) => <Conclusion key={p} id={p} era={era.id} jump={jump} />)}
+          </div>
         </section>
       ))}
     </>
   );
-}
-
-function chapterTitle(c: number): string {
-  return ([, "Primeiros Impérios e Civilizações", "O Mundo Antigo", "A Idade Média", "O Mundo em Movimento", "Revoluções e Imperialismo Europeu", "Uma Nova Ordem Mundial"] as const)[c]!;
 }
 
 function chapterTopics(c: number): { id: string; title: string }[] {
@@ -221,11 +228,11 @@ function renderTopics(c: number, lensProps: LensProps) {
   ));
 }
 
-function Conclusion({ id: c, jump }: { id: number; jump: (id: string) => void }) {
+function Conclusion({ id: c, era, jump }: { id: number; era: number; jump: (id: string) => void }) {
   const g = CHAPTER_GUIDES[c];
   return (
-    <div id={`cap-${c}-fim`} className="flex min-h-[80vh] scroll-mt-24 flex-col justify-center py-20">
-      <p className="ribbon inline-block self-start bg-vivid-red px-6 py-1.5 font-condensed text-xs uppercase tracking-[0.3em] text-paper shadow-[4px_4px_0_0_var(--ink)]">Capítulo {c} · Conclusão</p>
+    <div className="flex min-h-[80vh] flex-col justify-center py-20">
+      <p className="ribbon inline-block self-start bg-vivid-red px-6 py-1.5 font-condensed text-xs uppercase tracking-[0.3em] text-paper shadow-[4px_4px_0_0_var(--ink)]">Capítulo {era} · Conclusão</p>
       <h3 className="headline mt-4 text-4xl leading-tight text-paper drop-shadow-[3px_3px_0_var(--ink)] md:text-6xl">O que você aprendeu</h3>
       <p className="mt-4 max-w-2xl border-l-[6px] border-mustard bg-card/85 p-4 text-lg text-foreground/90">{g?.conclusion}</p>
       <ol className="mt-8 max-w-[75ch] space-y-4">
@@ -236,9 +243,9 @@ function Conclusion({ id: c, jump }: { id: number; jump: (id: string) => void })
           </li>
         ))}
       </ol>
-      {c < 6 && (
-        <button onClick={() => jump(`cap-${c + 1}`)} className="btn-comic mt-10 self-start bg-mustard px-6 py-3 font-condensed text-sm uppercase tracking-[0.2em] text-ink">
-          Seguir para o Capítulo {c + 1} →
+      {era < 5 && ERA_LIST[era - 1]!.parts.at(-1) === c && (
+        <button onClick={() => jump(`cap-${era + 1}`)} className="btn-comic mt-10 self-start bg-mustard px-6 py-3 font-condensed text-sm uppercase tracking-[0.2em] text-ink">
+          Seguir para {ERA_LIST[era]!.title} →
         </button>
       )}
     </div>
