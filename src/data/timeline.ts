@@ -1,13 +1,16 @@
 export type Chapter = { id: number; title: string };
 
-export const CHAPTERS: Chapter[] = [
-  { id: 1, title: "Primeiros Impérios e Civilizações" },
-  { id: 2, title: "O Mundo Antigo" },
-  { id: 3, title: "A Idade Média" },
-  { id: 4, title: "O Mundo em Movimento" },
-  { id: 5, title: "Revoluções e Imperialismo Europeu" },
-  { id: 6, title: "Uma Nova Ordem Mundial" },
+/** Grandes eras exibidas na leitura; `parts` = blocos de conteúdo (0 = Pré-História) que compõem cada era. */
+export const CHAPTERS: (Chapter & { parts: number[] })[] = [
+  { id: 1, title: "Pré-História", parts: [0] },
+  { id: 2, title: "Antiguidade", parts: [1, 2] },
+  { id: 3, title: "Idade Média", parts: [3] },
+  { id: 4, title: "Idade Moderna", parts: [4] },
+  { id: 5, title: "Idade Contemporânea", parts: [5, 6] },
 ];
+
+/** Era (1–5) a que pertence um bloco de conteúdo. */
+export const eraOf = (part: number) => CHAPTERS.find((c) => c.parts.includes(part))!.id;
 
 export type TimelineEvent = {
   id: string;
@@ -25,6 +28,11 @@ const ev = (chapter: number, title: string, period: string, year: number, summar
 });
 
 const RAW: TimelineEvent[] = [
+  // PRÉ-HISTÓRIA
+  ev(0, "Os primeiros humanos", "c. 7 milhões–300 mil anos atrás", -3000000, "Na África surgem os hominídeos, ancestrais que andavam sobre duas pernas.", ["Australopithecus, como a famosa 'Lucy' (c. 3,2 milhões de anos), já caminhava ereto.", "O Homo habilis fabricou as primeiras ferramentas de pedra lascada.", "O Homo erectus dominou o fogo e saiu da África rumo à Ásia e à Europa."]),
+  ev(0, "Paleolítico: a Idade da Pedra Lascada", "c. 2,5 milhões–10 mil a.C.", -300000, "O Homo sapiens surge e se espalha pelo planeta vivendo da caça e da coleta.", ["Grupos nômades seguiam os animais e as estações em busca de alimento.", "Os neandertais conviveram com o Homo sapiens na Europa até cerca de 40 mil anos atrás.", "Pinturas rupestres como as de Lascaux (França) e da Serra da Capivara (Brasil)."]),
+  ev(0, "Neolítico: a Revolução Agrícola", "c. 10.000–4000 a.C.", -10000, "A agricultura e a domesticação de animais fixam os humanos à terra.", ["Começa no Crescente Fértil com trigo e cevada; depois arroz na China e milho na América.", "Surgem aldeias permanentes como Jericó e Çatalhüyük.", "Pedra polida, cerâmica e tecelagem mudam o cotidiano."]),
+  ev(0, "Idade dos Metais", "c. 4000–1000 a.C.", -4000, "Cobre, bronze e ferro transformam ferramentas, armas e comércio.", ["O bronze (cobre + estanho) dá nome a uma era de guerreiros e trocas.", "Monumentos de pedra como Stonehenge marcam o calendário e o sagrado.", "As aldeias crescem até virar as primeiras cidades — e a escrita encerra a Pré-História."]),
   // CAPÍTULO 1
   ev(1, "Suméria", "c. 4500–1900 a.C.", -4500, "Primeira civilização urbana da Mesopotâmia, entre o Tigre e o Eufrates.", ["Cidades-Estado como Ur, Uruk e Lagash, cada uma com seu zigurate e deus protetor.", "Inventou a escrita cuneiforme (c. 3200 a.C.), a roda e o sistema sexagesimal.", "Epopeia de Gilgamesh e o império acádio de Sargão (c. 2334 a.C.), o primeiro império conhecido."]),
   ev(1, "Antigo Egito: o Antigo Império", "c. 2686–2181 a.C.", -2686, "Era das pirâmides, após a unificação do Alto e Baixo Egito por Menés (c. 3100 a.C.).", ["Faraó visto como deus vivo; administração centralizada e escribas.", "Pirâmide de degraus de Djoser (arquiteto Imhotep) e a Grande Pirâmide de Quéops em Gizé.", "Termina com secas, enfraquecimento do poder real e o Primeiro Período Intermediário."]),
