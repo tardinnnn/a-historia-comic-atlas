@@ -194,7 +194,7 @@ function chapterTopics(c: number): { id: string; title: string }[] {
 
 function renderTopics(c: number, lensProps: LensProps) {
   if (c <= 1) {
-    const list = c === 0 ? PRE_TOPICS : TOPICS;
+    const list = (c === 0 ? PRE_TOPICS : TOPICS) as typeof PRE_TOPICS;
     const src: Record<string, { book: string; author: string }> = c === 0 ? PRE_SOURCES : SOURCES;
     return list.map((t) => (
       <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-10">
