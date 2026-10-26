@@ -8,6 +8,7 @@ import { HistoryTimeline, type DockItem } from "@/components/HistoryTimeline";
 import { DriftParticles } from "@/components/ImmersiveFx";
 import { TIMELINE, CHAPTERS as ERA_LIST, eraOf, formatYear } from "@/data/timeline";
 import { TOPICS, SOURCES } from "@/data/chapter1";
+import { PRE_TOPICS, PRE_SOURCES } from "@/data/chapter0";
 import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
 import { DISCIPLINES, type DisciplineId } from "@/data/chronos";
@@ -63,8 +64,9 @@ function Index() {
   const { dock, scenes } = useMemo(() => {
     const dock: DockItem[] = [];
     const scenes: Record<string, Scene> = {};
+    PRE_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(0), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 0 }; });
     TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(1), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 1 }; });
-    TIMELINE.filter((e) => e.chapter !== 1).forEach((e) => {
+    TIMELINE.filter((e) => e.chapter > 1).forEach((e) => {
       dock.push({ id: e.id, chapter: eraOf(e.chapter), label: formatYear(e.year), title: e.title });
       scenes[e.id] = { ...CHAPTER_SCENE[e.chapter]!, chapter: e.chapter };
     });
@@ -185,13 +187,16 @@ function ChapterSections({ jump, lensProps }: { jump: (id: string) => void; lens
 }
 
 function chapterTopics(c: number): { id: string; title: string }[] {
+  if (c === 0) return PRE_TOPICS.map((t) => ({ id: t.id, title: t.title }));
   if (c === 1) return TOPICS.map((t) => ({ id: t.id, title: t.title }));
   return TIMELINE.filter((e) => e.chapter === c).map((e) => ({ id: e.id, title: e.title }));
 }
 
 function renderTopics(c: number, lensProps: LensProps) {
-  if (c === 1) {
-    return TOPICS.map((t) => (
+  if (c <= 1) {
+    const list = (c === 0 ? PRE_TOPICS : TOPICS) as typeof PRE_TOPICS;
+    const src: Record<string, { book: string; author: string }> = c === 0 ? PRE_SOURCES : SOURCES;
+    return list.map((t) => (
       <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-10">
         <div className="mag-page p-6 md:p-10">
           <p className="mag-kicker inline-block px-2 py-0.5 text-xs">{t.region} · {t.period}</p>
@@ -212,7 +217,7 @@ function renderTopics(c: number, lensProps: LensProps) {
             </div>
             <div className="border-2 border-ink p-4">
               <p className="font-condensed text-lg font-bold uppercase">Para aprofundar</p>
-              <ul className="mt-2 space-y-2 text-sm">{t.sources.map((k) => <li key={k}><em>{SOURCES[k]!.book}</em> — {SOURCES[k]!.author}</li>)}</ul>
+              <ul className="mt-2 space-y-2 text-sm">{t.sources.map((k) => <li key={k}><em>{src[k]!.book}</em> — {src[k]!.author}</li>)}</ul>
             </div>
           </div>
         </div>
