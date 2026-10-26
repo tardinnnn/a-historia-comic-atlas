@@ -10,6 +10,7 @@ import { TIMELINE, CHAPTERS as ERA_LIST, eraOf, formatYear } from "@/data/timeli
 import { ANTIGA_TOPICS as TOPICS, ANTIGA_SOURCES as SOURCES } from "@/data/chapter-antiga";
 import { PRE_TOPICS, PRE_SOURCES } from "@/data/chapter0";
 import { MEDIA_TOPICS, MEDIA_SOURCES } from "@/data/chapter-media";
+import { MODERNA_TOPICS, MODERNA_SOURCES } from "@/data/chapter-moderna";
 import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
 import { DISCIPLINES, type DisciplineId } from "@/data/chronos";
@@ -66,9 +67,10 @@ function Index() {
     const dock: DockItem[] = [];
     const scenes: Record<string, Scene> = {};
     PRE_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(0), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 0 }; });
+    MODERNA_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(4), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 4 }; });
     MEDIA_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(3), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 3 }; });
     TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(1), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 1 }; });
-    TIMELINE.filter((e) => e.chapter > 3).forEach((e) => {
+    TIMELINE.filter((e) => e.chapter > 4).forEach((e) => {
       dock.push({ id: e.id, chapter: eraOf(e.chapter), label: formatYear(e.year), title: e.title });
       scenes[e.id] = { ...CHAPTER_SCENE[e.chapter]!, chapter: e.chapter };
     });
@@ -189,6 +191,7 @@ function ChapterSections({ jump, lensProps }: { jump: (id: string) => void; lens
 }
 
 function chapterTopics(c: number): { id: string; title: string }[] {
+  if (c === 4) return MODERNA_TOPICS.map((t) => ({ id: t.id, title: t.title }));
   if (c === 3) return MEDIA_TOPICS.map((t) => ({ id: t.id, title: t.title }));
   if (c === 0) return PRE_TOPICS.map((t) => ({ id: t.id, title: t.title }));
   if (c === 1) return TOPICS.map((t) => ({ id: t.id, title: t.title }));
@@ -196,9 +199,9 @@ function chapterTopics(c: number): { id: string; title: string }[] {
 }
 
 function renderTopics(c: number, lensProps: LensProps) {
-  if (c <= 1 || c === 3) {
-    const list = c === 0 ? PRE_TOPICS : c === 3 ? MEDIA_TOPICS : TOPICS;
-    const src = c === 0 ? PRE_SOURCES : c === 3 ? MEDIA_SOURCES : SOURCES;
+  if (c <= 1 || c === 3 || c === 4) {
+    const list = c === 0 ? PRE_TOPICS : c === 3 ? MEDIA_TOPICS : c === 4 ? MODERNA_TOPICS : TOPICS;
+    const src = c === 0 ? PRE_SOURCES : c === 3 ? MEDIA_SOURCES : c === 4 ? MODERNA_SOURCES : SOURCES;
     return list.map((t) => (
       <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-10">
         <div className="mag-page p-6 md:p-10">
