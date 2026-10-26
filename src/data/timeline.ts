@@ -3,7 +3,7 @@ export type Chapter = { id: number; title: string };
 /** Grandes eras exibidas na leitura; `parts` = blocos de conteúdo (0 = Pré-História) que compõem cada era. */
 export const CHAPTERS: (Chapter & { parts: number[] })[] = [
   { id: 1, title: "Pré-História", parts: [0] },
-  { id: 2, title: "Antiguidade", parts: [1, 2] },
+  { id: 2, title: "Idade Antiga", parts: [1] },
   { id: 3, title: "Idade Média", parts: [3] },
   { id: 4, title: "Idade Moderna", parts: [4] },
   { id: 5, title: "Idade Contemporânea", parts: [5, 6] },

@@ -7,7 +7,7 @@ import { STLViewerModal } from "@/components/STLViewerModal";
 import { HistoryTimeline, type DockItem } from "@/components/HistoryTimeline";
 import { DriftParticles } from "@/components/ImmersiveFx";
 import { TIMELINE, CHAPTERS as ERA_LIST, eraOf, formatYear } from "@/data/timeline";
-import { TOPICS, SOURCES } from "@/data/chapter1";
+import { ANTIGA_TOPICS as TOPICS, ANTIGA_SOURCES as SOURCES } from "@/data/chapter-antiga";
 import { PRE_TOPICS, PRE_SOURCES } from "@/data/chapter0";
 import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
@@ -66,7 +66,7 @@ function Index() {
     const scenes: Record<string, Scene> = {};
     PRE_TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(0), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 0 }; });
     TOPICS.forEach((t) => { dock.push({ id: t.id, chapter: eraOf(1), label: t.period, title: t.title }); scenes[t.id] = { bg: t.bg, accent: t.accent, fx: t.fx, chapter: 1 }; });
-    TIMELINE.filter((e) => e.chapter > 1).forEach((e) => {
+    TIMELINE.filter((e) => e.chapter > 2).forEach((e) => {
       dock.push({ id: e.id, chapter: eraOf(e.chapter), label: formatYear(e.year), title: e.title });
       scenes[e.id] = { ...CHAPTER_SCENE[e.chapter]!, chapter: e.chapter };
     });
@@ -194,8 +194,8 @@ function chapterTopics(c: number): { id: string; title: string }[] {
 
 function renderTopics(c: number, lensProps: LensProps) {
   if (c <= 1) {
-    const list = (c === 0 ? PRE_TOPICS : TOPICS) as typeof PRE_TOPICS;
-    const src: Record<string, { book: string; author: string }> = c === 0 ? PRE_SOURCES : SOURCES;
+    const list = c === 0 ? PRE_TOPICS : TOPICS;
+    const src = c === 0 ? PRE_SOURCES : SOURCES;
     return list.map((t) => (
       <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-10">
         <div className="mag-page p-6 md:p-10">
