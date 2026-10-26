@@ -10,7 +10,6 @@ import { TIMELINE, formatYear } from "@/data/timeline";
 import { TOPICS, SOURCES } from "@/data/chapter1";
 import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
-import { TopicLenses } from "@/components/TopicLenses";
 import { DISCIPLINES, type DisciplineId } from "@/data/chronos";
 import cap2 from "@/assets/bg-cap2.jpg";
 import cap3 from "@/assets/bg-cap3.jpg";
@@ -201,7 +200,6 @@ function renderTopics(c: number, lensProps: LensProps) {
             </div>
           </div>
         </div>
-        <TopicLenses title={t.title} {...lensProps} />
       </article>
     ));
   }
@@ -219,7 +217,6 @@ function renderTopics(c: number, lensProps: LensProps) {
           ))}
         </div>
       </div>
-      <TopicLenses title={e.title} {...lensProps} />
     </article>
   ));
 }
