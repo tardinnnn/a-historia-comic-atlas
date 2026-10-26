@@ -75,12 +75,21 @@ function Index() {
   useEffect(() => {
     const h = decodeURIComponent(window.location.hash.slice(1));
     if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: "start" }), 50);
-    const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActiveId(e.target.id)),
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    document.querySelectorAll("[data-topic]").forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    // O fundo troca assim que o tema entra na tela: ativo = último tema cujo topo já passou de 75% da altura da janela.
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-topic]"));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.75;
+      let cur = els[0]?.id ?? "";
+      for (const el of els) { if (el.getBoundingClientRect().top <= line) cur = el.id; else break; }
+      setActiveId(cur);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   const sc = scenes[activeId];
