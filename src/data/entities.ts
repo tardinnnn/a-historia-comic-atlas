@@ -53,6 +53,9 @@ export const ENTITIES: Entity[] = [
   ...GOVERNO_GERAL_ENTITIES(),
   ...INVASOES_ENTITIES(),
   ...FORMACAO_ENTITIES(),
+  ...FRONTEIRAS_ENTITIES(),
+  ...AUTONOMIA_ENTITIES(),
+  ...JOANINO_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -216,8 +219,30 @@ function AUTONOMIA_ENTITIES(): Entity[] {
   ];
 }
 
+function JOANINO_ENTITIES(): Entity[] {
+  const chegada = { url: "https://placehold.co/600x400?text=Desembarque+da+Corte+1808", caption: "Desembarque da Corte portuguesa no Rio de Janeiro (1808), evento que transformou o estatuto político do Brasil. Acervo: Museu Histórico Nacional (RJ). Imagem provisória." };
+  const bandeira = { url: "https://placehold.co/600x400?text=Bandeira+de+1817", caption: "A bandeira da Revolução de 1817, símbolo da república proclamada em Pernambuco. Acervo: Museu do Estado de Pernambuco (MEPE). Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("d-joao-vi", "D. João VI", ["D. João VI", "D. João"], "Príncipe regente e depois rei de Portugal. Transferiu a Corte para o Rio de Janeiro em 1808, fugindo das tropas de Napoleão, e governou daqui por 13 anos.", ["Elevou o Brasil a Reino Unido em 1815.", "Voltou a Portugal em 1821, pressionado pela Revolução do Porto."], [chegada], "government"),
+    p("d-pedro", "Príncipe D. Pedro", ["D. Pedro"], "Filho de D. João VI, ficou como príncipe regente do Brasil em 1821, quando o pai regressou a Lisboa.", ["Proclamaria a Independência em 1822 e se tornaria D. Pedro I."], [chegada]),
+    p("carlota-joaquina", "Carlota Joaquina", ["Carlota Joaquina"], "Infanta espanhola e rainha consorte de Portugal, esposa de D. João VI. Veio com a Corte em 1808 e teve projetos políticos próprios no Rio da Prata.", ["Ligada às correntes absolutistas da Corte."], [chegada]),
+    p("padre-roma", "Padre Roma (José Inácio Ribeiro de Abreu e Lima)", ["Padre Roma", "padre Roma"], "Ex-padre e emissário da Revolução de 1817, enviado à Bahia para espalhar o movimento; preso ao desembarcar e fuzilado em Salvador.", ["O nome 'José Martiniano de Alencar' citado no material pertence a outro revolucionário de 1817, pai do romancista José de Alencar — confirmar."], [bandeira]),
+    p("domingos-martins", "Domingos José Martins", ["Domingos José Martins"], "Comerciante capixaba ligado ao comércio inglês, um dos chefes do governo provisório republicano de 1817. Executado em Salvador.", ["Membro de lojas maçônicas do Recife."], [bandeira]),
+    p("padre-mororo", "Padre Mororó", ["Padre Mororó"], "Gonçalo Inácio de Loiola Albuquerque e Melo, padre cearense e liberal. Participou dos movimentos de 1817 e da Confederação do Equador; executado em Fortaleza em 1825.", ["Exemplo de que a adesão cearense não foi 'palavrosa'."], [bandeira]),
+    p("tristao-goncalves", "Tristão Gonçalves", ["Tristão Gonçalves"], "Tristão Gonçalves de Alencar Araripe, líder liberal cearense em 1817 e depois presidente da província na Confederação do Equador; morto em combate em 1824.", ["Irmão de José Martiniano de Alencar."], [bandeira]),
+    p("abertura-portos", "Abertura dos Portos às Nações Amigas (1808)", ["Abertura dos Portos", "Abriu os portos"], "Carta régia de 28 de janeiro de 1808, assinada em Salvador, que permitiu o comércio direto do Brasil com nações amigas e quebrou o pacto colonial.", ["A Inglaterra foi a grande beneficiada.", "Os tratados de 1810 deram tarifas preferenciais aos ingleses."], [chegada], "event"),
+    p("reino-unido", "Reino Unido de Portugal, Brasil e Algarves", ["Reino Unido"], "Elevação do Brasil, em 1815, à condição de reino ao lado de Portugal, deixando oficialmente de ser colônia.", ["Facilitou a presença de Portugal no Congresso de Viena."], [chegada], "government"),
+    p("revolucao-1817", "Revolução Pernambucana de 1817", ["Revolução Pernambucana", "1817"], "Revolta republicana e emancipatória iniciada no Recife, contra os impostos cobrados para sustentar a Corte no Rio e inspirada no liberalismo. Instalou um governo provisório, mas foi reprimida em cerca de 75 dias.", ["Espalhou-se pela Paraíba, Rio Grande do Norte, Ceará e Alagoas.", "Data magna de Pernambuco: 6 de março."], [bandeira], "event"),
+    p("revolucao-porto", "Revolução Liberal do Porto (1820)", ["Revolução do Porto"], "Movimento constitucionalista português que exigiu uma Constituição, a volta de D. João VI e a retomada do controle sobre o Brasil, levando à crise final da união luso-brasileira.", ["As Cortes de Lisboa tentaram recolonizar o Brasil."], [chegada], "event"),
+  ];
+}
+
 /** Blocos especiais por tema (id do tema → cartões). */
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "jr-1817-constitucionalismo": [
+    { kind: "myth", myth: "A adesão do Ceará e do Nordeste às revoltas liberais foi superficial e 'palavrosa'.", fact: "Como retificou Araripe Júnior na 2.ª edição, houve combates sangrentos e execuções no patíbulo de líderes como Padre Mororó e Tristão Gonçalves." },
+  ],
   "jr-fronteiras-pombal": [
     { kind: "myth", myth: "Sacramento era vista como parte futura do Brasil.", fact: "A Colônia do Sacramento foi usada por Portugal como moeda de troca diplomática para garantir a posse da Bacia Amazônica e do interior do Centro-Oeste no Tratado de Madri." },
     { kind: "myth", myth: "Pombal foi o libertador dos indígenas.", fact: "A lei de 1757 proibiu a escravidão indígena, mas o objetivo principal era torná-los vassalos pagadores de impostos e desmontar o poder das missões jesuíticas." },

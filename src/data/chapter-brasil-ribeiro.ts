@@ -133,10 +133,11 @@ export const RIBEIRO_AFTER: Record<string, StudyTopic[]> = {
     t("jr-1817-constitucionalismo", "Absolutismo e revolução: 1817 e o constitucionalismo", "1808–1821", cap5, cob,
       "A oitava parte acompanha o embate entre o absolutismo de D. João VI e as ideias republicanas e constitucionais que sacudiram o Brasil e Portugal.",
       [
-        { h: "O refúgio de D. João", p: "Fugindo de Napoleão, a corte chegou em 1808. Abriu os portos, criou o Banco do Brasil, a Imprensa Régia, o Jardim Botânico e a Biblioteca. Em 1815 o Brasil virou Reino Unido a Portugal e Algarves." },
+        { h: "O refúgio de D. João", p: "Fugindo de Napoleão, a corte chegou em 1808 com D. João VI e Carlota Joaquina. A Abertura dos Portos às Nações Amigas quebrou o pacto colonial; depois vieram criou o Banco do Brasil, a Imprensa Régia, o Jardim Botânico e a Biblioteca. Em 1815 o Brasil virou Reino Unido de Portugal, Brasil e Algarves." },
         { h: "A reação do absolutismo", p: "O peso dos impostos para sustentar a corte e os privilégios dos portugueses irritaram as províncias, sobretudo o Nordeste, em crise com a queda do açúcar e do algodão." },
         { h: "A Revolução Pernambucana (1817)", p: "Comerciantes, padres e militares proclamaram uma república no Recife, com liberdade de imprensa e de culto. O movimento se espalhou para Paraíba e Rio Grande do Norte, mas foi esmagado em 75 dias; líderes como o padre Roma e Domingos José Martins foram executados." },
-        { h: "O constitucionalismo", p: "A Revolução do Porto (1820) exigiu uma Constituição e a volta do rei. D. João regressou em 1821, deixando D. Pedro como regente. As Cortes de Lisboa tentaram recolonizar o Brasil, o que levou à Independência." },
+        { h: "A adesão do Ceará e de Alagoas", p: "A revolta não ficou só no Recife. No Ceará, padres e famílias liberais como os Alencar aderiram com armas; a repressão levou ao patíbulo líderes como Padre Mororó e Tristão Gonçalves, que voltariam à luta na Confederação do Equador (1824)." },
+        { h: "O constitucionalismo", p: "A Revolução Liberal do Porto (1820) exigiu uma Constituição e a volta do rei. D. João regressou em 1821, deixando D. Pedro como regente. As Cortes de Lisboa tentaram recolonizar o Brasil, o que levou à Independência." },
       ],
       ["1817 é a 'data magna' de Pernambuco, comemorada em 6 de março.", "D. João VI ficou 13 anos no Brasil.", "Mito: D. João não era só glutão e medroso — foi um político hábil que salvou a dinastia."]),
   ],
