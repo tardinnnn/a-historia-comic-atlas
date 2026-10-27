@@ -50,7 +50,35 @@ export const ENTITIES: Entity[] = [
     media: [{ url: "https://placehold.co/600x400?text=Casa+de+Fundi%C3%A7%C3%A3o", caption: "Casa de Fundição e barras de ouro quintadas — imagem provisória" }],
   },
   ...DESCOBRIMENTO_ENTITIES(),
+  ...GOVERNO_GERAL_ENTITIES(),
 ];
+
+function GOVERNO_GERAL_ENTITIES(): Entity[] {
+  const ph = (t: string) => `https://placehold.co/600x400?text=${encodeURIComponent(t)}`;
+  const ssa = { url: ph("Funda\u00e7\u00e3o de Salvador"), caption: "Vista da fundação da Cidade do Salvador na Cidade Alta — Museu de Arte da Bahia / Biblioteca Nacional. Imagem provisória." };
+  const anch = { url: ph("Anchieta"), caption: "O Padre José de Anchieta, pioneiro da gramática tupi e dos colégios jesuítas — Museu Anchieta (Pátio do Colégio, SP). Imagem provisória." };
+  const naufr = { url: ph("Naufr\u00e1gio de Sardinha"), caption: "O naufrágio do primeiro bispo do Brasil, D. Pero Fernandes Sardinha, perto do rio Cururipe, em 1556 — IHGB. Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media = [ssa], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("tome-de-sousa", "Tomé de Sousa", ["Tomé de Sousa"], "Primeiro governador-geral do Brasil (1549–1553); fundou Salvador, organizou finanças e defesa e trouxe os primeiros jesuítas.", ["Instituiu o serviço militar obrigatório.", "Chegou com cerca de mil pessoas."]),
+    p("duarte-da-costa", "Duarte da Costa", ["Duarte da Costa"], "Segundo governador-geral (1553–1558), cujo governo foi marcado por conflitos internos, revolta indígena e a chegada dos franceses ao Rio.", ["Entrou em choque com o bispo Sardinha."], [naufr]),
+    p("alvaro-da-costa", "Álvaro da Costa", ["Álvaro da Costa"], "Filho do governador Duarte da Costa, protagonista do conflito com o bispo Sardinha.", ["O conflito envolvia o controle e o tratamento de colonos e indígenas."], [naufr]),
+    p("pero-borges", "Pero Borges", ["Pero Borges"], "Primeiro ouvidor-mor do Brasil, responsável pela justiça no governo de Tomé de Sousa.", ["Chegou com a armada de 1549."]),
+    p("pero-gois", "Pero Góis da Silveira", ["Pero Góis da Silveira"], "Ex-donatário da capitania de São Tomé, nomeado capitão-mor da costa no Governo-Geral.", ["Responsável pela defesa do litoral."]),
+    p("nobrega", "Manuel da Nóbrega", ["Manuel da Nóbrega"], "Chefe dos primeiros jesuítas no Brasil (1549); organizou aldeamentos e colégios e atuou como diplomata entre colonos e indígenas.", ["Participou da fundação de São Paulo (1554).", "Negociou a Paz de Iperoig com os Tamoios (1563)."], [anch]),
+    p("anchieta", "José de Anchieta", ["José de Anchieta", "Anchieta"], "Jesuíta canário, autor da primeira gramática da língua tupi e cofundador de São Paulo de Piratininga.", ["Canonizado em 2014.", "Escreveu poemas e peças de teatro para a catequese."], [anch]),
+    p("sardinha", "D. Pero Fernandes Sardinha", ["Pero Fernandes Sardinha", "Sardinha"], "Primeiro bispo do Brasil (1552). Após conflito com o governador, naufragou em 1556 perto do rio Cururipe e foi morto pelos Caetés.", ["Sua morte foi usada para decretar 'guerra justa' contra os Caetés."], [naufr]),
+    p("azpilcueta", "Azpilcueta Navarro", ["Azpilcueta Navarro"], "Jesuíta navarro que foi dos primeiros a pregar em tupi e a explorar o sertão baiano.", ["Integrou o grupo de Nóbrega em 1549."], [anch]),
+    p("leonardo-nunes", "Leonardo Nunes", ["Leonardo Nunes"], "Jesuíta que atuou em São Vicente, chamado pelos indígenas de 'Abarebebê' (padre voador) por suas viagens.", ["Fundou um dos primeiros colégios do sul."], [anch]),
+    p("cunhambebe", "Cunhambebe", ["Cunhambebe"], "Líder tupinambá do litoral entre Rio e São Paulo, chefe da grande resistência indígena aos portugueses.", ["Aliou-se aos franceses.", "Base da Confederação dos Tamoios."], [ssa], "person"),
+    p("villegaignon", "Nicolas Durand de Villegaignon", ["Villegaignon"], "Oficial francês que fundou a França Antártica na baía de Guanabara em 1555.", ["Os franceses foram expulsos por Mem de Sá e Estácio de Sá."]),
+    p("governo-geral", "Governo-Geral", ["Governo-Geral", "governo-geral"], "Sistema criado em 1548 para centralizar a administração e a defesa da colônia diante do fracasso das capitanias.", ["Tinha ouvidor-mor, provedor-mor e capitão-mor."], [ssa], "government"),
+    p("salvador", "Cidade do Salvador (Bahia)", ["Cidade do Salvador"], "Primeira cidade planejada e primeira capital do Brasil (1549–1763), erguida na Cidade Alta com muralhas defensivas.", ["Não nasceu como vila espontânea."], [ssa], "event"),
+    p("caicaras-taipas", "Caiçaras e Taipas", ["caiçaras", "taipa"], "Cercas de paus (caiçaras) e muros de barro socado (taipa) usados nas defesas das primeiras vilas e de Salvador.", ["Técnicas de construção indígenas e portuguesas combinadas."], [ssa], "event"),
+    p("trafico-guine", "Tráfico Negreiro de Guiné", ["Tráfico Negreiro de Guiné"], "Comércio de africanos escravizados da costa da Guiné para os engenhos de açúcar do Brasil.", ["Cresceu à medida que se expandiam os engenhos."], [ssa], "event"),
+    p("bispado", "Bispado do Brasil", ["Bispado do Brasil"], "Primeira diocese do Brasil, criada em 1551 com sede em Salvador.", ["Primeiro bispo: D. Pero Fernandes Sardinha."], [naufr], "government"),
+  ];
+}
 
 function DESCOBRIMENTO_ENTITIES(): Entity[] {
   const ph = (t: string) => `https://placehold.co/600x400?text=${encodeURIComponent(t)}`;
@@ -86,6 +114,11 @@ function DESCOBRIMENTO_ENTITIES(): Entity[] {
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
   "jr-inconfidencia": [
     { kind: "myth", myth: "Tiradentes tinha barba e cabelos longos, como Cristo.", fact: "Não há retrato feito em vida. A imagem foi construída pela República após 1889; como alferes e preso, ele provavelmente tinha barba e cabeça raspadas." },
+  ],
+  "jr-governo-geral": [
+    { kind: "myth", myth: "A briga entre o bispo Sardinha e Álvaro da Costa foi só um desentendimento religioso.", fact: "Foi uma crise política e moral profunda sobre o controle e o tratamento dado aos colonos e aos indígenas." },
+    { kind: "myth", myth: "A morte do bispo pelos Caetés foi apenas uma tragédia isolada.", fact: "O episódio foi usado pela Coroa e pelos colonos para decretar 'guerra justa' e escravizar sistematicamente os Caetés." },
+    { kind: "myth", myth: "Salvador nasceu como uma vila espontânea.", fact: "Foi a primeira cidade planejada do Brasil, com forte defesa na Cidade Alta por medo de ataques indígenas e estrangeiros." },
   ],
   "jr-descobrimento": [
     { kind: "myth", myth: "O Brasil foi descoberto em 3 de maio.", fact: "A tradição fixou o dia da Invenção da Santa Cruz, mas a carta de Caminha confirma que a terra foi avistada em 22 de abril de 1500. A diferença não se explica só pela reforma do calendário gregoriano." },
