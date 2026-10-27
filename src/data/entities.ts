@@ -115,6 +115,11 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
   "jr-inconfidencia": [
     { kind: "myth", myth: "Tiradentes tinha barba e cabelos longos, como Cristo.", fact: "Não há retrato feito em vida. A imagem foi construída pela República após 1889; como alferes e preso, ele provavelmente tinha barba e cabeça raspadas." },
   ],
+  "jr-governo-geral": [
+    { kind: "myth", myth: "A briga entre o bispo Sardinha e Álvaro da Costa foi só um desentendimento religioso.", fact: "Foi uma crise política e moral profunda sobre o controle e o tratamento dado aos colonos e aos indígenas." },
+    { kind: "myth", myth: "A morte do bispo pelos Caetés foi apenas uma tragédia isolada.", fact: "O episódio foi usado pela Coroa e pelos colonos para decretar 'guerra justa' e escravizar sistematicamente os Caetés." },
+    { kind: "myth", myth: "Salvador nasceu como uma vila espontânea.", fact: "Foi a primeira cidade planejada do Brasil, com forte defesa na Cidade Alta por medo de ataques indígenas e estrangeiros." },
+  ],
   "jr-descobrimento": [
     { kind: "myth", myth: "O Brasil foi descoberto em 3 de maio.", fact: "A tradição fixou o dia da Invenção da Santa Cruz, mas a carta de Caminha confirma que a terra foi avistada em 22 de abril de 1500. A diferença não se explica só pela reforma do calendário gregoriano." },
     { kind: "myth", myth: "Cabral chegou por acaso, desviado por tempestades.", fact: "O afastamento da costa africana foi a 'volta do mar', manobra planejada para aproveitar ventos e explorar terras dentro do limite do Tratado de Tordesilhas." },
