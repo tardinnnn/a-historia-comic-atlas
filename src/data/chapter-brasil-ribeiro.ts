@@ -138,7 +138,7 @@ export const RIBEIRO_AFTER: Record<string, StudyTopic[]> = {
       "A nona parte vê o Império como uma marcha, lenta e cheia de recuos, rumo à democracia: da Constituinte à abdicação e às Regências.",
       [
         { h: "A Constituinte de 1823", p: "Eleita para escrever a Constituição, foi dissolvida à força por D. Pedro I em novembro de 1823 ('Noite da Agonia'). A Constituição de 1824 foi outorgada com o Poder Moderador, que dava ao imperador a palavra final." },
-        { h: "A abdicação", p: "Guerra da Cisplatina perdida, crise econômica, a morte de Líbero Badaró e a Noite das Garrafafas (1831) isolaram o imperador. Em 7 de abril de 1831 ele abdicou em favor do filho de 5 anos." },
+        { h: "A abdicação", p: "Guerra da Cisplatina perdida, crise econômica, a morte de Líbero Badaró e a Noite das Garrafadas (1831) isolaram o imperador. Em 7 de abril de 1831 ele abdicou em favor do filho de 5 anos." },
         { h: "O Sete de Abril e Evaristo da Veiga", p: "Ribeiro destaca o jornalista Evaristo da Veiga, do jornal Aurora Fluminense, líder dos liberais moderados, como símbolo de uma opinião pública que nascia." },
         { h: "A Regência", p: "Feijó criou a Guarda Nacional; o Ato Adicional (1834) deu autonomia às províncias. Explodiram revoltas: Cabanagem, Sabinada, Balaiada, Malês e Farroupilha. O Golpe da Maioridade (1840) pôs D. Pedro II no trono aos 14 anos." },
       ],
