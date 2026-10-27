@@ -183,8 +183,33 @@ function FORMACAO_ENTITIES(): Entity[] {
   ];
 }
 
+function FRONTEIRAS_ENTITIES(): Entity[] {
+  const ph = (t: string) => `https://placehold.co/600x400?text=${encodeURIComponent(t)}`;
+  const mapa = { url: ph("Mapa das Cortes"), caption: "O “Mapa das Cortes” (1749), usado por Alexandre de Gusmão para negociar o Tratado de Madri em 1750. Mapoteca do Itamaraty (Rio de Janeiro). Imagem provisória." };
+  const miss = { url: ph("Sao Miguel das Missoes"), caption: "Ruínas de São Miguel Arcanjo, palco dos conflitos decorrentes da troca de territórios prevista no Tratado de Madri. Museu das Missões (São Miguel das Missões, RS). Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media = [mapa], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("gusmao", "Alexandre de Gusmão", ["Alexandre de Gusmão"], "Diplomata nascido em Santos (1695–1753), secretário de D. João V e principal negociador do Tratado de Madri, baseado no uti possidetis.", ["É chamado de 'avô da diplomacia brasileira'."]),
+    p("pombal", "Marquês de Pombal (Sebastião José de Carvalho e Melo)", ["Marquês de Pombal", "Pombal"], "Ministro de D. José I (1750–1777) que centralizou o governo, expulsou os jesuítas e reformou a administração colonial.", ["Reconstruiu Lisboa após o terremoto de 1755."]),
+    p("bobadela", "Gomes Freire de Andrade (Conde de Bobadela)", ["Gomes Freire de Andrade"], "Governador do Rio de Janeiro e comissário português na demarcação do Sul; comandou as tropas na Guerra Guaranítica.", []),
+    p("joao-v", "D. João V", ["D. João V"], "Rei de Portugal (1706–1750) no auge do ouro mineiro; seu reinado preparou o Tratado de Madri.", ["Apelidado de 'o Magnânimo'."], [mapa], "government"),
+    p("jose-i", "D. José I", ["D. José I"], "Rei de Portugal (1750–1777) que entregou o governo ao Marquês de Pombal.", [], [mapa], "government"),
+    p("sepe", "Sepé Tiaraju", ["Sepé Tiaraju"], "Líder guarani da missão de São Miguel que resistiu à troca dos Sete Povos; morreu em combate em 1756.", ["Atribui-se a ele o grito 'Esta terra tem dono!'.", "Herói da Pátria por lei de 2009."], [miss]),
+    p("madri", "Tratado de Madri (1750)", ["Tratado de Madri"], "Acordo entre Portugal e Espanha que revogou Tordesilhas e desenhou fronteiras próximas às atuais.", ["Anulado pelo Tratado de El Pardo (1761)."], [mapa], "event"),
+    p("uti", "Princípio do Uti Possidetis", ["uti possidetis"], "Princípio jurídico de que a terra pertence a quem a ocupa de fato.", [], [mapa], "government"),
+    p("ildefonso", "Tratado de Santo Ildefonso (1777)", ["Santo Ildefonso"], "Revisão do Tratado de Madri: Portugal perdeu Sacramento e os Sete Povos, mas manteve a Amazônia.", [], [mapa], "event"),
+    p("sacramento", "Colônia do Sacramento", ["Colônia do Sacramento", "Sacramento"], "Povoação portuguesa no rio da Prata (1680), no atual Uruguai, disputada com a Espanha por quase um século.", [], [mapa], "civilization"),
+    p("sete-povos", "Sete Povos das Missões", ["Sete Povos das Missões", "Sete Povos"], "Sete reduções guarani a leste do rio Uruguai, trocadas por Sacramento em 1750.", [], [miss], "civilization"),
+    p("expulsao-jesuitas", "Expulsão dos Jesuítas (1759)", ["Companhia de Jesus", "expulsou os jesuítas"], "Medida de Pombal que retirou a Companhia de Jesus de Portugal e de suas colônias.", [], [miss], "event"),
+  ];
+}
+
 /** Blocos especiais por tema (id do tema → cartões). */
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "jr-fronteiras-pombal": [
+    { kind: "myth", myth: "Sacramento era vista como parte futura do Brasil.", fact: "A Colônia do Sacramento foi usada por Portugal como moeda de troca diplomática para garantir a posse da Bacia Amazônica e do interior do Centro-Oeste no Tratado de Madri." },
+    { kind: "myth", myth: "Pombal foi o libertador dos indígenas.", fact: "A lei de 1757 proibiu a escravidão indígena, mas o objetivo principal era torná-los vassalos pagadores de impostos e desmontar o poder das missões jesuíticas." },
+  ],
   "jr-formacao-bandeiras": [
     { kind: "myth", myth: "Os bandeirantes eram cavaleiros europeus de botas de cano alto.", fact: "Eram em maioria mamelucos, andavam descalços, vestiam gibões de algodão acolchoado, falavam a língua geral tupi e usavam táticas indígenas nas matas." },
     { kind: "myth", myth: "A Guerra dos Emboabas foi uma luta contra estrangeiros europeus.", fact: "Foi um conflito entre paulistas, primeiros a explorar as minas, e colonos vindos de Portugal e de outras partes do Brasil — os 'emboabas' — pelo controle das lavras de ouro." },
