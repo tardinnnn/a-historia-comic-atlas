@@ -13,6 +13,8 @@ import { MEDIA_TOPICS, MEDIA_SOURCES } from "@/data/chapter-media";
 import { MODERNA_TOPICS, MODERNA_SOURCES } from "@/data/chapter-moderna";
 import { CONTEMP_TOPICS, CONTEMP_SOURCES } from "@/data/chapter-contemporanea";
 import { BRASIL_TOPICS, BRASIL_SOURCES } from "@/data/chapter-brasil";
+import { EntityProvider, EntityText, MythBusterCard, NomenclatureCorrectionCard } from "@/components/EntityText";
+import { TOPIC_CARDS, BRASIL_NOMENCLATURE } from "@/data/entities";
 import { CHAPTER_GUIDES } from "@/data/chapter-guides";
 import { useSound } from "@/hooks/use-sound";
 import { DISCIPLINES, type DisciplineId } from "@/data/chronos";
@@ -209,7 +211,7 @@ function renderTopics(c: number, lensProps: LensProps) {
   if (c <= 5 || c === 7) {
     const list = c === 0 ? PRE_TOPICS : c === 3 ? MEDIA_TOPICS : c === 4 ? MODERNA_TOPICS : c === 5 ? CONTEMP_TOPICS : c === 7 ? BRASIL_TOPICS : TOPICS;
     const src = c === 0 ? PRE_SOURCES : c === 3 ? MEDIA_SOURCES : c === 4 ? MODERNA_SOURCES : c === 5 ? CONTEMP_SOURCES : c === 7 ? BRASIL_SOURCES : SOURCES;
-    return list.map((t) => (
+    return <EntityProvider>{list.map((t, ti) => (
       <article key={t.id} id={t.id} data-topic className="scroll-mt-24 py-10">
         <div className="mag-page p-6 md:p-10">
           <p className="mag-kicker inline-block px-2 py-0.5 text-xs">{t.region} · {t.period}</p>
@@ -219,10 +221,16 @@ function renderTopics(c: number, lensProps: LensProps) {
             {t.sections.map((s) => (
               <div key={s.h} className="mb-6 break-inside-avoid">
                 <h4 className="font-condensed text-2xl font-bold uppercase leading-tight" style={{ color: "color-mix(in oklab, var(--era) 55%, var(--ink))" }}>{s.h}</h4>
-                <p className="mt-2 text-[1rem] leading-[1.7]">{s.p}</p>
+                <p className="mt-2 text-[1rem] leading-[1.7]"><EntityText text={s.p} /></p>
               </div>
             ))}
           </div>
+          {(TOPIC_CARDS[t.id] || (c === 7 && ti === 0)) && (
+            <div className="mb-6 grid gap-4 md:grid-cols-2">
+              {c === 7 && ti === 0 && BRASIL_NOMENCLATURE.map((n) => <NomenclatureCorrectionCard key={n.wrong} card={n} />)}
+              {TOPIC_CARDS[t.id]?.map((k, i) => k.kind === "myth" ? <MythBusterCard key={i} card={k} /> : <NomenclatureCorrectionCard key={i} card={k} />)}
+            </div>
+          )}
           <div className="mt-4 grid gap-5 md:grid-cols-2">
             <div className="border-2 border-ink p-4" style={{ background: "color-mix(in oklab, var(--era) 22%, var(--paper))" }}>
               <p className="font-condensed text-lg font-bold uppercase">Legado e destaques</p>
