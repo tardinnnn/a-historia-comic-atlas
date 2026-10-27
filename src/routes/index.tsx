@@ -243,7 +243,7 @@ function renderTopics(c: number, lensProps: LensProps) {
           </div>
         </div>
       </article>
-    ));
+    ))}</EntityProvider>;
   }
   return TIMELINE.filter((e) => e.chapter === c).map((e) => (
     <article key={e.id} id={e.id} data-topic className="scroll-mt-24 py-10">
