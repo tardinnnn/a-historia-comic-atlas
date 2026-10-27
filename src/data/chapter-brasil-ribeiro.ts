@@ -1,0 +1,164 @@
+import cap3 from "@/assets/bg-cap3.jpg";
+import cap4 from "@/assets/bg-cap4.jpg";
+import cap5 from "@/assets/bg-cap5.jpg";
+import americas from "@/assets/c1-americas.jpg";
+import type { StudyTopic } from "@/data/chapter-types";
+
+/**
+ * Estudos baseados em "História do Brasil", de João Ribeiro (1900; ed. Biblioteca Básica Brasileira, 2014),
+ * organizados nas nove partes do livro e inseridos na ordem cronológica do capítulo de História do Brasil.
+ */
+const fx = { smoke: 6, fog: true, dust: 20 };
+const red = "var(--vivid-red)", mus = "var(--mustard)", cob = "var(--cobalt)";
+type S = { h: string; p: string };
+const t = (id: string, title: string, period: string, bg: string, accent: string, intro: string, sections: S[], facts: string[]): StudyTopic =>
+  ({ id, region: "João Ribeiro", title, period, bg, accent, fx, intro, sections, facts, sources: ["ribeiro"] });
+
+/** Chave: id do tema existente após o qual os novos temas entram. */
+export const RIBEIRO_AFTER: Record<string, StudyTopic[]> = {
+  "br-pre-cabralino": [
+    t("jr-descobrimento", "O descobrimento: os dois ciclos de navegadores", "1492–1501", cap4, cob,
+      "João Ribeiro abre sua obra mostrando que o Brasil foi alcançado por dois movimentos distintos de navegação: o ciclo de Oeste, espanhol, e o ciclo do Sul, português.",
+      [
+        { h: "O ciclo de Oeste", p: "Seguindo a rota de Colombo, navegadores espanhóis desceram a costa da América. Vicente Yáñez Pinzón chegou ao litoral nordestino em janeiro de 1500 (provavelmente perto do cabo de Santo Agostinho) e explorou a foz do Amazonas, que chamou de 'Mar Dulce'. Diego de Lepe veio logo depois. Pelo Tratado de Tordesilhas (1494), porém, essas terras cabiam a Portugal, e a Espanha não as reivindicou." },
+        { h: "O ciclo do Sul: Cabral", p: "A armada de Pedro Álvares Cabral, com 13 navios, partiu de Lisboa em março de 1500 rumo às Índias, contornando a África pela rota de Vasco da Gama. Afastando-se para oeste, avistou o Monte Pascoal em 22 de abril de 1500 e ancorou em Porto Seguro. A Carta de Pero Vaz de Caminha descreveu a terra e os habitantes ao rei D. Manuel." },
+        { h: "Questões e dúvidas: acaso ou intenção?", p: "Ribeiro discute a velha polêmica: o desvio de Cabral foi acidental ou proposital? A amplitude da 'volta do mar', o conhecimento português do Atlântico e a pressa em enviar notícia ao rei sugerem que Portugal já suspeitava de terras a oeste. A questão segue aberta entre historiadores." },
+        { h: "Nomenclatura e conceito correto: 'Descobrimento' x 'Chegada' ou 'Invasão'", p: "'Descobrimento' é a palavra do ponto de vista europeu — e é a que João Ribeiro usa, escrevendo em 1900. Mas a terra já era habitada por milhões de pessoas. Hoje muitos historiadores preferem 'chegada dos portugueses', 'encontro' ou, ao enfatizar a violência da ocupação, 'conquista' e 'invasão'. Cada termo carrega uma interpretação." },
+        { h: "As primeiras explorações e o 'Brasil esquecido'", p: "Nas primeiras décadas, Portugal priorizou o comércio lucrativo das Índias. Expedições como a de Gonçalo Coelho (1501–1503, com Américo Vespúcio) batizaram acidentes do litoral pelo calendário de santos. A terra foi arrendada a comerciantes para extrair pau-brasil, e circulavam lendas — a ilha Brasil, o paraíso terrestre, monstros e amazonas — que alimentavam o imaginário europeu." },
+      ],
+      ["Pinzón chegou à costa brasileira cerca de três meses antes de Cabral.", "Mito: Cabral não 'descobriu' uma terra vazia — ela tinha milhões de habitantes.", "O nome 'Brasil' vem do pau-brasil, madeira de tinta vermelha (cor de brasa)."]),
+    t("jr-terra-habitantes", "A terra, os habitantes e a etnologia brasílica", "Século XVI", americas, mus,
+      "Ribeiro dedica capítulos à natureza do território e aos povos que nele viviam, classificados pela etnologia do seu tempo em grandes grupos linguísticos.",
+      [
+        { h: "A terra", p: "Um litoral imenso, florestas densas, a Serra do Mar como muralha e grandes rios — Amazonas, São Francisco, Prata — que depois guiariam a penetração para o interior. Para o autor, a geografia ajudou a moldar a colonização: concentrada no litoral por muito tempo e aberta ao sertão pelos rios." },
+        { h: "Os grandes grupos", p: "Os Tupi-Guarani dominavam boa parte do litoral (Tupinambá, Tupiniquim, Potiguara, Tamoio, Carijó). No interior estavam os grupos chamados pelos tupis de 'tapuias' — sobretudo de língua Jê, como os Aimoré/Botocudo e os Kayapó. Na Amazônia havia povos Aruak e Karib. A língua tupi, sistematizada pelos jesuítas como 'língua geral', foi falada por colonos durante séculos." },
+        { h: "Modo de vida", p: "Aldeias de grandes malocas, agricultura de coivara (mandioca, milho), caça, pesca e coleta. Guerras rituais entre grupos rivais e a antropofagia ritual tupinambá, descrita por Hans Staden e Jean de Léry, tinham sentido religioso e de vingança, não alimentar." },
+        { h: "Nomenclatura e conceito correto: 'Índio' x 'Indígena'", p: "'Índio' nasceu de um erro de Colombo, que pensava estar nas Índias, e foi usado como rótulo genérico — muitas vezes pejorativo — para povos muito diferentes. 'Indígena' significa 'originário do lugar' e é o termo preferido hoje, ao lado de 'povos originários'. Melhor ainda é chamar cada povo pelo próprio nome: Guarani, Yanomami, Kayapó, Tikuna." },
+        { h: "Situação atual", p: "O Censo 2022 do IBGE contou cerca de 1,7 milhão de indígenas no Brasil, de mais de 300 povos e falando mais de 270 línguas. Muitos vivem em Terras Indígenas demarcadas; outros, em cidades. Demarcação, garimpo ilegal e preservação das línguas estão entre os grandes desafios." },
+      ],
+      ["'Tapuia' era um rótulo tupi para 'os outros', não o nome de um povo.", "Mito: os povos indígenas não eram 'parados no tempo' — tinham política, comércio e história próprios.", "Mais de mil línguas eram faladas no território em 1500."]),
+  ],
+  "br-colonia-inicio": [
+    t("jr-capitanias", "Capitanias hereditárias: o drama e a tragédia", "1534–1549", cap3, red,
+      "Sem recursos para ocupar sozinho a costa, D. João III dividiu o Brasil em faixas entregues a donatários. Para Ribeiro, a experiência foi um drama de lutas, naufrágios e fracassos, com poucas vitórias.",
+      [
+        { h: "O sistema", p: "Entre 1534 e 1536 foram criadas 15 faixas (14 capitanias) doadas a 12 donatários, nobres e funcionários da Coroa. A Carta de Doação e o Foral definiam direitos: fundar vilas, distribuir sesmarias, cobrar tributos e exercer a justiça, enquanto a Coroa mantinha o monopólio do pau-brasil e parte dos lucros." },
+        { h: "A tragédia", p: "Muitos donatários nunca vieram; outros perderam fortunas e vidas em ataques indígenas, naufrágios e motins. Francisco Pereira Coutinho, da Bahia, foi morto pelos Tupinambá. Pero de Góis abandonou São Tomé." },
+        { h: "Os êxitos", p: "Só Pernambuco, de Duarte Coelho, com engenhos de açúcar e alianças locais, e São Vicente, de Martim Afonso de Sousa, prosperaram. Pernambuco tornou-se a capitania mais rica da colônia." },
+        { h: "Síntese: humanismo e Renascimento", p: "Ribeiro situa a colonização no espírito do Renascimento: curiosidade, expansão comercial e fé misturadas. O mesmo mundo que produzia Erasmo e Camões lançava-se ao Atlântico em busca de lucro e de almas." },
+      ],
+      ["Só 2 das 14 capitanias prosperaram: Pernambuco e São Vicente.", "Mito: os donatários não eram 'donos' da terra; eram administradores com direitos hereditários.", "As capitanias só foram totalmente extintas por Pombal, no século XVIII."]),
+    t("jr-governo-geral", "Governo-geral, as três raças e os jesuítas", "1549–1572", cap3, mus,
+      "Diante do fracasso das capitanias, a Coroa criou o governo-geral para centralizar a defesa e a administração. Ribeiro chama esta etapa de 'tentativa de unidade'.",
+      [
+        { h: "Tomé de Souza e a fundação de Salvador", p: "O primeiro governador-geral chegou em 1549 com cerca de mil pessoas, entre soldados, colonos e os primeiros jesuítas, liderados por Manuel da Nóbrega. Fundou Salvador, primeira capital do Brasil, que ficaria nessa posição até 1763. Criaram-se os cargos de ouvidor-mor (justiça), provedor-mor (fazenda) e capitão-mor (defesa)." },
+        { h: "Duarte da Costa", p: "O segundo governador (1553–1558) enfrentou conflitos com o bispo Sardinha — que morreu depois de um naufrágio, nas mãos dos Caeté —, desordens na colônia e o começo da ocupação francesa no Rio de Janeiro." },
+        { h: "As três raças e a sociedade", p: "Ribeiro, homem do seu tempo, descreve a sociedade como um encontro de 'três raças': portugueses, indígenas e africanos. Hoje se evita esse vocabulário racial, mas a ideia de formação mestiça marcou o pensamento brasileiro (de Gilberto Freyre a Darcy Ribeiro). É preciso lembrar que essa mistura aconteceu dentro da violência e da escravidão." },
+        { h: "Os jesuítas e Anchieta", p: "A Companhia de Jesus catequizou os indígenas, reuniu-os em aldeamentos e fundou colégios. José de Anchieta escreveu a primeira gramática do tupi e ajudou a fundar São Paulo de Piratininga (1554). Os jesuítas defendiam os indígenas da escravidão pelos colonos, mas impunham sua fé e desorganizavam culturas inteiras." },
+      ],
+      ["Salvador foi capital de 1549 a 1763.", "São Paulo nasceu de um colégio jesuíta em 25 de janeiro de 1554.", "Anchieta foi canonizado pelo papa Francisco em 2014."]),
+    t("jr-franceses-holandeses", "Franceses e holandeses: a luta contra o monopólio", "1555–1654", cap5, red,
+      "Na leitura de Ribeiro, as invasões estrangeiras foram uma disputa pelo comércio livre contra o monopólio ibérico — e forjaram um primeiro sentimento comum entre os colonos.",
+      [
+        { h: "A França Antártica", p: "Em 1555, Nicolas Durand de Villegagnon ocupou uma ilha na baía de Guanabara, com apoio dos Tamoio. Ribeiro descreve seu caráter contraditório: atraiu calvinistas e depois os perseguiu, numa 'guerra de religião' em miniatura." },
+        { h: "Mem de Sá e Estácio de Sá", p: "O governador Mem de Sá atacou o forte francês em 1560. Os jesuítas Nóbrega e Anchieta negociaram a Paz de Iperoig com os Tamoio. Estácio de Sá fundou o Rio de Janeiro em 1565 e morreu em combate em 1567, quando os franceses foram expulsos." },
+        { h: "A França Equinocial", p: "Em 1612 os franceses fundaram São Luís, no Maranhão, expulsos em 1615. A Coroa criou então o Estado do Maranhão (1621), separado do Estado do Brasil e diretamente ligado a Lisboa, e iniciou a expansão pela Amazônia com a fundação de Belém (1616)." },
+        { h: "União Ibérica e invasão holandesa", p: "Com Portugal sob o rei da Espanha (1580–1640), os inimigos da Espanha viraram inimigos do Brasil. A Companhia das Índias Ocidentais tomou Salvador (1624–1625) e depois Pernambuco (1630). Maurício de Nassau (1637–1644) governou o Recife com urbanismo, tolerância religiosa e artistas como Frans Post e Albert Eckhout." },
+        { h: "A Insurreição Pernambucana", p: "Após a saída de Nassau, senhores de engenho, indígenas (Filipe Camarão), negros (Henrique Dias) e portugueses (João Fernandes Vieira, André Vidal de Negreiros) venceram as Batalhas dos Guararapes (1648–1649). Os holandeses capitularam em 1654. Ribeiro cita o lamento holandês 'Verzuimd Braziel' — 'o Brasil negligenciado'." },
+      ],
+      ["Rio de Janeiro: fundado em 1º de março de 1565.", "Guararapes é considerada o marco de origem do Exército Brasileiro.", "Mito: Nassau não era 'bonzinho' — governava para a Companhia, que lucrava com o tráfico de escravizados."]),
+    t("jr-formacao-bandeiras", "A formação do Brasil: criação, bandeiras e escravidão", "Séculos XVI–XVIII", cap4, mus,
+      "Para Ribeiro, o Brasil se formou de fato quando a colonização deixou o litoral: a pecuária, as entradas e bandeiras e o trabalho escravo desenharam a sociedade e o território.",
+      [
+        { h: "A zona da criação", p: "O gado, proibido perto dos canaviais, subiu o rio São Francisco — o 'rio dos currais' — e espalhou-se pelo sertão nordestino. A pecuária ocupou o interior, usou trabalho livre e semilivre e criou a cultura do vaqueiro." },
+        { h: "Entradas e bandeiras", p: "Entradas eram expedições oficiais; bandeiras, sobretudo paulistas, eram particulares, em busca de indígenas para escravizar e de metais. Raposo Tavares, Fernão Dias e Bartolomeu Bueno da Silva (o Anhanguera) cruzaram o continente e alargaram a fronteira muito além de Tordesilhas." },
+        { h: "A escravidão 'vermelha'", p: "Ribeiro chama assim a escravização indígena. Os bandeirantes atacaram as missões jesuíticas do Guairá e do Tape, capturando dezenas de milhares de Guarani. Leis da Coroa proibiam a escravidão indígena com muitas exceções, como a 'guerra justa'." },
+        { h: "A escravidão negra", p: "Cerca de 4,8 milhões de africanos escravizados desembarcaram no Brasil — o maior destino do tráfico atlântico. A resistência incluiu fugas, revoltas e quilombos; Palmares, na Serra da Barriga, durou quase um século, até a morte de Zumbi em 1695 (20 de novembro, hoje Dia da Consciência Negra)." },
+        { h: "Colono x jesuíta, no Sul e no Norte", p: "Colonos queriam mão de obra indígena; jesuítas queriam os indígenas nos aldeamentos. Em São Paulo os jesuítas foram expulsos em 1640; no Maranhão, o padre Antônio Vieira enfrentou os colonos e também foi expulso (1661)." },
+        { h: "Curiosidades e mitos: o bandeirante herói", p: "Estátuas e hinos retratam os bandeirantes como heróis desbravadores de botas e chapéu. Na verdade, andavam muitas vezes descalços, falavam a língua geral tupi e viviam da captura e venda de pessoas. A estátua de Borba Gato, em São Paulo, virou alvo dessa discussão em 2021." },
+      ],
+      ["O Brasil foi o último país das Américas a abolir a escravidão (1888).", "Palmares chegou a reunir mais de 20 mil pessoas, segundo estimativas.", "Mito: a escravidão no Brasil não foi 'mais branda' — a expectativa de vida era baixíssima."]),
+  ],
+  "br-colonia-ouro": [
+    t("jr-rebelioes-nativistas", "Rebeliões nativistas e invasões francesas", "1684–1720", cap5, red,
+      "Antes da independência, colonos se revoltaram contra o monopólio comercial e contra rivais. Ribeiro chama esses movimentos de 'nativistas': ainda não queriam separar-se de Portugal.",
+      [
+        { h: "A política oceânica e Beckman (1684)", p: "A Companhia de Comércio do Maranhão tinha o monopólio e abastecia mal a região. Manuel Beckman liderou uma revolta em São Luís, expulsou os jesuítas e depôs o governo. Foi enforcado em 1685, mas a Companhia foi extinta." },
+        { h: "A rebelião da Bahia", p: "Ribeiro destaca os 'juízes do povo' e os motins do Maneta (1711) em Salvador contra impostos sobre o sal e as mercadorias — sinal da força da população urbana." },
+        { h: "Guerra dos Emboabas (1707–1709)", p: "Nas minas, paulistas que descobriram o ouro enfrentaram os 'emboabas', forasteiros portugueses e de outras capitanias. Derrotados, os paulistas seguiram para Goiás e Mato Grosso." },
+        { h: "Guerra dos Mascates (1710–1711)", p: "Em Pernambuco, senhores de engenho endividados de Olinda enfrentaram os comerciantes portugueses do Recife, chamados de 'mascates', quando o Recife foi elevado a vila." },
+        { h: "Revolta de Filipe dos Santos (1720)", p: "Em Vila Rica, mineradores se rebelaram contra as Casas de Fundição, que retinham o quinto do ouro. O líder Filipe dos Santos foi enforcado e esquartejado." },
+        { h: "Du Clerc e Duguay-Trouin", p: "Durante a Guerra de Sucessão Espanhola, corsários franceses atacaram o Rio de Janeiro. Du Clerc foi derrotado em 1710; René Duguay-Trouin tomou a cidade em 1711 e só a devolveu mediante pesado resgate." },
+      ],
+      ["Movimentos nativistas: revoltas locais, sem projeto de independência.", "O 'quinto' era o imposto de 20% sobre o ouro.", "O Rio pagou cerca de 610 mil cruzados, além de açúcar e gado, de resgate a Duguay-Trouin."]),
+    t("jr-historia-local", "A história local: as capitanias e suas vocações", "Séculos XVII–XVIII", americas, cob,
+      "Na quinta parte, Ribeiro troca a 'história comum' pela 'história local': cada região teve ritmo, economia e conflitos próprios, e o Brasil nasceu dessa colcha de retalhos.",
+      [
+        { h: "O Norte e a Amazônia", p: "Belém e São Luís viveram das 'drogas do sertão' (cacau, cravo, salsaparrilha), coletadas por indígenas aldeados por missionários. A comunicação com Lisboa era mais fácil que com Salvador." },
+        { h: "O Nordeste açucareiro", p: "Pernambuco e Bahia concentravam engenhos, escravizados e riqueza, e também a cultura religiosa barroca de igrejas e irmandades." },
+        { h: "O Sudeste e o Centro", p: "São Paulo era pobre e sertanista; Minas cresceu com o ouro e os diamantes; Rio de Janeiro ganhou importância como porto do ouro e virou capital em 1763." },
+        { h: "O Sul", p: "Gaúchos, tropeiros e militares ocuparam o extremo sul em disputa com a Espanha. O tropeirismo levava mulas e gado para as minas, ligando regiões distantes." },
+        { h: "Por que importa", p: "Ribeiro foi pioneiro ao rejeitar uma história centrada só no governo e na metrópole e valorizar a formação social e regional. Essa visão inspirou historiadores do século XX." },
+      ],
+      ["A capital mudou de Salvador para o Rio em 1763.", "Tropeiros abriram caminhos que deram origem a cidades como Sorocaba.", "João Ribeiro foi também filólogo e membro da Academia Brasileira de Letras."]),
+    t("jr-fronteiras-pombal", "A definição territorial: tratados, Sacramento e Pombal", "1680–1777", cap4, mus,
+      "A sexta parte trata da 'definição territorial da paz': como o Brasil ganhou, nos tratados de 1750 e 1777, um contorno parecido com o atual.",
+      [
+        { h: "A Colônia do Sacramento", p: "Fundada por Portugal em 1680 diante de Buenos Aires, no rio da Prata, foi base de contrabando e trocou de mãos várias vezes entre portugueses e espanhóis." },
+        { h: "Tratado de Madri (1750)", p: "Negociado por Alexandre de Gusmão, adotou o princípio do uti possidetis: cada reino ficaria com as terras que efetivamente ocupava. Portugal cedia Sacramento e recebia os Sete Povos das Missões." },
+        { h: "A Guerra Guaranítica (1754–1756)", p: "Os Guarani das missões se recusaram a deixar suas terras. Liderados por Sepé Tiaraju ('Esta terra tem dono!'), foram massacrados por tropas portuguesas e espanholas." },
+        { h: "Pombal e o Brasil", p: "O marquês de Pombal, ministro de D. José I, expulsou os jesuítas (1759), criou companhias de comércio, extinguiu as capitanias hereditárias, proibiu a escravidão indígena e impôs o português no lugar da língua geral." },
+        { h: "Santo Ildefonso (1777)", p: "Após novos conflitos, Portugal ficou sem Sacramento e sem os Sete Povos, mas manteve a Amazônia e o Centro-Oeste. Os Sete Povos voltariam ao Brasil em 1801." },
+      ],
+      ["Uti possidetis: 'como possuís, assim possuireis'.", "Sepé Tiaraju foi declarado herói da pátria por lei em 2009.", "Pombal tornou o português obrigatório no Brasil em 1757."]),
+    t("jr-inconfidencia", "O espírito de autonomia: Inconfidência e Tiradentes", "1788–1792", cap3, red,
+      "A sétima parte narra o primeiro projeto de separação: a Inconfidência Mineira, nascida da crise do ouro e das ideias iluministas.",
+      [
+        { h: "Os antecedentes", p: "O ouro se esgotava, mas Portugal exigia 100 arrobas anuais. A 'derrama' — cobrança forçada dos impostos atrasados — ameaçava a elite mineira. A independência dos EUA (1776) e os livros iluministas circulavam entre estudantes vindos de Coimbra e Montpellier." },
+        { h: "Os conspiradores", p: "Poetas como Cláudio Manuel da Costa, Tomás Antônio Gonzaga e Alvarenga Peixoto, padres, militares e ricos devedores da Coroa. O alferes Joaquim José da Silva Xavier, o Tiradentes, era o mais exaltado propagandista." },
+        { h: "Pormenores da conspiração", p: "Planejavam uma república, uma universidade em Vila Rica e uma bandeira com a frase 'Libertas quae sera tamen'. A abolição da escravidão não era consenso entre eles. Joaquim Silvério dos Reis denunciou o movimento em troca do perdão de dívidas (1789)." },
+        { h: "A execução de Tiradentes", p: "Os demais tiveram penas comutadas em degredo para a África. Tiradentes, o de menor posição social, foi enforcado no Rio em 21 de abril de 1792, e seu corpo esquartejado e exposto nos caminhos de Minas." },
+        { h: "Curiosidades e mitos: o rosto de Tiradentes", p: "Não há retrato de Tiradentes feito em vida. A imagem de barba e cabelos longos, parecida com a de Cristo, foi criada pela República após 1889 para transformá-lo em mártir. Como prisioneiro, ele provavelmente estava de cabeça raspada." },
+      ],
+      ["21 de abril é feriado nacional desde 1890.", "'Libertas quae sera tamen' = 'Liberdade ainda que tardia'.", "A Conjuração Baiana (1798), com alfaiates e soldados negros, foi mais radical."]),
+  ],
+  "br-joanino-independencia": [
+    t("jr-1817-constitucionalismo", "Absolutismo e revolução: 1817 e o constitucionalismo", "1808–1821", cap5, cob,
+      "A oitava parte acompanha o embate entre o absolutismo de D. João VI e as ideias republicanas e constitucionais que sacudiram o Brasil e Portugal.",
+      [
+        { h: "O refúgio de D. João", p: "Fugindo de Napoleão, a corte chegou em 1808. Abriu os portos, criou o Banco do Brasil, a Imprensa Régia, o Jardim Botânico e a Biblioteca. Em 1815 o Brasil virou Reino Unido a Portugal e Algarves." },
+        { h: "A reação do absolutismo", p: "O peso dos impostos para sustentar a corte e os privilégios dos portugueses irritaram as províncias, sobretudo o Nordeste, em crise com a queda do açúcar e do algodão." },
+        { h: "A Revolução Pernambucana (1817)", p: "Comerciantes, padres e militares proclamaram uma república no Recife, com liberdade de imprensa e de culto. O movimento se espalhou para Paraíba e Rio Grande do Norte, mas foi esmagado em 75 dias; líderes como o padre Roma e Domingos José Martins foram executados." },
+        { h: "O constitucionalismo", p: "A Revolução do Porto (1820) exigiu uma Constituição e a volta do rei. D. João regressou em 1821, deixando D. Pedro como regente. As Cortes de Lisboa tentaram recolonizar o Brasil, o que levou à Independência." },
+      ],
+      ["1817 é a 'data magna' de Pernambuco, comemorada em 6 de março.", "D. João VI ficou 13 anos no Brasil.", "Mito: D. João não era só glutão e medroso — foi um político hábil que salvou a dinastia."]),
+  ],
+  "br-primeiro-reinado-regencias": [
+    t("jr-imperio-democracia", "O Império e os progressos da democracia", "1822–1840", cap3, mus,
+      "A nona parte vê o Império como uma marcha, lenta e cheia de recuos, rumo à democracia: da Constituinte à abdicação e às Regências.",
+      [
+        { h: "A Constituinte de 1823", p: "Eleita para escrever a Constituição, foi dissolvida à força por D. Pedro I em novembro de 1823 ('Noite da Agonia'). A Constituição de 1824 foi outorgada com o Poder Moderador, que dava ao imperador a palavra final." },
+        { h: "A abdicação", p: "Guerra da Cisplatina perdida, crise econômica, a morte de Líbero Badaró e a Noite das Garrafafas (1831) isolaram o imperador. Em 7 de abril de 1831 ele abdicou em favor do filho de 5 anos." },
+        { h: "O Sete de Abril e Evaristo da Veiga", p: "Ribeiro destaca o jornalista Evaristo da Veiga, do jornal Aurora Fluminense, líder dos liberais moderados, como símbolo de uma opinião pública que nascia." },
+        { h: "A Regência", p: "Feijó criou a Guarda Nacional; o Ato Adicional (1834) deu autonomia às províncias. Explodiram revoltas: Cabanagem, Sabinada, Balaiada, Malês e Farroupilha. O Golpe da Maioridade (1840) pôs D. Pedro II no trono aos 14 anos." },
+      ],
+      ["Poder Moderador: herança da teoria de Benjamin Constant.", "Revolta dos Malês (1835): levante de africanos muçulmanos em Salvador.", "A Farroupilha durou dez anos (1835–1845)."]),
+  ],
+  "br-segundo-reinado": [
+    t("jr-paraguai-abolicao", "Guerra do Paraguai, abolição e República", "1864–1889", cap5, red,
+      "Ribeiro termina sua obra com a Guerra do Paraguai e as duas grandes transformações que encerraram o Império: a abolição e a República.",
+      [
+        { h: "A Guerra do Paraguai (1864–1870)", p: "Solano López invadiu Mato Grosso e a Argentina. Brasil, Argentina e Uruguai formaram a Tríplice Aliança. Batalhas como Riachuelo (1865) e Tuiuti (1866), e a liderança de Caxias, levaram à vitória; López morreu em Cerro Corá (1870). O Paraguai perdeu grande parte da população." },
+        { h: "Consequências", p: "O Exército saiu fortalecido e crítico da monarquia; soldados negros que lutaram expuseram a contradição da escravidão; o Império se endividou com bancos ingleses." },
+        { h: "A abolição", p: "Lei Eusébio de Queirós (1850), do Ventre Livre (1871), dos Sexagenários (1885) e, enfim, a Lei Áurea, assinada pela princesa Isabel em 13 de maio de 1888. Joaquim Nabuco, André Rebouças, Luís Gama e José do Patrocínio lideraram o movimento; as fugas em massa tornaram a escravidão insustentável." },
+        { h: "A República", p: "Militares positivistas, cafeicultores paulistas e ex-senhores ressentidos com a abolição sem indenização se uniram. Em 15 de novembro de 1889, o marechal Deodoro da Fonseca proclamou a República; a família imperial partiu para o exílio." },
+        { h: "Curiosidades e mitos: a abolição como 'presente'", p: "A Lei Áurea não foi um gesto de bondade de uma princesa: foi o resultado de décadas de luta de escravizados, quilombolas e abolicionistas. E não trouxe terras, escola nem indenização aos libertos, o que deixou marcas até hoje." },
+      ],
+      ["A Lei Áurea tinha apenas dois artigos.", "Deodoro era monarquista e amigo do imperador.", "A obra de João Ribeiro foi publicada em 1900 e usada nas escolas por décadas."]),
+  ],
+};
+
+/** Insere os temas de João Ribeiro após cada tema-base correspondente. */
+export function withRibeiro(base: StudyTopic[]): StudyTopic[] {
+  return base.flatMap((b) => [b, ...(RIBEIRO_AFTER[b.id] ?? [])]);
+}
