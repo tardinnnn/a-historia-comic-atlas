@@ -55,6 +55,7 @@ export const ENTITIES: Entity[] = [
   ...FORMACAO_ENTITIES(),
   ...FRONTEIRAS_ENTITIES(),
   ...AUTONOMIA_ENTITIES(),
+  ...IMPERIO_ENTITIES(),
   ...JOANINO_ENTITIES(),
 ];
 
@@ -219,6 +220,37 @@ function AUTONOMIA_ENTITIES(): Entity[] {
   ];
 }
 
+function IMPERIO_ENTITIES(): Entity[] {
+  const ipiranga = { url: "https://placehold.co/600x400?text=Independ%C3%AAncia+ou+Morte", caption: "“Independência ou Morte!” (1888), Pedro Américo — representação monumental da proclamação às margens do Ipiranga. Acervo: Museu Paulista da USP. Imagem provisória." };
+  const guerra = { url: "https://placehold.co/600x400?text=Batalha+do+Ava%C3%AD", caption: "“Batalha do Avaí” (1872–1877), Pedro Américo, e “Batalha do Riachuelo”, Victor Meirelles — epopeia pictórica da Guerra do Paraguai. Acervo: MNBA (RJ). Imagem provisória." };
+  const aurea = { url: "https://placehold.co/600x400?text=Lei+%C3%81urea", caption: "Documento oficial e registros fotográficos da extinção da escravidão no Brasil em 1888. Acervo: Arquivo Nacional e Museu Imperial (Petrópolis). Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("d-pedro-ii", "D. Pedro II", ["D. Pedro II"], "Segundo e último imperador do Brasil (1840–1889). Assumiu aos 14 anos pelo Golpe da Maioridade e governou quase meio século, até ser deposto e exilado.", ["Morreu em Paris em 1891.", "Patrono de ciências, fotografia e do Instituto Histórico."], [aurea], "government"),
+    p("d-pedro-i", "D. Pedro I", ["D. Pedro I"], "Proclamou a Independência em 1822, dissolveu a Constituinte e outorgou a Constituição de 1824. Abdicou em 1831 e voltou a Portugal, onde reinou como D. Pedro IV.", ["Morreu em 1834, aos 35 anos."], [ipiranga], "government"),
+    p("princesa-isabel", "Princesa Isabel", ["Princesa Isabel"], "Herdeira do trono e regente durante as viagens de D. Pedro II. Assinou a Lei do Ventre Livre (1871) e a Lei Áurea (1888).", ["Chamada 'a Redentora' pelos abolicionistas."], [aurea]),
+    p("jose-bonifacio", "José Bonifácio de Andrada e Silva", ["José Bonifácio"], "Cientista e estadista santista, o 'Patriarca da Independência'. Ministro de D. Pedro I, defendeu a unidade territorial e o fim gradual da escravidão.", ["Foi exilado após a dissolução da Constituinte.", "Tutor de D. Pedro II após 1831."], [ipiranga]),
+    p("marques-parana", "Marquês de Paraná", ["Marquês de Paraná"], "Honório Hermeto Carneiro Leão, chefe do Gabinete da Conciliação (1853–1856), que aproximou liberais e conservadores.", ["Símbolo da estabilidade do Segundo Reinado."], [aurea]),
+    p("rio-branco-visconde", "Visconde do Rio Branco", ["Visconde do Rio Branco"], "José Maria da Silva Paranhos, chefe do gabinete mais longo do Império (1871–1875), responsável pela Lei do Ventre Livre.", ["Pai do Barão do Rio Branco."], [aurea]),
+    p("frei-caneca", "Frei Caneca", ["Frei Caneca"], "Frade carmelita e jornalista, principal ideólogo da Confederação do Equador. Condenado à forca, foi fuzilado em 1825 porque nenhum carrasco aceitou enforcá-lo.", ["Editava o jornal 'Typhis Pernambucano'."], [ipiranga]),
+    p("bento-goncalves", "Bento Gonçalves", ["Bento Gonçalves"], "Estancieiro e militar gaúcho, líder da Revolução Farroupilha e presidente da República Rio-Grandense.", ["A guerra terminou com a Paz de Ponche Verde (1845)."], [guerra]),
+    p("nabuco", "Joaquim Nabuco", ["Joaquim Nabuco"], "Deputado, diplomata e escritor pernambucano, grande voz parlamentar do abolicionismo; autor de 'O Abolicionismo' (1883).", ["Fundador da Sociedade Brasileira Contra a Escravidão."], [aurea]),
+    p("patrocinio", "José do Patrocínio", ["José do Patrocínio"], "Jornalista e orador negro, filho de uma escravizada, um dos líderes da campanha abolicionista no Rio de Janeiro.", ["Chamado 'Tigre da Abolição'."], [aurea]),
+    p("luiz-gama", "Luiz Gama", ["Luiz Gama"], "Poeta e advogado autodidata, vendido como escravo pelo próprio pai aos 10 anos. Libertou nos tribunais centenas de pessoas escravizadas.", ["Morreu em 1882, seis anos antes da Abolição."], [aurea]),
+    p("caxias", "Duque de Caxias (Luís Alves de Lima e Silva)", ["Duque de Caxias", "Caxias"], "Militar que reprimiu a Balaiada e pacificou a Farroupilha; comandou as forças aliadas na Guerra do Paraguai. Patrono do Exército.", ["Único duque brasileiro não pertencente à família imperial."], [guerra]),
+    p("deodoro", "Marechal Deodoro da Fonseca", ["Deodoro da Fonseca", "Deodoro"], "Militar alagoano que liderou o golpe de 15 de novembro de 1889 e foi o primeiro presidente do Brasil.", ["Renunciou em 1891."], [guerra]),
+    p("benjamin-constant-br", "Benjamin Constant Botelho de Magalhães", ["Benjamin Constant Botelho"], "Militar e professor positivista da Escola Militar, articulador da adesão do Exército à República. Não confundir com o pensador franco-suíço Benjamin Constant, teórico do Poder Moderador.", ["Ministro da Guerra e da Instrução no Governo Provisório."], [guerra]),
+    p("grito-ipiranga", "Grito do Ipiranga (1822)", ["Grito do Ipiranga"], "Proclamação da Independência por D. Pedro, em 7 de setembro de 1822, às margens do riacho do Ipiranga, em São Paulo.", ["A independência só foi reconhecida por Portugal em 1825, mediante indenização."], [ipiranga], "event"),
+    p("constituicao-1824", "Constituição Outorgada de 1824", ["Constituição Outorgada de 1824", "Constituição de 1824"], "Primeira Constituição do Brasil, imposta pelo imperador após dissolver a Constituinte. Criou o Poder Moderador e o voto censitário.", ["Foi a Constituição mais duradoura do país (65 anos)."], [ipiranga], "government"),
+    p("ato-adicional", "Ato Adicional de 1834", ["Ato Adicional"], "Reforma constitucional liberal da Regência que criou as Assembleias Provinciais e a Regência Una.", ["Parcialmente revogado pela Lei de Interpretação (1840)."], [ipiranga], "government"),
+    p("confederacao-equador", "Confederação do Equador", ["Confederação do Equador"], "Movimento republicano de 1824 em Pernambuco e províncias vizinhas contra o absolutismo do Poder Moderador, continuidade do ideário de 1817.", ["Reprimida com execuções, entre elas a de Frei Caneca."], [ipiranga], "event"),
+    p("farroupilha", "Revolução Farroupilha", ["Farroupilha"], "Guerra dos Farrapos (1835–1845), revolta de estancieiros gaúchos contra impostos sobre o charque, que proclamou a República Rio-Grandense.", ["A mais longa revolta do Império."], [guerra], "event"),
+    p("guerra-paraguai", "Guerra do Paraguai", ["Guerra do Paraguai"], "Conflito (1864–1870) da Tríplice Aliança — Brasil, Argentina e Uruguai — contra o Paraguai de Solano López. A vitória fortaleceu o Exército como ator político.", ["O Paraguai perdeu grande parte de sua população masculina."], [guerra], "event"),
+    p("lei-aurea", "Lei Áurea (1888)", ["Lei Áurea"], "Lei de 13 de maio de 1888, assinada pela Princesa Isabel, que extinguiu a escravidão no Brasil — último país das Américas a fazê-lo.", ["Não previu indenização nem integração dos libertos."], [aurea], "event"),
+    p("proclamacao-republica", "Proclamação da República (1889)", ["Proclamação da República"], "Golpe militar de 15 de novembro de 1889, liderado por Deodoro, que derrubou a monarquia, somando o desgaste com fazendeiros escravocratas e o positivismo no Exército.", ["A família imperial foi exilada dois dias depois."], [guerra], "event"),
+  ];
+}
+
 function JOANINO_ENTITIES(): Entity[] {
   const chegada = { url: "https://placehold.co/600x400?text=Desembarque+da+Corte+1808", caption: "Desembarque da Corte portuguesa no Rio de Janeiro (1808), evento que transformou o estatuto político do Brasil. Acervo: Museu Histórico Nacional (RJ). Imagem provisória." };
   const bandeira = { url: "https://placehold.co/600x400?text=Bandeira+de+1817", caption: "A bandeira da Revolução de 1817, símbolo da república proclamada em Pernambuco. Acervo: Museu do Estado de Pernambuco (MEPE). Imagem provisória." };
@@ -240,6 +272,10 @@ function JOANINO_ENTITIES(): Entity[] {
 
 /** Blocos especiais por tema (id do tema → cartões). */
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "jr-imperio-democracia": [
+    { kind: "myth", myth: "A Independência do Brasil foi uma transição pacífica.", fact: "Exigiu guerras na Bahia, no Piauí, no Maranhão e na Cisplatina contra tropas portuguesas fiéis às Cortes de Lisboa." },
+    { kind: "myth", myth: "A Confederação do Equador foi um levante isolado.", fact: "O movimento de 1824 em Pernambuco, Ceará e províncias vizinhas continuou o ideário republicano e liberal de 1817 contra o absolutismo do Poder Moderador de D. Pedro I." },
+  ],
   "jr-1817-constitucionalismo": [
     { kind: "myth", myth: "A adesão do Ceará e do Nordeste às revoltas liberais foi superficial e 'palavrosa'.", fact: "Como retificou Araripe Júnior na 2.ª edição, houve combates sangrentos e execuções no patíbulo de líderes como Padre Mororó e Tristão Gonçalves." },
   ],
