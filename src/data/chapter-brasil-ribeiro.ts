@@ -145,7 +145,9 @@ export const RIBEIRO_AFTER: Record<string, StudyTopic[]> = {
     t("jr-imperio-democracia", "O Império e os progressos da democracia", "1822–1840", cap3, mus,
       "A nona parte vê o Império como uma marcha, lenta e cheia de recuos, rumo à democracia: da Constituinte à abdicação e às Regências.",
       [
+        { h: "A Independência não foi pacífica", p: "Depois do Grito do Ipiranga (1822), orientado por José Bonifácio, D. Pedro I precisou de guerras na Bahia, no Piauí, no Maranhão e na Cisplatina contra tropas portuguesas fiéis às Cortes de Lisboa. O 2 de Julho de 1823 marca a vitória na Bahia." },
         { h: "A Constituinte de 1823", p: "Eleita para escrever a Constituição, foi dissolvida à força por D. Pedro I em novembro de 1823 ('Noite da Agonia'). A Constituição de 1824 foi outorgada com o Poder Moderador, que dava ao imperador a palavra final." },
+        { h: "A Confederação do Equador (1824)", p: "Contra a Constituição Outorgada de 1824 e o Poder Moderador, Pernambuco, Ceará, Paraíba e Rio Grande do Norte proclamaram uma confederação republicana, continuando o ideário de 1817. Frei Caneca, seu principal ideólogo, foi executado em 1825." },
         { h: "A abdicação", p: "Guerra da Cisplatina perdida, crise econômica, a morte de Líbero Badaró e a Noite das Garrafadas (1831) isolaram o imperador. Em 7 de abril de 1831 ele abdicou em favor do filho de 5 anos." },
         { h: "O Sete de Abril e Evaristo da Veiga", p: "Ribeiro destaca o jornalista Evaristo da Veiga, do jornal Aurora Fluminense, líder dos liberais moderados, como símbolo de uma opinião pública que nascia." },
         { h: "A Regência", p: "Feijó criou a Guarda Nacional; o Ato Adicional (1834) deu autonomia às províncias. Explodiram revoltas: Cabanagem, Sabinada, Balaiada, Malês e Farroupilha. O Golpe da Maioridade (1840) pôs D. Pedro II no trono aos 14 anos." },
@@ -156,6 +158,7 @@ export const RIBEIRO_AFTER: Record<string, StudyTopic[]> = {
     t("jr-paraguai-abolicao", "Guerra do Paraguai, abolição e República", "1864–1889", cap5, red,
       "Ribeiro termina sua obra com a Guerra do Paraguai e as duas grandes transformações que encerraram o Império: a abolição e a República.",
       [
+        { h: "O Segundo Reinado", p: "Sob D. Pedro II, a pacificação interna foi obra de estadistas como o Marquês de Paraná, com a política de Conciliação, e de militares como o Duque de Caxias. O café do Vale do Paraíba e do Oeste Paulista financiou ferrovias, telégrafo e a modernização das cidades." },
         { h: "A Guerra do Paraguai (1864–1870)", p: "Solano López invadiu Mato Grosso e a Argentina. Brasil, Argentina e Uruguai formaram a Tríplice Aliança. Batalhas como Riachuelo (1865) e Tuiuti (1866), e a liderança de Caxias, levaram à vitória; López morreu em Cerro Corá (1870). O Paraguai perdeu grande parte da população." },
         { h: "Consequências", p: "O Exército saiu fortalecido e crítico da monarquia; soldados negros que lutaram expuseram a contradição da escravidão; o Império se endividou com bancos ingleses." },
         { h: "A abolição", p: "Lei Eusébio de Queirós (1850), do Ventre Livre (1871), dos Sexagenários (1885) e, enfim, a Lei Áurea, assinada pela princesa Isabel em 13 de maio de 1888. Joaquim Nabuco, André Rebouças, Luís Gama e José do Patrocínio lideraram o movimento; as fugas em massa tornaram a escravidão insustentável." },
