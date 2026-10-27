@@ -31,7 +31,7 @@ export const ENTITIES: Entity[] = [
     facts: ["Seu corpo foi esquartejado e exposto nos caminhos de Minas.", "Foi o réu de menor posição social entre os inconfidentes."],
     media: [
       { url: "https://placehold.co/600x400?text=Senten%C3%A7a", caption: "Certidão de sentença e execução de Tiradentes (Arquivo Nacional) — imagem provisória" },
-      { url: "https://placehold.co/600x400?text=Inconfidentes", caption: "Representação artística de época dos Inconfidentes — imagem provisória" },
+      { url: "https://placehold.co/600x400?text=Tiradentes+Esquartejado", caption: "“Tiradentes Esquartejado” (1893), Pedro Américo — representação dramática do martírio de Tiradentes após a sentença da Inconfidência Mineira. Museu Mariano Procópio (Juiz de Fora, MG). Imagem provisória." },
     ],
     myth: "A imagem de Tiradentes com barbas longas e cabelos compridos foi criada após a Proclamação da República para assemelhá-lo visualmente a Jesus Cristo, já que como alferes e preso ele tinha a barba raspada.",
   },
@@ -40,7 +40,7 @@ export const ENTITIES: Entity[] = [
     match: ["Inconfidência Mineira"],
     summary: "Conspiração de 1788–1789 em Vila Rica contra a cobrança de impostos e o domínio português, inspirada no Iluminismo e na independência dos EUA.",
     facts: ["Responsáveis diretos: poetas, padres, militares e ricos devedores da Coroa.", "Denunciada por Joaquim Silvério dos Reis antes de começar.", "Consequência: degredo para a África de vários réus e execução de Tiradentes."],
-    media: [{ url: "https://placehold.co/600x400?text=Vila+Rica", caption: "Vila Rica (Ouro Preto) no século XVIII — imagem provisória" }],
+    media: [{ url: "https://placehold.co/600x400?text=Vila+Rica", caption: "Vila Rica (Ouro Preto) no século XVIII — imagem provisória" }, { url: "https://placehold.co/600x400?text=Museu+da+Inconfid%C3%AAncia", caption: "Edifício histórico da antiga Casa de Câmara e Cadeia de Vila Rica, atual Museu da Inconfidência (Ouro Preto, MG). Imagem provisória." }],
   },
   {
     id: "derrama", type: "event", name: "Derrama",
@@ -201,6 +201,18 @@ function FRONTEIRAS_ENTITIES(): Entity[] {
     p("sacramento", "Colônia do Sacramento", ["Colônia do Sacramento", "Sacramento"], "Povoação portuguesa no rio da Prata (1680), no atual Uruguai, disputada com a Espanha por quase um século.", [], [mapa], "civilization"),
     p("sete-povos", "Sete Povos das Missões", ["Sete Povos das Missões", "Sete Povos"], "Sete reduções guarani a leste do rio Uruguai, trocadas por Sacramento em 1750.", [], [miss], "civilization"),
     p("expulsao-jesuitas", "Expulsão dos Jesuítas (1759)", ["Companhia de Jesus", "expulsou os jesuítas"], "Medida de Pombal que retirou a Companhia de Jesus de Portugal e de suas colônias.", [], [miss], "event"),
+  ];
+}
+
+function AUTONOMIA_ENTITIES(): Entity[] {
+  const casa = { url: "https://placehold.co/600x400?text=Museu+da+Inconfid%C3%AAncia", caption: "Edifício histórico da antiga Casa de Câmara e Cadeia de Vila Rica, atual Museu da Inconfidência (Ouro Preto, MG). Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media: [casa] });
+  return [
+    p("claudio-manuel", "Cláudio Manuel da Costa", ["Cláudio Manuel da Costa"], "Poeta árcade e jurista de Vila Rica, um dos intelectuais da Inconfidência. Morreu na prisão em 1789, em circunstâncias até hoje discutidas.", ["Oficialmente, suicídio; muitos historiadores suspeitam de assassinato."]),
+    p("gonzaga", "Tomás Antônio Gonzaga", ["Tomás Antônio Gonzaga"], "Poeta e ouvidor de Vila Rica, autor de 'Marília de Dirceu' e provável autor das 'Cartas Chilenas'. Condenado ao degredo em Moçambique.", ["Morreu em Moçambique por volta de 1810."]),
+    p("alvarenga", "Alvarenga Peixoto", ["Alvarenga Peixoto"], "Poeta, advogado e minerador, inconfidente degredado para Angola, onde morreu em 1792.", ["Casado com a poeta Bárbara Heliodora."]),
+    p("barbacena", "Visconde de Barbacena", ["Visconde de Barbacena", "Barbacena"], "Governador de Minas Gerais (1788–1797). Ao saber da denúncia, suspendeu a derrama e mandou prender os conspiradores.", ["A suspensão da derrama tirou do movimento seu pretexto para o levante."], "government"),
+    p("iluminismo-americas", "Iluminismo nas Américas", ["ideias iluministas", "livros iluministas", "Iluminismo"], "Circulação de ideias de liberdade, razão e governo representativo, trazidas por estudantes de Coimbra e Montpellier e pelo exemplo da independência dos EUA (1776).", ["Os inconfidentes liam a Constituição dos estados norte-americanos."], "event"),
   ];
 }
 
