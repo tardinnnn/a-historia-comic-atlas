@@ -51,6 +51,47 @@ export const ENTITIES: Entity[] = [
   },
   ...DESCOBRIMENTO_ENTITIES(),
   ...GOVERNO_GERAL_ENTITIES(),
+  ...INVASOES_ENTITIES(),
+];
+
+function INVASOES_ENTITIES(): Entity[] {
+  const ph = (t: string) => `https://placehold.co/600x400?text=${encodeURIComponent(t)}`;
+  const post = { url: ph("Frans Post"), caption: "Paisagem do Pernambuco holandês registrada por Frans Post no governo de Nassau — Instituto Ricardo Brennand / Mauritshuis. Imagem provisória." };
+  const guar = { url: ph("Batalha dos Guararapes"), caption: "“Batalha dos Guararapes” (1879), Victor Meirelles — Museu Nacional de Belas Artes (RJ). Imagem provisória." };
+  const rio = { url: ph("Funda\u00e7\u00e3o do Rio"), caption: "“Fundação do Rio de Janeiro” (1881), Antônio Firmino Monteiro — Museu Histórico Nacional (RJ). Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media = [post], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("ravardiere", "Daniel de La Touche (La Ravardière)", ["La Ravardière"], "Nobre francês que liderou a França Equinocial e fundou São Luís do Maranhão em 1612.", ["Rendeu-se em 1615."], [rio]),
+    p("coligny", "Almirante Coligny", ["Almirante Coligny"], "Gaspard de Coligny, almirante francês e líder huguenote que apoiou a França Antártica.", ["Morreu no Massacre da Noite de São Bartolomeu (1572)."], [rio]),
+    p("lery", "Jean de Léry", ["Jean de Léry"], "Calvinista francês que viveu na França Antártica e descreveu os Tupinambás em sua 'Viagem à Terra do Brasil' (1578).", ["Fonte essencial da etnografia do século XVI."], [rio]),
+    p("abbeville", "Claude d'Abbeville", ["Claude d'Abbeville"], "Frade capuchinho que registrou a França Equinocial e os povos do Maranhão.", ["Levou indígenas tupinambás a Paris em 1613."], [rio]),
+    p("mem-de-sa", "Mem de Sá", ["Mem de Sá"], "Terceiro governador-geral (1558–1572); atacou a França Antártica e consolidou a ocupação portuguesa.", ["Tio de Estácio de Sá."], [rio]),
+    p("estacio-de-sa", "Estácio de Sá", ["Estácio de Sá"], "Fundador da cidade de São Sebastião do Rio de Janeiro (1565), morto em combate contra os franceses em 1567.", ["Atingido por uma flecha no rosto."], [rio]),
+    p("jeronimo-albuquerque", "Jerônimo de Albuquerque", ["Jerônimo de Albuquerque"], "Militar luso-brasileiro, filho de português e indígena, que comandou a expulsão dos franceses do Maranhão.", ["Recebeu o título de Maranhão no nome."], [rio]),
+    p("matias-albuquerque", "Matias de Albuquerque", ["Matias de Albuquerque"], "Comandante da resistência ao invasor holandês em Pernambuco a partir do Arraial do Bom Jesus.", ["Usou táticas de guerrilha."], [guar]),
+    p("fernandes-vieira", "João Fernandes Vieira", ["João Fernandes Vieira"], "Senhor de engenho que liderou a Insurreição Pernambucana contra os holandeses (1645).", ["Endividado com a Companhia."], [guar]),
+    p("vidal-negreiros", "André Vidal de Negreiros", ["André Vidal de Negreiros"], "Militar paraibano, um dos líderes da Insurreição Pernambucana e vencedor dos Guararapes.", ["Depois governou o Maranhão e Angola."], [guar]),
+    p("henrique-dias", "Henrique Dias", ["Henrique Dias"], "Líder negro que comandou um terço de soldados negros contra os holandeses.", ["Recebeu honrarias da Coroa."], [guar]),
+    p("camarao", "Filipe Camarão (Antônio Filipe Camarão)", ["Filipe Camarão", "Camarão"], "Líder potiguara que comandou tropas indígenas na luta contra os holandeses.", ["Morreu em 1648, após a primeira Batalha dos Guararapes."], [guar]),
+    p("nassau", "Maurício de Nassau", ["Maurício de Nassau", "Nassau"], "Conde alemão que governou a Nova Holanda (1637–1644) pela Companhia das Índias Ocidentais.", ["Urbanizou o Recife e fundou Mauritzstadt.", "Trouxe Piso, Marcgraf e Frans Post."]),
+    p("willekens", "Jacob Willekens", ["Jacob Willekens"], "Almirante holandês que comandou a frota que tomou Salvador em 1624.", ["Partiu com cerca de 26 navios."]),
+    p("piet-heyn", "Piet Heyn", ["Piet Heyn"], "Corsário e almirante holandês da invasão da Bahia; famoso por capturar a frota da prata espanhola em 1628.", ["Herói naval na Holanda."]),
+    p("pater", "Adrião Pater", ["Adrião Pater"], "Almirante holandês que comandou a frota que tomou Olinda e Recife em 1630.", ["Morreu em combate naval em 1631."]),
+    p("schkoppe", "Sigismund von Schkoppe", ["Sigismund von Schkoppe"], "Comandante militar holandês em Pernambuco, que assinou a Capitulação do Taborda (1654).", ["Lutou guiado por Calabar."], [guar]),
+    p("calabar", "Domingos Fernandes Calabar", ["Calabar"], "Senhor de terras pernambucano que passou para o lado holandês e foi executado pelos portugueses em 1635.", ["Sua 'traição' é revista pela historiografia."]),
+    p("franca-antartica", "França Antártica", ["França Antártica"], "Colônia francesa na baía de Guanabara (1555–1567), refúgio de huguenotes.", ["Expulsa por Mem de Sá e Estácio de Sá."], [rio], "event"),
+    p("franca-equinocial", "França Equinocial", ["França Equinocial"], "Colônia francesa no Maranhão (1612–1615) que fundou São Luís.", ["Sua expulsão abriu caminho para Belém."], [rio], "event"),
+    p("forte-coligny", "Forte Coligny", ["Forte Coligny"], "Fortaleza francesa na ilha de Serigipe (atual Villegaignon), na Guanabara.", ["Atacado por Mem de Sá em 1560."], [rio], "event"),
+    p("sao-luis", "São Luís do Maranhão", ["São Luís do Maranhão", "São Luís"], "Única capital brasileira fundada por franceses, em 1612.", ["Nomeada em honra de Luís XIII."], [rio], "event"),
+    p("wic", "Companhia das Índias Ocidentais (WIC)", ["Companhia das Índias Ocidentais"], "Empresa holandesa de comércio e guerra que financiou as invasões da Bahia e de Pernambuco.", ["Fundada em 1621."], [post], "government"),
+    p("bom-jesus", "Arraial do Bom Jesus", ["Arraial do Bom Jesus"], "Fortificação de resistência luso-brasileira entre Recife e Olinda.", ["Caiu em 1635."], [guar], "event"),
+    p("mauritzstadt", "Mauritzstadt (Cidade Maurícia)", ["Mauritzstadt"], "Cidade planejada por Nassau na ilha de Antônio Vaz, no Recife.", ["Teve palácios, pontes e jardim botânico."], [post], "event"),
+    p("guararapes", "Batalhas dos Guararapes", ["Batalhas dos Guararapes"], "Vitórias luso-brasileiras de 1648 e 1649 que decidiram a Insurreição Pernambucana.", ["Consideradas marco de origem do Exército Brasileiro."], [guar], "event"),
+    p("taborda", "Capitulação do Taborda", ["Capitulação do Taborda"], "Rendição holandesa assinada em janeiro de 1654, encerrando a ocupação de Pernambuco.", ["A Holanda reconheceu a perda em 1661."], [guar], "event"),
+  ];
+}
+
+const _UNUSED = [
 ];
 
 function GOVERNO_GERAL_ENTITIES(): Entity[] {
@@ -114,6 +155,11 @@ function DESCOBRIMENTO_ENTITIES(): Entity[] {
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
   "jr-inconfidencia": [
     { kind: "myth", myth: "Tiradentes tinha barba e cabelos longos, como Cristo.", fact: "Não há retrato feito em vida. A imagem foi construída pela República após 1889; como alferes e preso, ele provavelmente tinha barba e cabeça raspadas." },
+  ],
+  "jr-franceses-holandeses": [
+    { kind: "myth", myth: "Calabar foi um simples traidor da pátria.", fact: "A colônia não tinha unidade nacional consolidada, e parte da população via o governo holandês como alternativa mais próspera e menos despótica que a ibérica." },
+    { kind: "myth", myth: "Os franceses vieram ao Brasil por motivos religiosos.", fact: "Embora abrigassem calvinistas e católicos, os projetos franceses eram movidos sobretudo por armadores de Dieppe e Honfleur, interessados em quebrar o monopólio do pau-brasil e das especiarias." },
+    { kind: "myth", myth: "A luta contra os holandeses mostrou um nacionalismo brasileiro.", fact: "Brancos, indígenas (terço de Camarão) e negros (terço de Henrique Dias) se uniram por alianças estratégicas e pontuais, não por um sentimento nacional como o entendemos hoje." },
   ],
   "jr-governo-geral": [
     { kind: "myth", myth: "A briga entre o bispo Sardinha e Álvaro da Costa foi só um desentendimento religioso.", fact: "Foi uma crise política e moral profunda sobre o controle e o tratamento dado aos colonos e aos indígenas." },
