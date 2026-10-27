@@ -52,6 +52,7 @@ export const ENTITIES: Entity[] = [
   ...DESCOBRIMENTO_ENTITIES(),
   ...GOVERNO_GERAL_ENTITIES(),
   ...INVASOES_ENTITIES(),
+  ...FORMACAO_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -149,8 +150,46 @@ function DESCOBRIMENTO_ENTITIES(): Entity[] {
   ];
 }
 
+function FORMACAO_ENTITIES(): Entity[] {
+  const ph = (t: string) => `https://placehold.co/600x400?text=${encodeURIComponent(t)}`;
+  const band = { url: ph("Bandeirantes"), caption: "Representação dos bandeirantes paulistas em expedição rumo ao interior — obras de Henrique Bernardelli e Benedito Calixto, Museu Paulista da USP (Museu do Ipiranga). Imagem provisória." };
+  const ouro = { url: ph("Lavagem de ouro"), caption: "O trabalho de extração do ouro de aluvião nas minas do século XVIII — gravuras de Carlos Julião e Rugendas, Biblioteca Nacional / Museu da Inconfidência. Imagem provisória." };
+  const navio = { url: ph("Navio negreiro"), caption: "“Navio negreiro” (c. 1835), Johann Moritz Rugendas — condições do transporte transatlântico de africanos escravizados. Museu Afro Brasil. Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media = [band], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("raposo-tavares", "Antônio Raposo Tavares", ["Antônio Raposo Tavares", "Raposo Tavares"], "Bandeirante paulista que destruiu missões jesuíticas no Guairá, Paraná e Itatin e fez uma das maiores expedições do continente (1648–1651).", ["Chegou à Amazônia e voltou pelo rio Amazonas."]),
+    p("fernao-dias", "Fernão Dias Pais", ["Fernão Dias Pais", "Fernão Dias"], "O 'caçador de esmeraldas': bandeirante que percorreu Minas (1674–1681) e abriu caminho para a descoberta do ouro.", ["Encontrou turmalinas, não esmeraldas."]),
+    p("borba-gato", "Manuel de Borba Gato", ["Manuel de Borba Gato", "Borba Gato"], "Bandeirante, genro de Fernão Dias, ligado às primeiras descobertas de ouro em Sabará.", ["Sua estátua em São Paulo virou alvo de debate em 2021."]),
+    p("anhanguera", "Bartolomeu Bueno da Silva (Anhanguera)", ["Bartolomeu Bueno da Silva", "Anhanguera"], "Bandeirante que explorou Goiás; o apelido 'diabo velho' vem da lenda de ter ameaçado incendiar rios com aguardente.", ["Seu filho homônimo descobriu ouro em Goiás (1725)."]),
+    p("jorge-velho", "Domingos Jorge Velho", ["Domingos Jorge Velho"], "Bandeirante contratado para combater indígenas no Nordeste e destruir o Quilombo dos Palmares (1694).", ["Retratado por Benedito Calixto."]),
+    p("gabriel-soares", "Gabriel Soares de Sousa", ["Gabriel Soares de Sousa"], "Senhor de engenho e cronista, autor do 'Tratado Descritivo do Brasil' (1587); morreu buscando minas no sertão baiano.", []),
+    p("dias-adorno", "Antônio Dias Adorno", ["Antônio Dias Adorno"], "Explorador do sertão baiano no século XVI, em busca de pedras preciosas.", []),
+    p("vieira", "Padre Antônio Vieira", ["Padre Antônio Vieira", "Antônio Vieira"], "Jesuíta, pregador e diplomata; defendeu os indígenas contra os colonos no Maranhão e Grão-Pará e foi expulso em 1661.", ["Autor dos célebres 'Sermões'."]),
+    p("montoya", "Padre Antônio Ruiz de Montoya", ["Antônio Ruiz de Montoya", "Ruiz de Montoya"], "Jesuíta peruano que liderou as missões do Guairá e conduziu o êxodo guarani após os ataques paulistas.", ["Escreveu gramática e dicionário guarani."]),
+    p("bekman", "Manuel Bekman", ["Manuel Bekman"], "Senhor de engenho que liderou a Rebelião de Bekman (1684) contra a Companhia de Comércio do Maranhão e os jesuítas.", ["Foi enforcado em 1685."]),
+    p("nunes-viana", "Manuel Nunes Viana", ["Manuel Nunes Viana"], "Líder dos emboabas, aclamado governador das minas durante a Guerra dos Emboabas.", []),
+    p("felipe-santos", "Felipe dos Santos", ["Felipe dos Santos"], "Tropeiro executado após a Revolta de Vila Rica (1720), contra as Casas de Fundição.", [], [ouro]),
+    p("vieira-melo", "Bernardo Vieira de Melo", ["Bernardo Vieira de Melo"], "Senhor de Olinda que, na Guerra dos Mascates, chegou a propor uma república.", ["Morreu preso em Lisboa."]),
+    p("amador-bueno", "Amador Bueno", ["Amador Bueno"], "Paulista aclamado rei em 1641, após a Restauração portuguesa; recusou o título e se manteve fiel a D. João IV.", []),
+    p("bandeiras", "Entradas e Bandeiras", ["Entradas e Bandeiras", "entradas e bandeiras"], "Expedições ao interior: entradas eram oficiais; bandeiras, particulares e sobretudo paulistas, em busca de indígenas e metais.", [], [band], "event"),
+    p("sao-francisco", "Sertão do Rio São Francisco", ["Sertão do Rio São Francisco", "rio São Francisco"], "O 'rio dos vaqueiros' ou 'dos currais', eixo da expansão pecuária pelo sertão.", [], [band], "civilization"),
+    p("emboabas", "Guerra dos Emboabas", ["Guerra dos Emboabas"], "Conflito (1707–1709) entre paulistas e 'emboabas' — portugueses e colonos de outras regiões — pelo controle das lavras.", ["Episódio do Capão da Traição (1709)."], [ouro], "event"),
+    p("mascates", "Guerra dos Mascates", ["Guerra dos Mascates"], "Conflito (1710–1711) entre a aristocracia de Olinda e os comerciantes portugueses do Recife.", [], [band], "event"),
+    p("rebeliao-bekman", "Rebelião de Bekman", ["Rebelião de Bekman"], "Revolta no Maranhão (1684) contra o monopólio da Companhia de Comércio e a ação jesuítica.", [], [band], "event"),
+    p("quinto", "Quinto do Ouro", ["Quinto do Ouro"], "Imposto que reservava à Coroa 20% do ouro extraído.", [], [ouro], "government"),
+    p("estrada-real", "Estrada Real", ["Estrada Real"], "Caminhos oficiais que ligavam as minas aos portos de Paraty e do Rio de Janeiro.", [], [ouro], "government"),
+    p("tumbeiros", "Tumbeiros (navios negreiros)", ["tumbeiros", "Tumbeiros"], "Navios do tráfico transatlântico, apelidados assim pela alta mortalidade a bordo.", [], [navio], "event"),
+    p("guaira", "Missões Jesuíticas (Guairá)", ["Missões Jesuíticas (Guairá)", "Guairá"], "Reduções guarani no atual Paraná, destruídas pelas bandeiras paulistas por volta de 1628–1632.", [], [band], "civilization"),
+  ];
+}
+
 /** Blocos especiais por tema (id do tema → cartões). */
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "jr-formacao-bandeiras": [
+    { kind: "myth", myth: "Os bandeirantes eram cavaleiros europeus de botas de cano alto.", fact: "Eram em maioria mamelucos, andavam descalços, vestiam gibões de algodão acolchoado, falavam a língua geral tupi e usavam táticas indígenas nas matas." },
+    { kind: "myth", myth: "A Guerra dos Emboabas foi uma luta contra estrangeiros europeus.", fact: "Foi um conflito entre paulistas, primeiros a explorar as minas, e colonos vindos de Portugal e de outras partes do Brasil — os 'emboabas' — pelo controle das lavras de ouro." },
+    { kind: "myth", myth: "As minas de prata de Robério Dias existiam no sertão.", fact: "Por mais de um século se buscou o 'Sabarabuçu'; muitas amostras eram só galena ou minérios brilhantes. A busca, porém, ajudou a mapear o interior." },
+  ],
   "jr-inconfidencia": [
     { kind: "myth", myth: "Tiradentes tinha barba e cabelos longos, como Cristo.", fact: "Não há retrato feito em vida. A imagem foi construída pela República após 1889; como alferes e preso, ele provavelmente tinha barba e cabeça raspadas." },
   ],
