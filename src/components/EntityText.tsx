@@ -75,13 +75,13 @@ function EntityModal({ entity, onClose }: { entity: Entity; onClose: () => void 
         <p className="mt-6 font-condensed text-lg font-bold uppercase">Acervo</p>
         <div className="mt-2 grid gap-4 sm:grid-cols-2">
           {entity.media.map((m) => (
-            <figure key={m.caption} className="rotate-[-0.5deg] border-2 border-ink bg-card p-2 shadow-md">
+            <figure key={m.caption} className="rotate-[-0.5deg] border-2 border-ink bg-paper p-2 text-ink shadow-md">
               <button onClick={() => setZoom(m)} className="block w-full"><img src={m.url} alt={m.caption} loading="lazy" className="aspect-[3/2] w-full object-cover" /></button>
               <figcaption className="mt-2 font-mono text-[11px]">{m.caption}</figcaption>
             </figure>
           ))}
         </div>
-        {entity.myth && <div className="mt-6"><MythBusterCard card={{ kind: "myth", myth: "Mito visual", fact: entity.myth }} /></div>}
+        {entity.myth && <div className="mt-6"><MythBusterCard card={{ kind: "myth", myth: "O retrato tradicional mostra como ele era.", fact: entity.myth }} /></div>}
       </div>
       {zoom && (
         <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-scrim/90 p-6" onClick={(e) => { e.stopPropagation(); setZoom(null); }}>
