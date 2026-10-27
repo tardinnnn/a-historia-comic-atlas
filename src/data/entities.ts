@@ -91,8 +91,6 @@ function INVASOES_ENTITIES(): Entity[] {
   ];
 }
 
-const _UNUSED = [
-];
 
 function GOVERNO_GERAL_ENTITIES(): Entity[] {
   const ph = (t: string) => `https://placehold.co/600x400?text=${encodeURIComponent(t)}`;
