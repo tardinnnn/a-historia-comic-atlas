@@ -5,6 +5,7 @@ import b1922 from "@/assets/bg-1922.jpg";
 import b1945 from "@/assets/bg-1945.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
+import { withRibeiro } from "@/data/chapter-brasil-ribeiro";
 
 /** História do Brasil: estudo completo (Capítulo 6 da leitura). */
 export const BRASIL_SOURCES: StudySources = {
@@ -25,6 +26,7 @@ export const BRASIL_SOURCES: StudySources = {
   skidmore: { book: "Brasil: de Getúlio a Castelo", author: "Thomas Skidmore" },
   napolitano: { book: "1964: História do Regime Militar Brasileiro", author: "Marcos Napolitano" },
   nobre: { book: "Imobilismo em Movimento", author: "Marcos Nobre" },
+  ribeiro: { book: "História do Brasil (Biblioteca Básica Brasileira)", author: "João Ribeiro" },
 };
 
 const fx = { smoke: 6, fog: true, dust: 20 };
@@ -33,7 +35,7 @@ type S = { h: string; p: string };
 const t = (id: string, region: string, title: string, period: string, bg: string, accent: string, intro: string, sections: S[], facts: string[], sources: string[]): StudyTopic =>
   ({ id, region, title, period, bg, accent, fx, intro, sections, facts, sources });
 
-export const BRASIL_TOPICS: StudyTopic[] = [
+const BASE_TOPICS: StudyTopic[] = [
   t("br-pre-cabralino", "Território brasileiro", "O Brasil antes de 1500: povoamento e povos originários", "Antes de 1500", americas, mus,
     "Milhares de anos antes da chegada dos portugueses, o território que viria a ser o Brasil já era habitado por milhões de pessoas, de culturas, línguas e modos de vida muito diferentes.",
     [
@@ -181,3 +183,4 @@ export const BRASIL_TOPICS: StudyTopic[] = [
     ],
     ["Constituição de 1988: a mais duradoura da República.", "Plano Real: julho de 1994.", "Dois impeachments: Collor (1992) e Dilma (2016).", "8 de janeiro de 2023: ataque aos Três Poderes."], ["schwarcz", "carvalho", "nobre"]),
 ];
+export const BRASIL_TOPICS: StudyTopic[] = withRibeiro(BASE_TOPICS);
