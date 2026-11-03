@@ -167,6 +167,21 @@ export const RIBEIRO_AFTER: Record<string, StudyTopic[]> = {
       ],
       ["A Lei Áurea tinha apenas dois artigos.", "Deodoro era monarquista e amigo do imperador.", "A obra de João Ribeiro foi publicada em 1900 e usada nas escolas por décadas."]),
   ],
+  "br-republica-velha": [
+    t("jr-republica", "A República: da Espada à política dos governadores", "1889–1902", cap5, cob,
+      "No capítulo final da obra (pp. 416–448), João Ribeiro analisa os primeiros anos do regime republicano: a reorganização do Estado, as crises financeiras, as revoltas armadas e a consolidação do poder das elites agrárias.",
+      [
+        { h: "O Governo Provisório", p: "Após a Proclamação da República, o Governo Provisório chefiado pelo Marechal Deodoro da Fonseca separou a Igreja do Estado, instituiu o casamento e o registro civil, decretou a 'grande naturalização' dos imigrantes residentes no país e transformou as antigas províncias em estados." },
+        { h: "A Constituição de 1891", p: "Inspirada no modelo dos Estados Unidos, a Constituição de 1891 criou uma república federativa e presidencialista, com estados autônomos, três poderes independentes e voto aberto para homens alfabetizados maiores de 21 anos. Mulheres, analfabetos e praças continuaram excluídos." },
+        { h: "O Encilhamento", p: "Ministro da Fazenda, Rui Barbosa ampliou o crédito e autorizou bancos a emitir moeda sem lastro para estimular a indústria. O resultado foi o Encilhamento: onda de especulação na Bolsa, empresas de fachada, inflação acelerada e falências em série." },
+        { h: "A República da Espada (1889–1894)", p: "Em conflito com o Congresso, Deodoro tentou fechá-lo em novembro de 1891 e acabou renunciando. O vice, Marechal Floriano Peixoto, assumiu sem convocar nova eleição, como previa a Constituição, e governou com mão de ferro, o que lhe valeu o apelido de 'Marechal de Ferro'." },
+        { h: "A Revolta da Armada (1893–1894)", p: "Liderada pelo almirante Custódio de Melo e depois por Saldanha da Gama, a Marinha se levantou na baía de Guanabara contra o governo autoritário de Floriano. Os navios rebeldes bombardearam o Rio de Janeiro, mas a revolta foi derrotada em 1894." },
+        { h: "A Revolução Federalista (1893–1895)", p: "No Rio Grande do Sul, os federalistas ou 'maragatos', liderados por Gaspar Silveira Martins, enfrentaram os 'pica-paus', republicanos de Júlio de Castilhos apoiados pelo governo federal. A guerra se espalhou por Santa Catarina e Paraná e ficou marcada pela degola de prisioneiros." },
+        { h: "A Guerra de Canudos (1896–1897)", p: "No sertão da Bahia, milhares de sertanejos pobres seguiram o líder religioso Antônio Conselheiro e formaram o arraial de Belo Monte. Vista pelo governo e pela imprensa como ameaça à República, a comunidade resistiu a quatro expedições militares e foi destruída em outubro de 1897." },
+        { h: "A consolidação: a República Oligárquica", p: "Com os presidentes civis paulistas Prudente de Morais (1894–1898) e Campos Sales (1898–1902), o poder passou às elites cafeeiras. Campos Sales criou a Política dos Governadores: o governo federal apoiava as oligarquias estaduais e estas elegiam deputados aliados. Na base do sistema estava o coronelismo, o controle dos votos pelos grandes proprietários de terra." },
+      ],
+      ["O manuscrito original da Constituição de 1891 está no Arquivo Histórico do Senado Federal.", "Prudente de Morais foi o primeiro presidente civil e o primeiro eleito pelo voto direto.", "O fotógrafo Flávio de Barros registrou a quarta expedição a Canudos em 1897."]),
+  ],
 };
 
 /** Insere os temas de João Ribeiro após cada tema-base correspondente. */

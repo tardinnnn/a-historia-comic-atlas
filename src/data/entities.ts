@@ -57,6 +57,7 @@ export const ENTITIES: Entity[] = [
   ...AUTONOMIA_ENTITIES(),
   ...IMPERIO_ENTITIES(),
   ...JOANINO_ENTITIES(),
+  ...REPUBLICA_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
