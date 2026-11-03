@@ -62,6 +62,7 @@ export const ENTITIES: Entity[] = [
   ...ANTIGA_ENTITIES(),
   ...EXTREMO_ORIENTE_ENTITIES(),
   ...EGEU_AMERICAS_ENTITIES(),
+  ...MUNDO_ANTIGO_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -456,7 +457,116 @@ function EGEU_AMERICAS_ENTITIES(): Entity[] {
   ];
 }
 
+function MUNDO_ANTIGO_ENTITIES(): Entity[] {
+  const ph = (t: string, caption: string): EntityMedia => ({ url: `https://placehold.co/600x400?text=${encodeURIComponent(t)}`, caption: caption + " Imagem provisória." });
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("ciro", "Ciro II, o Grande", ["Ciro II"], "Rei persa (559–530/529 a.C.) que fundou o Império Aquemênida, conquistou medos, Lídia e Babilônia e permitiu a volta dos judeus a Jerusalém.", ["O Cilindro de Ciro registra sua política de tolerância."], [ph("Cilindro de Ciro", "Cilindro de Ciro (c. 539 a.C.), em argila com escrita cuneiforme. Acervo: Museu Britânico (Londres).")], "government"),
+    p("dario-i", "Dario I", ["Dario I ", "Dario I,"], "Rei persa (522–486 a.C.) que organizou o império em satrapias, criou impostos regulares, a moeda dárico e uma grande estrada de Susa à Anatólia.", ["Mandou construir Persépolis."], [ph("Persépolis", "Escadaria da Apadana de Persépolis, com relevos de povos tributários. Fars, Irã. Patrimônio Mundial da UNESCO.")], "government"),
+    p("xerxes", "Xerxes I", ["Xerxes"], "Rei persa (486–465 a.C.), sucessor de Dario. Incendiou Atenas em 480 a.C., mas foi derrotado em Salamina no mesmo ano.", [], [ph("Portão de Xerxes", "Portão de Todas as Nações, de Xerxes, em Persépolis (Irã).")], "government"),
+    p("maratona", "Batalha de Maratona", ["Batalha de Maratona"], "Vitória dos atenienses sobre o exército persa de Dario I em 490 a.C., na planície de Maratona.", ["A lenda do mensageiro que correu até Atenas deu nome à prova de corrida."], [ph("Planície de Maratona", "Túmulo (soros) dos atenienses mortos em Maratona, Ática (Grécia).")], "event"),
+    p("zoroastrismo", "Zoroastrismo", ["zoroastrismo"], "Religião iraniana atribuída a Zaratustra, baseada na luta entre o bem (Ahura Mazda) e o mal. Influenciou judaísmo, cristianismo e islamismo.", ["Ainda é praticado por pequenas comunidades no Irã e na Índia (parses)."], [ph("Faravahar", "Símbolo Faravahar em relevo de Persépolis (Irã).")], "text"),
+    p("partas", "Partas (dinastia arsácida)", ["partas"], "Povo do Nordeste do Irã que, a partir de 247 a.C., formou um império do Eufrates ao Indo, rival de Roma, até 224 d.C.", ["Famosos pelo 'disparo parta' dos arqueiros a cavalo."], [ph("Arqueiro parta", "Relevo de arqueiro a cavalo parta. Acervo: Museu Nacional do Irã (Teerã).")], "civilization"),
+    p("carras", "Batalha de Carras", ["Batalha de Carras"], "Derrota romana diante dos partas em 53 a.C., perto da atual Harran (Turquia). Crasso morreu, e só cerca de 10 mil de 44 mil romanos escaparam.", [], [ph("Harran", "Ruínas de Harran, antiga Carras (Turquia).")], "event"),
+    p("crasso", "Marco Licínio Crasso", ["Crasso"], "Político romano riquíssimo, membro do Primeiro Triunvirato com César e Pompeu. Morreu na derrota de Carras, em 53 a.C.", [], [ph("Busto de Crasso", "Busto atribuído a Crasso. Acervo: Museu do Louvre (Paris).")], "person"),
+    p("ctesifonte", "Ctesifonte", ["Ctesifonte"], "Capital dos partas e depois dos sassânidas, às margens do Tigre, perto da atual Bagdá (Iraque).", ["O arco do palácio Taq Kasra ainda está de pé."], [ph("Taq Kasra", "Arco Taq Kasra, do palácio sassânida de Ctesifonte (Iraque).")], "civilization"),
+    p("ardacher", "Ardacher I", ["Ardacher I"], "Senhor da guerra de Fars que derrubou os partas em 224 d.C. e fundou o Império Sassânida.", [], [ph("Relevo de Ardacher", "Relevo da investidura de Ardacher I em Naqsh-e Rostam (Irã).")], "government"),
+    p("sapor-i", "Sapor I", ["Sapor I"], "Rei sassânida (240/242–272 d.C.) que venceu os romanos em Edessa (260) e capturou o imperador Valeriano.", [], [ph("Triunfo de Sapor", "Relevo do triunfo de Sapor I sobre Valeriano, Naqsh-e Rostam (Irã).")], "government"),
+    p("valeriano", "Valeriano", ["Valeriano"], "Imperador romano (253–260) capturado pelos sassânidas na Batalha de Edessa. Foi o único imperador romano feito prisioneiro.", [], [ph("Triunfo de Sapor", "Relevo de Naqsh-e Rostam com Valeriano diante de Sapor I (Irã).")], "government"),
+    p("cosroes-i", "Cosroés I", ["Cosroés I"], "Rei sassânida (531–579) que reforçou o poder central, reorganizou os impostos e protegeu sábios e filósofos.", [], [ph("Taça de Cosroés", "'Taça de Cosroés', ouro e cristal. Acervo: Biblioteca Nacional da França (Paris).")], "government"),
+    p("davi", "Rei Davi", ["Davi ("], "Rei hebreu (c. 1006–962 a.C., segundo Burns) que venceu os filisteus, unificou as tribos e fez de Jerusalém a capital.", ["A Estela de Tel Dan cita a 'Casa de Davi'."], [ph("Estela de Tel Dan", "Estela de Tel Dan (séc. IX a.C.). Acervo: Museu de Israel (Jerusalém).")], "government"),
+    p("hiram", "Hiram de Tiro", ["Hiram"], "Rei fenício de Tiro, aliado de Davi e Salomão, que forneceu cedro e artesãos para Jerusalém.", [], [ph("Tiro", "Ruínas de Tiro (Líbano). Patrimônio Mundial da UNESCO.")], "government"),
+    p("abraao", "Abraão", ["Abraão"], "Patriarca bíblico, considerado ancestral comum de judeus, cristãos e muçulmanos. Sua existência histórica não é comprovada.", [], [ph("Abraão", "'Abraão e os três anjos', ícone bizantino. Acervo: Museu Bizantino (Atenas).")], "person"),
+    p("filisteus", "Filisteus", ["filisteus"], "Um dos Povos do Mar, fixado no litoral sul de Canaã por volta de 1175 a.C. Deram nome à 'Palestina'.", [], [ph("Cerâmica filisteia", "Cerâmica filisteia de Ashdod. Acervo: Museu de Israel (Jerusalém).")], "tribe"),
+    p("piye", "Piye", ["Piye"], "Rei de Cuche que conquistou o Egito por volta de 727–715 a.C. e iniciou a dinastia dos 'faraós negros'.", [], [ph("Estela de Piye", "Estela da vitória de Piye, de Gebel Barkal. Acervo: Museu Egípcio (Cairo).")], "government"),
+    p("napata", "Napata", ["Napata"], "Primeira capital do novo Reino de Cuche, aos pés do monte sagrado Gebel Barkal (Sudão).", [], [ph("Gebel Barkal", "Gebel Barkal e o sítio de Napata (Sudão). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("meroe", "Meroé", ["Meroé"], "Capital de Cuche a partir de c. 591 a.C., às margens do Nilo, famosa pelas pirâmides e pela fundição de ferro.", ["Tem mais de 200 pirâmides."], [ph("Pirâmides de Meroé", "Pirâmides de Meroé (Sudão). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("axum", "Axum", ["Axum"], "Reino da atual Etiópia e Eritreia que dominou o comércio do mar Vermelho e destruiu Meroé por volta de 350 d.C.", ["Adotou o cristianismo no século IV."], [ph("Estelas de Axum", "Estelas de Axum (Etiópia). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("anibal", "Aníbal", ["Aníbal"], "General cartaginês (247–183 a.C.) que cruzou os Alpes com elefantes e venceu os romanos em Canas, em 216 a.C.", ["É estudado até hoje em escolas militares."], [ph("Busto de Aníbal", "Busto atribuído a Aníbal. Acervo: Museu Arqueológico Nacional (Nápoles).")], "person"),
+    p("canas", "Batalha de Canas", ["em Canas"], "Vitória de Aníbal sobre Roma em 216 a.C., no sul da Itália, com cerca de 60 mil romanos mortos. Exemplo clássico de cerco ao inimigo.", [], [ph("Canas", "Sítio da batalha de Canas, Apúlia (Itália).")], "event"),
+    p("dido", "Dido", ["Dido"], "Rainha lendária que, fugindo de Tiro, teria fundado Cartago. Sua história é contada na Eneida, de Virgílio.", [], [ph("Dido", "'A morte de Dido', de Guercino (1631). Acervo: Galeria Spada (Roma).")], "person"),
+    p("guerras-punicas", "Guerras Púnicas", ["Guerras Púnicas"], "Três guerras entre Roma e Cartago (264–146 a.C.) pelo controle do Mediterrâneo ocidental, terminadas com a destruição de Cartago.", [], [ph("Cartago", "Ruínas de Cartago (Tunísia). Patrimônio Mundial da UNESCO.")], "event"),
+    p("filipe-ii", "Filipe II da Macedônia", ["Filipe II"], "Rei da Macedônia (359–336 a.C.) que reformou o exército e dominou a Grécia em Queroneia. Pai de Alexandre.", [], [ph("Túmulo de Filipe II", "Túmulos reais de Vergina (Aigai), Grécia. Patrimônio Mundial da UNESCO.")], "government"),
+    p("alexandre", "Alexandre, o Grande", ["Alexandre, o Grande", "Alexandre III"], "Rei da Macedônia (336–323 a.C.), aluno de Aristóteles, que conquistou o Império Persa, o Egito e chegou à Índia, espalhando a cultura grega.", ["Morreu na Babilônia aos 32 anos."], [ph("Mosaico de Alexandre", "Mosaico de Alexandre na Batalha de Isso, de Pompeia. Acervo: Museu Arqueológico Nacional (Nápoles).")], "government"),
+    p("isso", "Batalha de Isso", ["Batalha de Isso"], "Vitória de Alexandre sobre Dario III em 333 a.C., no sudeste da atual Turquia.", [], [ph("Mosaico de Alexandre", "Mosaico de Alexandre, de Pompeia. Acervo: Museu Arqueológico Nacional (Nápoles).")], "event"),
+    p("alexandria", "Alexandria", ["Alexandria"], "Cidade fundada por Alexandre no Egito (332/331 a.C.), capital dos Ptolomeus, famosa pela Biblioteca e pelo Farol.", [], [ph("Alexandria", "Gravura do Farol de Alexandria, uma das Sete Maravilhas.")], "civilization"),
+    p("ptolomeu", "Ptolomeu I", ["Ptolomeu"], "General de Alexandre que governou o Egito (323–285 a.C.) e fundou a dinastia ptolomaica, cuja última rainha foi Cleópatra.", [], [ph("Moeda de Ptolomeu", "Moeda com retrato de Ptolomeu I. Acervo: Museu Britânico (Londres).")], "government"),
+    p("pericles", "Péricles", ["Péricles"], "Estadista ateniense (c. 495–429 a.C.) que liderou Atenas no auge da democracia e mandou construir o Partenon.", [], [ph("Busto de Péricles", "Busto de Péricles, cópia romana. Acervo: Museu Britânico (Londres).")], "person"),
+    p("partenon", "Partenon", ["Partenon"], "Templo de Atena na Acrópole de Atenas (447–432 a.C.), símbolo da arquitetura clássica.", [], [ph("Partenon", "Partenon, Acrópole de Atenas. Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("pitagoras", "Pitágoras", ["Pitágoras"], "Filósofo e matemático grego (c. 570–495 a.C.) que via nos números o princípio de tudo.", [], [ph("Pitágoras", "Busto de Pitágoras, cópia romana. Acervo: Museus Capitolinos (Roma).")], "person"),
+    p("etruscos", "Etruscos", ["etruscos"], "Povo da Etrúria (atual Toscana) que dominou a Itália central nos séculos VII e VI a.C. e influenciou profundamente Roma.", ["A língua etrusca não é indo-europeia."], [ph("Sarcófago dos Esposos", "Sarcófago dos Esposos, de Cerveteri (séc. VI a.C.). Acervo: Museu Nacional Etrusco (Roma).")], "civilization"),
+    p("tarquinio", "Tarquínio, o Soberbo", ["Tarquínio"], "Último rei de Roma, de origem etrusca, expulso em 509 a.C., segundo a tradição, por sua tirania.", [], [ph("Tarquínio", "Gravura de Tarquínio, o Soberbo (séc. XVI).")], "government"),
+    p("cumas", "Batalha de Cumas", ["Batalha de Cumas"], "Vitória naval de gregos de Siracusa e Cumas sobre a frota etrusca em 474 a.C., que marcou o início do declínio etrusco.", [], [ph("Elmo de Hierão", "Elmo etrusco dedicado por Hierão de Siracusa após Cumas. Acervo: Museu Britânico (Londres).")], "event"),
+    p("julio-cesar", "Júlio César", ["Júlio César"], "General e político romano (100–44 a.C.) que conquistou a Gália, venceu a guerra civil e virou ditador vitalício. Foi assassinado por senadores.", [], [ph("Busto de César", "Busto de Júlio César (Túsculo). Acervo: Museu de Antiguidades (Turim).")], "person"),
+    p("otaviano", "Otaviano Augusto", ["Otaviano", "Otávio"], "Filho adotivo de César, venceu Marco Antônio e Cleópatra em Áccio e foi o primeiro imperador romano (27 a.C.–14 d.C.).", [], [ph("Augusto de Prima Porta", "Estátua de Augusto de Prima Porta. Acervo: Museus Vaticanos.")], "government"),
+    p("cleopatra", "Cleópatra VII", ["Cleópatra"], "Última rainha ptolomaica do Egito (51–30 a.C.), aliada de César e de Marco Antônio. Após Áccio, o Egito virou província romana.", [], [ph("Busto de Cleópatra", "Busto de Cleópatra VII. Acervo: Altes Museum (Berlim).")], "government"),
+    p("trajano", "Trajano", ["Trajano"], "Imperador romano (98–117) sob o qual o império atingiu sua maior extensão.", [], [ph("Coluna de Trajano", "Coluna de Trajano (113 d.C.), Roma.")], "government"),
+    p("adriano", "Adriano", ["Adriano"], "Imperador romano (117–138) que parou a expansão e construiu a Muralha de Adriano, no Norte da Britânia.", [], [ph("Muralha de Adriano", "Muralha de Adriano, Northumberland (Inglaterra). Patrimônio Mundial da UNESCO.")], "government"),
+    p("constantino", "Constantino", ["Constantino "], "Imperador romano (306–337) que deu liberdade aos cristãos (313), reunificou o império e fundou Constantinopla.", [], [ph("Cabeça de Constantino", "Cabeça colossal de Constantino. Acervo: Museus Capitolinos (Roma).")], "government"),
+    p("diocleciano", "Diocleciano", ["Diocleciano"], "Imperador romano (284–305) que criou a Tetrarquia, tabelou preços e promoveu a última grande perseguição aos cristãos.", [], [ph("Tetrarcas", "Grupo dos Tetrarcas, em pórfiro, Basílica de São Marcos (Veneza).")], "government"),
+    p("odoacro", "Odoacro", ["Odoacro"], "Chefe germânico que, em 476, depôs Rômulo Augústulo, último imperador romano do Ocidente, e governou a Itália.", [], [ph("Moeda de Odoacro", "Moeda de Odoacro cunhada em Ravena. Acervo: Museu Britânico (Londres).")], "government"),
+    p("jesus", "Jesus de Nazaré", ["Jesus"], "Pregador judeu da Galileia (c. 4 a.C.–30 d.C.), crucificado por ordem de Pôncio Pilatos. Os cristãos o veem como o Messias, o Cristo.", ["É citado também por historiadores não cristãos, como Flávio Josefo e Tácito."], [ph("Catacumbas", "Pintura do Bom Pastor nas catacumbas de Priscila (séc. III), Roma.")], "person"),
+    p("paulo", "Paulo de Tarso", ["Paulo de Tarso"], "Judeu da Ásia Menor, fabricante de tendas, que se converteu e espalhou o cristianismo entre os não judeus. Morreu em Roma por volta de 64–67.", [], [ph("São Paulo", "Afresco de São Paulo nas catacumbas de Santa Tecla (séc. IV), Roma.")], "person"),
+    p("pilatos", "Pôncio Pilatos", ["Pôncio Pilatos"], "Governador romano da Judeia (26–36 d.C.) que ordenou a crucificação de Jesus.", ["A 'Pedra de Pilatos', achada em Cesareia em 1961, confirma seu cargo."], [ph("Pedra de Pilatos", "Pedra de Pilatos, de Cesareia Marítima. Acervo: Museu de Israel (Jerusalém).")], "government"),
+    p("sinedrio", "Sinédrio", ["Sinédrio"], "Mais alto conselho e tribunal judaico de Jerusalém, formado por sacerdotes e sábios.", [], [ph("Jerusalém", "Maquete de Jerusalém no tempo do Segundo Templo. Museu de Israel (Jerusalém).")], "government"),
+    p("celtas", "Celtas", ["celtas"], "Povos indo-europeus da Idade do Ferro que ocuparam grande parte da Europa entre c. 700 a.C. e a conquista romana.", ["Gauleses, gálatas e bretões eram celtas."], [ph("Caldeirão de Gundestrup", "Caldeirão de Gundestrup, prata (séc. II–I a.C.). Acervo: Museu Nacional da Dinamarca (Copenhague).")], "civilization"),
+    p("hallstatt", "Hallstatt", ["Hallstatt"], "Vila da Áustria onde foram achados túmulos celtas de c. 700 a.C., que deram nome à primeira fase da cultura celta.", [], [ph("Hallstatt", "Hallstatt e o lago, Alta Áustria. Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("la-tene", "Cultura La Tène", ["La Tène"], "Fase da cultura celta (c. 450–50 a.C.), batizada a partir de um sítio na Suíça, com arte de espirais e animais estilizados.", [], [ph("Escudo de Battersea", "Escudo de Battersea, estilo La Tène. Acervo: Museu Britânico (Londres).")], "civilization"),
+    p("druidas", "Druidas", ["druidas"], "Sacerdotes, juízes e sábios dos celtas, que guardavam o conhecimento pela tradição oral.", [], [ph("Druidas", "Gravura romântica de druidas (séc. XIX).")], "tribe"),
+    p("qin-shi-huang", "Qin Shi Huang", ["Qin Shi Huang"], "Primeiro imperador da China (221–210 a.C.), que unificou escrita, moedas e medidas e iniciou a Grande Muralha.", [], [ph("Exército de Terracota", "Exército de Terracota, Xi'an (China). Patrimônio Mundial da UNESCO.")], "government"),
+    p("terracota", "Exército de Terracota", ["Exército de Terracota"], "Cerca de 8 mil estátuas de soldados em tamanho natural enterradas junto ao túmulo de Qin Shi Huang, descobertas em 1974.", ["Cada soldado tem rosto diferente."], [ph("Exército de Terracota", "Fossa 1 do Exército de Terracota, Xi'an (China).")], "civilization"),
+    p("han", "Dinastia Han", ["dinastia Han"], "Dinastia chinesa (206 a.C.–220 d.C.) que consolidou o império, adotou o confucionismo e abriu a Rota da Seda.", ["Inventou o papel."], [ph("Cavalo voador de Gansu", "Cavalo voador de bronze (dinastia Han). Acervo: Museu de Gansu (Lanzhou).")], "government"),
+    p("confucio", "Confúcio", ["Confúcio"], "Filósofo chinês (c. 551–479 a.C.) que pregou a virtude, o respeito à família e à hierarquia e a educação como caminho.", [], [ph("Templo de Confúcio", "Templo de Confúcio em Qufu (China). Patrimônio Mundial da UNESCO.")], "person"),
+    p("rota-seda", "Rota da Seda", ["Rota da Seda"], "Rede de caminhos de cerca de 6.500 km entre a China e o Mediterrâneo, por onde passavam seda, especiarias, ideias e religiões.", [], [ph("Rota da Seda", "Caravançará na Rota da Seda, Ásia Central.")], "event"),
+    p("buda", "Sidarta Gautama, o Buda", ["Sidarta Gautama"], "Príncipe do Norte da Índia que renunciou às riquezas e, após a Iluminação, fundou o budismo. 'Buda' significa 'o Iluminado'.", [], [ph("Buda de Sarnath", "Buda pregando, de Sarnath (séc. V). Acervo: Museu Arqueológico de Sarnath (Índia).")], "person"),
+    p("asoka", "Asoka", ["Asoka"], "Imperador Maurya (c. 268–232 a.C.) que, após a guerra de Kalinga, adotou o budismo e o espalhou pela Ásia.", ["O leão de seu pilar é hoje símbolo da Índia."], [ph("Capitel de Sarnath", "Capitel dos leões de Asoka, de Sarnath. Acervo: Museu de Sarnath (Índia).")], "government"),
+    p("chandragupta", "Chandragupta Maurya", ["Chandragupta Maurya"], "Fundador do Império Maurya (c. 321 a.C.), que venceu Seleuco e unificou boa parte da Índia.", [], [ph("Pataliputra", "Ruínas de Pataliputra, capital Maurya, Patna (Índia).")], "government"),
+    p("gupta", "Império Gupta", ["Império Gupta", "reis gupta"], "Império indiano (c. 320–550 d.C.), a 'Era de Ouro da Índia', com avanços na arte, na literatura e na matemática.", [], [ph("Grutas de Ajanta", "Pinturas das grutas de Ajanta (época gupta), Maharashtra (Índia).")], "government"),
+    p("mahabharata", "Mahabharata", ["Mahabharata"], "Epopeia indiana em sânscrito, uma das mais longas do mundo, que inclui o Bhagavad Gita.", [], [ph("Mahabharata", "Manuscrito ilustrado do Mahabharata (séc. XVIII).")], "text"),
+    p("paracas", "Paracas", ["paracas"], "Cultura do litoral sul do Peru famosa pelos mantos bordados e pelas múmias enterradas em túmulos de poço.", [], [ph("Manto de Paracas", "Manto bordado de Paracas. Acervo: Museu Nacional de Arqueologia (Lima).")], "civilization"),
+    p("moche", "Moches", ["moche"], "Civilização da costa norte do Peru (c. 100–800 d.C.), famosa pela cerâmica, pelo ouro do Senhor de Sipán e pelas huacas.", [], [ph("Senhor de Sipán", "Tesouro do Senhor de Sipán. Museu Tumbas Reais de Sipán (Lambayeque, Peru).")], "civilization"),
+    p("huaca-sol", "Huaca del Sol", ["Huaca del Sol"], "Pirâmide de adobe moche no vale de Moche (Peru), com cerca de 40 metros e milhões de tijolos.", [], [ph("Huaca del Sol", "Huaca del Sol, Trujillo (Peru).")], "civilization"),
+    p("adena", "Cultura adena", ["adena"], "Povos do vale do Ohio (c. 500 a.C.–100 d.C.) que cultivavam plantas locais e erguiam montes funerários.", [], [ph("Monte da Serpente", "Monte da Serpente, Ohio (EUA).")], "civilization"),
+    p("monte-serpente", "Monte da Serpente", ["Monte da Serpente"], "Monte de terra em forma de serpente com mais de 400 m, no sul de Ohio. Sua autoria (adena ou cultura posterior) ainda é debatida.", [], [ph("Monte da Serpente", "Vista aérea do Monte da Serpente, Ohio (EUA).")], "civilization"),
+    p("monte-alban", "Monte Albán", ["Monte Albán"], "Cidade zapoteca no alto de uma colina de Oaxaca (México), fundada por volta de 500 a.C. e abandonada por volta de 750 d.C.", [], [ph("Monte Albán", "Grande Praça de Monte Albán, Oaxaca (México). Patrimônio Mundial da UNESCO.")], "civilization"),
+  ];
+}
+
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "ia-persas": [
+    { kind: "myth", myth: "Os persas eram bárbaros despóticos, como contam os gregos.", fact: "A imagem vem sobretudo de autores gregos, inimigos da Pérsia. O império era bem administrado, tinha estradas, correio e moeda e costumava respeitar religiões e costumes locais." },
+  ],
+  "ia-partas-sassanidas": [
+    { kind: "myth", myth: "Roma não tinha rivais à sua altura.", fact: "Partas e sassânidas enfrentaram Roma por séculos, derrotaram Crasso em Carras e chegaram a capturar o imperador Valeriano." },
+  ],
+  "ia-cuche": [
+    { kind: "nomenclature", wrong: "Cuche como 'colônia do Egito'", right: "Reino de Cuche, Estado africano independente", why: "Cuche teve capitais, escrita e reis próprios e chegou a governar o Egito como a 25ª dinastia." },
+  ],
+  "ia-cartago": [
+    { kind: "myth", myth: "Os romanos salgaram a terra de Cartago para nada mais crescer.", fact: "Nenhuma fonte antiga fala em sal. A história surgiu no século XIX; Roma até reconstruiu Cartago como cidade romana." },
+  ],
+  "ia-grecia-polis": [
+    { kind: "myth", myth: "A democracia ateniense dava voz a todo o povo.", fact: "Só votavam homens adultos, livres e filhos de atenienses. Mulheres, escravos, crianças e estrangeiros, a grande maioria, ficavam de fora." },
+  ],
+  "ia-etruscos": [
+    { kind: "myth", myth: "Os etruscos vieram da Ásia Menor, como dizia Heródoto.", fact: "É uma das teorias antigas. Estudos de DNA de 2021 indicam que eram descendentes de populações que já viviam na Itália, embora falassem uma língua não indo-europeia." },
+  ],
+  "ia-roma-imperio": [
+    { kind: "myth", myth: "Nero tocou lira enquanto Roma pegava fogo.", fact: "Tácito diz que Nero estava fora de Roma no início do incêndio de 64 e organizou socorro. A cena da lira é um boato da época, repetido por autores hostis." },
+  ],
+  "ia-cristianismo": [
+    { kind: "myth", myth: "Constantino tornou o cristianismo a religião oficial do império.", fact: "Constantino deu liberdade de culto (313) e favoreceu os cristãos. A religião só virou oficial com Teodósio, em 380." },
+  ],
+  "ia-celtas": [
+    { kind: "myth", myth: "Os celtas construíram Stonehenge.", fact: "Stonehenge foi erguido entre c. 3000 e 1500 a.C., muito antes da chegada da cultura celta às Ilhas Britânicas." },
+    { kind: "myth", myth: "Os gauleses usavam capacetes com chifres.", fact: "A imagem é invenção do século XIX, popularizada por pinturas e quadrinhos. Os capacetes celtas reais quase nunca tinham chifres." },
+  ],
+  "ia-maurya-gupta": [
+    { kind: "nomenclature", wrong: "Algarismos arábicos", right: "Algarismos indo-arábicos", why: "O sistema foi criado na Índia; os árabes o adotaram e o levaram à Europa." },
+  ],
+  "ia-americas-classicas": [
+    { kind: "nomenclature", wrong: "Índios mogollon", right: "Povos mogollon (indígenas)", why: "O termo 'índio' nasceu do erro de Colombo. Hoje se prefere 'indígena' ou o nome de cada povo." },
+  ],
   "ia-grecia-origens": [
     { kind: "myth", myth: "A erupção de Thera destruiu de vez a civilização minoica e deu origem à lenda de Atlântida.", fact: "Creta se recuperou da erupção e continuou próspera por gerações; o fim veio com o domínio micênico, por volta de 1450 a.C. A ligação com Atlântida é só uma hipótese." },
     { kind: "myth", myth: "A Guerra de Troia aconteceu como Homero conta na Ilíada.", fact: "Escavações mostram que Troia existiu e foi destruída mais de uma vez, mas não há prova de uma guerra de dez anos. Burns lembra que Homero provavelmente exagerou muito a expedição." },
