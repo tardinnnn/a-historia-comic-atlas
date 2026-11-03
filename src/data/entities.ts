@@ -65,6 +65,7 @@ export const ENTITIES: Entity[] = [
   ...MUNDO_ANTIGO_ENTITIES(),
   ...IDADE_MEDIA_ENTITIES(),
   ...BURNS_MOVIMENTO_ENTITIES(),
+  ...BURNS_MUNDO_MOVIMENTO_2_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -635,7 +636,79 @@ function BURNS_MOVIMENTO_ENTITIES(): Entity[] {
   ];
 }
 
+function BURNS_MUNDO_MOVIMENTO_2_ENTITIES(): Entity[] {
+  const ph = (t: string, caption: string): EntityMedia => ({ url: `https://placehold.co/600x400?text=${encodeURIComponent(t)}`, caption: caption + " Imagem provisória." });
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("hastings", "Batalha de Hastings", ["Batalha de Hastings"], "Vitória dos normandos de Guilherme sobre o rei anglo-saxão Haroldo II em 1066, que mudou a história da Inglaterra.", [], [ph("Tapeçaria de Bayeux", "Cena da morte de Haroldo, Tapeçaria de Bayeux. Museu da Tapeçaria (Bayeux).")], "event"),
+    p("guilherme-conquistador", "Guilherme, o Conquistador", ["Guilherme, o Conquistador"], "Duque da Normandia que conquistou a Inglaterra em 1066 e reinou até 1087.", [], [ph("Tapeçaria de Bayeux", "Guilherme na Tapeçaria de Bayeux (séc. XI).")], "government"),
+    p("domesday", "Domesday Book", ["Domesday Book"], "Grande recenseamento de terras, pessoas e bens da Inglaterra feito em 1086 por ordem de Guilherme, o Conquistador.", [], [ph("Domesday Book", "Domesday Book. Arquivos Nacionais (Kew, Londres).")], "text"),
+    p("hansa", "Liga Hanseática", ["Liga Hanseática"], "Aliança de cidades mercantis do Báltico e do mar do Norte (séculos XIII–XVII), liderada por Lübeck.", [], [ph("Holstentor", "Portão Holstentor, Lübeck (Alemanha). Patrimônio Mundial da UNESCO.")], "government"),
+    p("medici", "Família Medici", ["Medici"], "Família de banqueiros que governou Florença e patrocinou artistas do Renascimento; teve papas e rainhas da França.", [], [ph("Palácio Medici", "Palácio Medici-Riccardi, Florença (Itália).")], "party"),
+    p("azincourt", "Batalha de Azincourt", ["Batalha de Azincourt"], "Vitória dos arqueiros ingleses de Henrique V sobre a cavalaria francesa em 1415.", [], [ph("Azincourt", "Iluminura da Batalha de Azincourt, Crônica de Enguerrand de Monstrelet (séc. XV). BnF.")], "event"),
+    p("joana-darc", "Joana d'Arc", ["Joana d'Arc"], "Camponesa francesa (c. 1412–1431) que liderou a libertação de Orléans; queimada aos 19 anos e canonizada em 1920.", [], [ph("Joana d'Arc", "Miniatura de Joana d'Arc (c. 1450–1500). Arquivos Nacionais (Paris).")], "person"),
+    p("gengis-khan", "Gengis Khan", ["Gengis Khan"], "Fundador do Império Mongol (c. 1162–1227), proclamado 'governante universal' em 1206.", [], [ph("Gengis Khan", "Retrato de Gengis Khan (séc. XIV). Museu do Palácio Nacional (Taipé).")], "government"),
+    p("kublai", "Kublai Khan", ["Kublai"], "Neto de Gengis Khan, conquistou a China Song e fundou a dinastia Yuan (1271–1294), com capital em Pequim.", [], [ph("Kublai Khan", "Retrato de Kublai Khan (séc. XIII). Museu do Palácio Nacional (Taipé).")], "government"),
+    p("marco-polo", "Marco Polo", ["Marco Polo"], "Mercador veneziano (1254–1324) que viveu na corte de Kublai e descreveu a China em O Livro das Maravilhas.", [], [ph("Marco Polo", "Marco Polo em iluminura do Livro das Maravilhas (c. 1410). BnF.")], "person"),
+    p("tamerlao", "Tamerlão", ["Tamerlão"], "Conquistador turco-mongol (1336–1405) que dominou da Anatólia à Índia e fez de Samarcanda sua capital.", [], [ph("Gur-e-Amir", "Mausoléu Gur-e-Amir, túmulo de Tamerlão, Samarcanda (Uzbequistão).")], "government"),
+    p("samarcanda", "Samarcanda", ["Samarcanda"], "Cidade da Rota da Seda no atual Uzbequistão, capital de Tamerlão, famosa pela praça do Registão.", [], [ph("Registão", "Praça do Registão, Samarcanda. Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("caffa", "Cerco de Caffa", ["Caffa"], "Cerco mongol ao porto genovês de Caffa, na Crimeia (1346), ligado à chegada da Peste Negra à Europa.", [], [ph("Feodósia", "Fortaleza genovesa de Feodósia (antiga Caffa), Crimeia.")], "event"),
+    p("tenochtitlan", "Tenochtitlán", ["Tenochtitlán"], "Capital asteca fundada c. 1325 numa ilha do lago Texcoco, com talvez 200 mil habitantes; sobre ela se ergueu a Cidade do México.", [], [ph("Templo Maior", "Ruínas do Templo Maior, Cidade do México.")], "civilization"),
+    p("montezuma", "Montezuma II", ["Montezuma"], "Imperador asteca (1502–1520) capturado por Cortés; morreu durante a conquista espanhola.", [], [ph("Montezuma", "Retrato de Montezuma II, Códice Durán (séc. XVI). Biblioteca Nacional da Espanha.")], "government"),
+    p("itzcoatl", "Itzcoatl", ["Itzcoatl"], "Governante asteca (1428–1440) que formou a Tríplice Aliança e fez de Tenochtitlán a potência do México central.", [], [ph("Códice", "Itzcoatl no Códice Mendoza. Biblioteca Bodleiana (Oxford).")], "government"),
+    p("cortes", "Hernán Cortés", ["Hernán Cortés"], "Conquistador espanhol (1485–1547) que derrubou o Império Asteca em 1521.", [], [ph("Cortés", "Retrato de Hernán Cortés (séc. XVI). Museu Naval (Madri).")], "person"),
+    p("pachacuti", "Pachacuti", ["Pachacuti"], "Imperador inca (1438–1471) que transformou Cusco num império e mandou construir Machu Picchu.", [], [ph("Machu Picchu", "Machu Picchu (Peru). Patrimônio Mundial da UNESCO.")], "government"),
+    p("cusco", "Cusco", ["Cusco"], "Capital do Império Inca, nos Andes peruanos, famosa pelas muralhas de pedra encaixada sem argamassa.", [], [ph("Sacsayhuamán", "Muralhas de Sacsayhuamán, Cusco (Peru).")], "civilization"),
+    p("quipu", "Quipu", ["quipu"], "Sistema de cordões com nós usado pelos incas para registrar números e informações.", [], [ph("Quipu", "Quipu inca. Museu Larco (Lima).")], "text"),
+    p("atahualpa", "Atahualpa", ["Atahualpa"], "Último imperador inca, capturado por Pizarro em 1532 e executado em 1533 apesar do resgate pago.", [], [ph("Atahualpa", "Retrato de Atahualpa (séc. XVIII). Museu Brooklyn (Nova York).")], "government"),
+    p("pizarro", "Francisco Pizarro", ["Francisco Pizarro"], "Conquistador espanhol (c. 1478–1541) que derrubou o Império Inca e fundou Lima.", [], [ph("Pizarro", "Retrato de Francisco Pizarro, de Amable-Paul Coutan (1835). Versalhes.")], "person"),
+    p("champlain", "Samuel de Champlain", ["Samuel de Champlain"], "Explorador francês que fundou Quebec em 1608, o 'pai da Nova França'.", [], [ph("Quebec", "Cidade velha de Quebec (Canadá). Patrimônio Mundial da UNESCO.")], "person"),
+    p("jamestown", "Jamestown", ["Jamestown"], "Primeiro povoado inglês permanente na América do Norte (1607), na Virgínia.", [], [ph("Jamestown", "Reconstrução do forte de Jamestown, Virgínia (EUA).")], "civilization"),
+    p("mayflower", "Mayflower", ["Mayflower"], "Navio que levou os 'peregrinos' puritanos à América em 1620, onde fundaram Plymouth.", [], [ph("Mayflower II", "Réplica Mayflower II, Plymouth, Massachusetts (EUA).")], "event"),
+    p("abel-tasman", "Abel Tasman", ["Abel Tasman"], "Navegador holandês que chegou à Tasmânia e à Nova Zelândia em 1642.", [], [ph("Abel Tasman", "Retrato de Abel Tasman (séc. XVII). Museu Nacional da Austrália.")], "person"),
+    p("maoris", "Maoris", ["maoris"], "Povo polinésio que chegou à Nova Zelândia por volta do século XIII e desenvolveu uma cultura própria.", [], [ph("Wharenui", "Casa de reunião maori (wharenui), Waitangi (Nova Zelândia).")], "tribe"),
+    p("magalhaes", "Fernão de Magalhães", ["Fernão de Magalhães"], "Navegador português (1480–1521) a serviço da Espanha que liderou a primeira volta ao mundo, morto nas Filipinas.", [], [ph("Magalhães", "Retrato de Fernão de Magalhães (séc. XVI). Museu Naval (Madri).")], "person"),
+    p("nobunaga", "Oda Nobunaga", ["Oda Nobunaga"], "Daimiô (1534–1582) que iniciou a unificação do Japão com armas de fogo e derrubou o xogunato Ashikaga.", [], [ph("Nobunaga", "Retrato de Oda Nobunaga, de Kano Motohide (séc. XVI). Templo Chokoji (Toyota).")], "government"),
+    p("hideyoshi", "Toyotomi Hideyoshi", ["Toyotomi Hideyoshi"], "General (1537–1598) que completou a unificação do Japão e invadiu a Coreia.", [], [ph("Castelo de Osaka", "Castelo de Osaka, construído por Hideyoshi (Japão).")], "government"),
+    p("ieyasu", "Tokugawa Ieyasu", ["Tokugawa Ieyasu"], "Fundador do xogunato Tokugawa (1603), que governou o Japão até 1868.", [], [ph("Nikko Toshogu", "Santuário Toshogu, túmulo de Ieyasu, Nikko (Japão).")], "government"),
+    p("samurais", "Samurais", ["samurais"], "Guerreiros da elite japonesa, a serviço dos daimiôs e do xogum, guiados pelo código do bushido.", [], [ph("Armadura samurai", "Armadura samurai (séc. XVI). Museu Nacional de Tóquio.")], "tribe"),
+    p("zheng-he", "Zheng He", ["Zheng He"], "Almirante chinês muçulmano (1371–1433) que comandou sete grandes expedições Ming até a costa da África.", [], [ph("Navio do tesouro", "Réplica de navio do tesouro de Zheng He, Nanquim (China).")], "person"),
+    p("cidade-proibida", "Cidade Proibida", ["Cidade Proibida"], "Palácio imperial de Pequim, construído pelos Ming (1406–1420) e usado por 24 imperadores.", [], [ph("Cidade Proibida", "Cidade Proibida, Pequim. Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("ming", "Dinastia Ming", ["dinastia Ming"], "Dinastia chinesa (1368–1644) que expulsou os mongóis, ergueu a Cidade Proibida e exportou porcelana para o mundo.", [], [ph("Porcelana Ming", "Vaso de porcelana azul e branca Ming. Museu do Palácio (Pequim).")], "government"),
+    p("babur", "Babur", ["Babur"], "Fundador do Império Mogol (1483–1530), vencedor da Batalha de Panipat (1526). Escreveu memórias, o Baburnama.", [], [ph("Baburnama", "Miniatura do Baburnama (séc. XVI). Museu Nacional (Nova Délhi).")], "government"),
+    p("akbar", "Akbar", ["Akbar"], "Imperador mogol (1556–1605) conhecido pela tolerância religiosa e pela administração eficiente.", [], [ph("Fatehpur Sikri", "Fatehpur Sikri, cidade de Akbar (Índia). Patrimônio Mundial da UNESCO.")], "government"),
+    p("taj-mahal", "Taj Mahal", ["Taj Mahal"], "Mausoléu de mármore em Agra, construído pelo xá Jahan (1632–1653) para a esposa Mumtaz Mahal.", [], [ph("Taj Mahal", "Taj Mahal, Agra (Índia). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("guru-nanak", "Guru Nanak", ["Guru Nanak"], "Fundador do siquismo (1469–1539), que pregava um Deus único e a igualdade entre as pessoas.", [], [ph("Templo Dourado", "Templo Dourado (Harmandir Sahib), Amritsar (Índia).")], "person"),
+    p("luis-xiv", "Luís XIV", ["Luís XIV"], "Rei da França (1643–1715), o Rei-Sol, modelo do absolutismo, que construiu Versalhes.", ["Seu reinado de 72 anos é o mais longo de um monarca europeu."], [ph("Luís XIV", "Retrato de Luís XIV, de Hyacinthe Rigaud (1701). Museu do Louvre.")], "government"),
+    p("richelieu", "Cardeal Richelieu", ["Richelieu"], "Primeiro-ministro de Luís XIII (1624–1642) que fortaleceu o poder real e a França.", [], [ph("Richelieu", "Retrato do cardeal Richelieu, de Philippe de Champaigne (c. 1640). National Gallery (Londres).")], "government"),
+    p("cromwell", "Oliver Cromwell", ["Cromwell"], "Líder parlamentarista que venceu Carlos I e governou a Inglaterra como Lorde Protetor (1653–1658).", [], [ph("Cromwell", "Retrato de Oliver Cromwell, de Samuel Cooper (1656). National Portrait Gallery (Londres).")], "government"),
+    p("lutero", "Martinho Lutero", ["Lutero"], "Monge alemão (1483–1546) cujas 95 Teses (1517) iniciaram a Reforma Protestante.", [], [ph("Lutero", "Retrato de Lutero, de Lucas Cranach (1529).")], "person"),
+    p("calvino", "João Calvino", ["Calvino"], "Teólogo francês (1509–1564) que liderou a Reforma em Genebra e defendeu a predestinação.", [], [ph("Calvino", "Retrato de João Calvino (séc. XVI). Museu Internacional da Reforma (Genebra).")], "person"),
+    p("erasmo", "Erasmo de Roterdã", ["Erasmo"], "Humanista holandês (1466–1536), autor de Elogio da Loucura, crítico dos abusos da Igreja.", [], [ph("Erasmo", "Retrato de Erasmo, de Hans Holbein (1523). National Gallery (Londres).")], "person"),
+    p("leonardo", "Leonardo da Vinci", ["Leonardo da Vinci"], "Pintor, engenheiro e cientista italiano (1452–1519), autor da Mona Lisa e de A Última Ceia.", [], [ph("Mona Lisa", "Mona Lisa (c. 1503–1519). Museu do Louvre (Paris).")], "person"),
+  ];
+}
+
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "im-mongois": [
+    { kind: "myth", myth: "Os mongóis eram só bárbaros destruidores.", fact: "Foram muito violentos, mas também protegeram a Rota da Seda, criaram um correio a cavalo e toleravam várias religiões. A chamada Pax Mongolica ligou a China à Europa." },
+  ],
+  "im-crise-xiv": [
+    { kind: "myth", myth: "As pessoas da Idade Média achavam que a Terra era plana.", fact: "Os sábios medievais sabiam que a Terra é redonda, como Aristóteles e Ptolomeu ensinavam. A ideia de que todos acreditavam numa Terra plana foi espalhada no século XIX." },
+  ],
+  "imo-astecas": [
+    { kind: "nomenclature", wrong: "Astecas (nome que eles usavam)", right: "Mexicas", why: "O povo se chamava mexica, de onde vem 'México'. 'Asteca', de Aztlán, sua terra de origem lendária, ficou popular a partir do século XIX." },
+    { kind: "myth", myth: "Cortés venceu os astecas só com algumas centenas de espanhóis.", fact: "Dezenas de milhares de guerreiros indígenas, como os tlaxcaltecas, lutaram ao lado dos espanhóis, e a varíola matou grande parte de Tenochtitlán antes do cerco final." },
+  ],
+  "imo-incas": [
+    { kind: "nomenclature", wrong: "Incas (para todo o povo)", right: "Inca era o título do imperador; o império se chamava Tawantinsuyu", why: "Os europeus estenderam o título do governante a todo o povo, que falava quíchua e reunia muitas etnias." },
+  ],
+  "imo-japao-unificado": [
+    { kind: "myth", myth: "Os samurais lutavam só com espadas e desprezavam armas de fogo.", fact: "Após 1543, os japoneses produziram arcabuzes em massa, e Oda Nobunaga venceu a Batalha de Nagashino (1575) graças a eles." },
+  ],
+  "imo-oceania": [
+    { kind: "nomenclature", wrong: "Descoberta da Austrália (1606)", right: "Primeiro registro europeu da Austrália", why: "Os aborígenes vivem lá há pelo menos 50 mil anos. Os holandeses apenas foram os primeiros europeus a registrá-la." },
+  ],
   "im-cruzadas": [
     { kind: "myth", myth: "As Cruzadas foram apenas uma guerra religiosa de cristãos contra muçulmanos.", fact: "Também houve interesses comerciais, como o de Veneza, que desviou a 4ª Cruzada para saquear Constantinopla, cidade cristã. Judeus da Renânia e cristãos orientais também foram vítimas." },
   ],
