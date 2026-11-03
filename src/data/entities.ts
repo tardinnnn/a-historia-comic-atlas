@@ -59,6 +59,7 @@ export const ENTITIES: Entity[] = [
   ...JOANINO_ENTITIES(),
   ...REPUBLICA_ENTITIES(),
   ...LOCAL_ENTITIES(),
+  ...ANTIGA_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -347,7 +348,62 @@ function REPUBLICA_ENTITIES(): Entity[] {
   ];
 }
 
+function ANTIGA_ENTITIES(): Entity[] {
+  const ph = (t: string, caption: string): EntityMedia => ({ url: `https://placehold.co/600x400?text=${encodeURIComponent(t)}`, caption: caption + " Imagem provisória." });
+  const ur = ph("Estandarte de Ur", "Estandarte de Ur (c. 2600 a.C.), painel de madrepérola e lápis-lazúli com cenas de guerra e paz. Acervo: Museu Britânico (Londres).");
+  const sargao = ph("Cabeça de Sargão", "Cabeça de bronze atribuída a Sargão da Acádia (c. 2300 a.C.), achada em Nínive. Acervo: Museu do Iraque (Bagdá).");
+  const codigo = ph("Código de Hamurábi", "Estela de basalto do Código de Hamurábi (c. 1754 a.C.), com o rei diante do deus Shamash. Acervo: Museu do Louvre (Paris).");
+  const ishtar = ph("Portão de Ishtar", "Portão de Ishtar da Babilônia, da época de Nabucodonosor II, em tijolos vitrificados azuis. Acervo: Museu de Pérgamo (Berlim).");
+  const assur = ph("Leão de Assurbanipal", "Relevos da caçada ao leão do palácio de Assurbanipal em Nínive (c. 645 a.C.). Acervo: Museu Britânico (Londres).");
+  const lamassu = ph("Lamassu de Khorsabad", "Lamassu (touro alado) do palácio de Sargão II em Khorsabad (c. 710 a.C.). Acervo: Museu do Louvre (Paris).");
+  const hattusa = ph("Portão dos Leões de Hattusa", "Portão dos Leões de Hattusa, capital hitita (séc. XIV a.C.), Boğazkale, Turquia. Sítio do Patrimônio Mundial da UNESCO.");
+  const kadesh = ph("Kadesh - Abu Simbel", "Relevo da Batalha de Kadesh no templo de Abu Simbel, encomendado por Ramsés II. Egito.");
+  const narmer = ph("Paleta de Narmer", "Paleta de Narmer (c. 3100 a.C.), associada à unificação do Egito. Acervo: Museu Egípcio (Cairo).");
+  const hatshepsut = ph("Hatshepsut", "Estátua sentada de Hatshepsut (c. 1479–1458 a.C.). Acervo: Metropolitan Museum of Art (Nova York).");
+  const tut = ph("Máscara de Tutankhamon", "Máscara funerária de ouro de Tutankhamon (c. 1323 a.C.), descoberta por Howard Carter em 1922. Acervo: Grande Museu Egípcio (Gizé).");
+  const ramses = ph("Medinet Habu", "Relevos do templo de Ramsés III em Medinet Habu, que mostram a guerra contra os Povos do Mar. Luxor, Egito.");
+  const tiro = ph("Ruínas de Tiro", "Ruínas romanas e fenícias de Tiro, no atual Líbano. Sítio do Patrimônio Mundial da UNESCO.");
+  const cartago = ph("Cartago", "Ruínas de Cartago, perto de Túnis (Tunísia). Sítio do Patrimônio Mundial da UNESCO.");
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("sargao-ii", "Sargão II", ["Sargão II"], "Rei da Assíria (722–705 a.C.) que mudou a capital para Nínive e conquistou Damasco e Israel, deportando 30 mil israelitas.", ["Construiu o palácio de Dur-Sharrukin (Khorsabad).", "A deportação deu origem à lenda das Dez Tribos Perdidas."], [lamassu], "government"),
+    p("sargao-acadia", "Sargão da Acádia", ["Sargão, rei da Acádia", "Sargão I"], "Rei da Acádia que, por volta de 2350 a.C., dominou todas as cidades sumérias e formou o primeiro grande império da região, da Síria ao golfo Pérsico.", ["Sua dinastia caiu por volta de 2200 a.C."], [sargao], "government"),
+    p("ur", "Ur", ["Ur,", "de Ur "], "Cidade-Estado suméria, a maior por volta de 3000 a.C., com cerca de 40 mil habitantes. Seus reis restauraram o poder sumério depois de 2150 a.C., até o saque pelos elamitas por volta de 2000 a.C.", ["Segundo a Bíblia, terra de origem de Abraão."], [ur], "civilization"),
+    p("hamurabi", "Hamurábi", ["Hammurabi", "Hamurábi"], "Rei da Babilônia (c. 1795–1750 a.C.) que unificou o Sul da Mesopotâmia e parte da Assíria e instituiu o mais famoso código de leis da Antiguidade.", ["Promoveu as ciências e a escolarização.", "O código tem 282 leis."], [codigo], "government"),
+    p("nabucodonosor", "Nabucodonosor II", ["Nabucodonosor II"], "Rei caldeu da Babilônia (604–562 a.C.) que conquistou a Assíria e a Palestina, destruiu o Templo de Jerusalém e reconstruiu a capital.", ["A tradição lhe atribui os Jardins Suspensos."], [ishtar], "government"),
+    p("assurbanipal", "Assurbanipal", ["Assurbanipal"], "Último grande rei assírio (668–627 a.C.), governou do golfo Pérsico ao Egito e criou em Nínive a primeira biblioteca organizada do Oriente Médio.", ["O Museu Britânico guarda 20.720 tabuletas dessa biblioteca.", "Entre elas está a Epopeia de Gilgamesh."], [assur], "government"),
+    p("ninive", "Nínive", ["Nínive"], "Capital da Assíria desde Sargão II, às margens do Tigre, perto da atual Mossul (Iraque). Foi destruída em 612 a.C. por medos e caldeus.", [], [assur], "civilization"),
+    p("hititas", "Hititas", ["hititas", "hitita"], "Povo guerreiro da Anatólia que formou uma das grandes potências da Era do Bronze, com capital em Hattusa, e rivalizou com Egito, Babilônia e Assíria.", ["Pioneiros na produção de ferro em larga escala."], [hattusa], "civilization"),
+    p("hattusa", "Hattusa", ["Hattusa"], "Capital do Império Hitita, perto da atual Boğazkale (Turquia). Em 1906 ali se encontraram 10 mil tabuletas cuneiformes.", [], [hattusa], "civilization"),
+    p("suppiluliuma", "Suppiluliuma I", ["Suppiluliuma"], "Grande rei hitita que, por volta de 1380 a.C., estendeu o império pela Síria quase até Canaã.", [], [hattusa], "government"),
+    p("muwatalli", "Muwatalli II", ["Muwatalli"], "Rei hitita que enfrentou Ramsés II na Batalha de Kadesh, na disputa pela Síria.", [], [kadesh], "government"),
+    p("kadesh", "Batalha de Kadesh", ["Batalha de Kadesh"], "Grande batalha de carros de guerra entre hititas e egípcios na Síria (c. 1300 a.C., hoje datada em 1274 a.C.).", ["Terminou sem vencedor claro, mas Ramsés II a celebrou como vitória.", "Anos depois, os dois impérios assinaram um dos primeiros tratados de paz conhecidos."], [kadesh], "event"),
+    p("povos-mar", "Povos do Mar", ["Povos do Mar"], "Coalizão misteriosa de grupos vindos do Mediterrâneo oriental que, por volta de 1200 a.C., ajudou a derrubar o Império Hitita e atacou o Egito.", [], [ramses], "tribe"),
+    p("menes", "Menés", ["Menés"], "Faraó que, segundo a tradição, unificou o Alto e o Baixo Egito (c. 3200–3100 a.C.). Muitos estudiosos o identificam com Narmer.", [], [narmer], "government"),
+    p("hatshepsut", "Hatshepsut", ["Hatshepsut"], "Uma das poucas mulheres a governar o Egito como faraó (c. 1479–1458 a.C.), no Novo Império. Promoveu grandes obras e expedições comerciais.", ["Seu templo funerário fica em Deir el-Bahari."], [hatshepsut], "government"),
+    p("tutankhamon", "Tutankhamon", ["Tutankhamon", "Tutancâmon"], "Rei-menino do Novo Império (c. 1332–1323 a.C.) que restaurou o culto aos deuses tradicionais após Akhenaton.", ["Sua tumba quase intacta foi descoberta em 1922 no vale dos Reis."], [tut], "government"),
+    p("ramses-iii", "Ramsés III", ["Ramsés III"], "Considerado o último grande faraó (morreu c. 1070 a.C., segundo Burns). Repeliu os Povos do Mar; depois dele o Egito se dividiu em pequenos reinos.", [], [ramses], "government"),
+    p("ramses-ii", "Ramsés II", ["Ramsés II"], "Faraó do Novo Império (c. 1279–1213 a.C.) que lutou contra os hititas em Kadesh e ergueu templos como Abu Simbel.", [], [kadesh], "government"),
+    p("hicsos", "Hicsos", ["hicsos"], "Povo estrangeiro, provavelmente vindo da Palestina, que tomou o poder no Egito no fim do Médio Império e trouxe cavalos e carros de guerra.", [], [narmer], "tribe"),
+    p("tiro", "Tiro", ["Tiro"], "Principal cidade fenícia, famosa pela púrpura. Foi saqueada por Alexandre, o Grande, em 332 a.C.", [], [tiro], "civilization"),
+    p("cartago", "Cartago", ["Cartago"], "Colônia fenícia fundada em 814 a.C. na atual Tunísia, depois grande potência do Mediterrâneo ocidental e rival de Roma.", ["Destruída pelos romanos em 146 a.C."], [cartago], "civilization"),
+  ];
+}
+
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "ia-mesopotamia-povos": [
+    { kind: "myth", myth: "Os Jardins Suspensos da Babilônia são um fato comprovado.", fact: "Nenhuma escavação na Babilônia encontrou vestígios seguros dos jardins, e os textos babilônicos não os citam. Alguns pesquisadores acham que ficavam em Nínive." },
+    { kind: "myth", myth: "As Dez Tribos de Israel desapareceram misteriosamente.", fact: "A deportação pelos assírios sob Sargão II é histórica. Os deportados se misturaram a outros povos do império; o 'desaparecimento' é uma lenda posterior." },
+  ],
+  "ia-egito-periodos": [
+    { kind: "myth", myth: "As pirâmides foram construídas por escravos.", fact: "Vilas de trabalhadores escavadas em Gizé mostram equipes organizadas, alimentadas e enterradas com honras perto das pirâmides. O trabalho era duro e matou muitos, mas não era escravo." },
+  ],
+  "ia-hititas": [
+    { kind: "myth", myth: "Os hititas inventaram o ferro e o guardaram em segredo.", fact: "Objetos de ferro existiam antes deles. Os hititas foram pioneiros em produzi-lo em maior escala, mas o metal só se espalhou depois do colapso do século XII a.C." },
+  ],
+  "ia-fenicios": [
+    { kind: "nomenclature", wrong: "Fenícios (nome que eles usavam)", right: "Cananeus, ou pelo nome de cada cidade (tírios, sidônios)", why: "'Fenícia' é um nome grego, ligado à púrpura. Os próprios habitantes se identificavam pela cidade de origem." },
+  ],
   "jr-historia-local": [
     { kind: "myth", myth: "Palmares foi uma lenda exagerada, como escreveu João Ribeiro.", fact: "Documentos coloniais e escavações arqueológicas na Serra da Barriga confirmam um quilombo de milhares de pessoas que resistiu por quase cem anos. A visão de Ribeiro reflete o preconceito de 1900." },
     { kind: "myth", myth: "O Diretório de Pombal libertou os indígenas da Amazônia.", fact: "A lei declarava a liberdade, mas entregava as aldeias a diretores leigos que exploravam o trabalho indígena. O próprio Ribeiro a chamou de 'escravidão disfarçada'." },
