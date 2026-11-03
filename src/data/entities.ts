@@ -57,6 +57,7 @@ export const ENTITIES: Entity[] = [
   ...AUTONOMIA_ENTITIES(),
   ...IMPERIO_ENTITIES(),
   ...JOANINO_ENTITIES(),
+  ...REPUBLICA_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -223,6 +224,7 @@ function AUTONOMIA_ENTITIES(): Entity[] {
 function IMPERIO_ENTITIES(): Entity[] {
   const ipiranga = { url: "https://placehold.co/600x400?text=Independ%C3%AAncia+ou+Morte", caption: "“Independência ou Morte!” (1888), Pedro Américo — representação monumental da proclamação às margens do Ipiranga. Acervo: Museu Paulista da USP. Imagem provisória." };
   const guerra = { url: "https://placehold.co/600x400?text=Batalha+do+Ava%C3%AD", caption: "“Batalha do Avaí” (1872–1877), Pedro Américo, e “Batalha do Riachuelo”, Victor Meirelles — epopeia pictórica da Guerra do Paraguai. Acervo: MNBA (RJ). Imagem provisória." };
+  const bernardelli = { url: "https://placehold.co/600x400?text=Proclama%C3%A7%C3%A3o+da+Rep%C3%BAblica", caption: "“Proclamação da República” (1893), Henrique Bernardelli — o Marechal Deodoro da Fonseca à frente das tropas no Campo de Santana, em 15 de novembro de 1889. Acervo: Museu Histórico Nacional (RJ). Imagem provisória." };
   const aurea = { url: "https://placehold.co/600x400?text=Lei+%C3%81urea", caption: "Documento oficial e registros fotográficos da extinção da escravidão no Brasil em 1888. Acervo: Arquivo Nacional e Museu Imperial (Petrópolis). Imagem provisória." };
   const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
   return [
@@ -238,7 +240,7 @@ function IMPERIO_ENTITIES(): Entity[] {
     p("patrocinio", "José do Patrocínio", ["José do Patrocínio"], "Jornalista e orador negro, filho de uma escravizada, um dos líderes da campanha abolicionista no Rio de Janeiro.", ["Chamado 'Tigre da Abolição'."], [aurea]),
     p("luiz-gama", "Luiz Gama", ["Luiz Gama"], "Poeta e advogado autodidata, vendido como escravo pelo próprio pai aos 10 anos. Libertou nos tribunais centenas de pessoas escravizadas.", ["Morreu em 1882, seis anos antes da Abolição."], [aurea]),
     p("caxias", "Duque de Caxias (Luís Alves de Lima e Silva)", ["Duque de Caxias", "Caxias"], "Militar que reprimiu a Balaiada e pacificou a Farroupilha; comandou as forças aliadas na Guerra do Paraguai. Patrono do Exército.", ["Único duque brasileiro não pertencente à família imperial."], [guerra]),
-    p("deodoro", "Marechal Deodoro da Fonseca", ["Deodoro da Fonseca", "Deodoro"], "Militar alagoano que liderou o golpe de 15 de novembro de 1889 e foi o primeiro presidente do Brasil.", ["Renunciou em 1891."], [guerra]),
+    p("deodoro", "Marechal Deodoro da Fonseca", ["Deodoro da Fonseca", "Deodoro"], "Militar alagoano que liderou o golpe de 15 de novembro de 1889 e foi o primeiro presidente do Brasil.", ["Renunciou em 1891."], [bernardelli]),
     p("benjamin-constant-br", "Benjamin Constant Botelho de Magalhães", ["Benjamin Constant Botelho"], "Militar e professor positivista da Escola Militar, articulador da adesão do Exército à República. Não confundir com o pensador franco-suíço Benjamin Constant, teórico do Poder Moderador.", ["Ministro da Guerra e da Instrução no Governo Provisório."], [guerra]),
     p("grito-ipiranga", "Grito do Ipiranga (1822)", ["Grito do Ipiranga"], "Proclamação da Independência por D. Pedro, em 7 de setembro de 1822, às margens do riacho do Ipiranga, em São Paulo.", ["A independência só foi reconhecida por Portugal em 1825, mediante indenização."], [ipiranga], "event"),
     p("constituicao-1824", "Constituição Outorgada de 1824", ["Constituição Outorgada de 1824", "Constituição de 1824"], "Primeira Constituição do Brasil, imposta pelo imperador após dissolver a Constituinte. Criou o Poder Moderador e o voto censitário.", ["Foi a Constituição mais duradoura do país (65 anos)."], [ipiranga], "government"),
@@ -247,7 +249,7 @@ function IMPERIO_ENTITIES(): Entity[] {
     p("farroupilha", "Revolução Farroupilha", ["Farroupilha"], "Guerra dos Farrapos (1835–1845), revolta de estancieiros gaúchos contra impostos sobre o charque, que proclamou a República Rio-Grandense.", ["A mais longa revolta do Império."], [guerra], "event"),
     p("guerra-paraguai", "Guerra do Paraguai", ["Guerra do Paraguai"], "Conflito (1864–1870) da Tríplice Aliança — Brasil, Argentina e Uruguai — contra o Paraguai de Solano López. A vitória fortaleceu o Exército como ator político.", ["O Paraguai perdeu grande parte de sua população masculina."], [guerra], "event"),
     p("lei-aurea", "Lei Áurea (1888)", ["Lei Áurea"], "Lei de 13 de maio de 1888, assinada pela Princesa Isabel, que extinguiu a escravidão no Brasil — último país das Américas a fazê-lo.", ["Não previu indenização nem integração dos libertos."], [aurea], "event"),
-    p("proclamacao-republica", "Proclamação da República (1889)", ["Proclamação da República"], "Golpe militar de 15 de novembro de 1889, liderado por Deodoro, que derrubou a monarquia, somando o desgaste com fazendeiros escravocratas e o positivismo no Exército.", ["A família imperial foi exilada dois dias depois."], [guerra], "event"),
+    p("proclamacao-republica", "Proclamação da República (1889)", ["Proclamação da República"], "Golpe militar de 15 de novembro de 1889, liderado por Deodoro, que derrubou a monarquia, somando o desgaste com fazendeiros escravocratas e o positivismo no Exército.", ["A família imperial foi exilada dois dias depois."], [bernardelli], "event"),
   ];
 }
 
@@ -271,7 +273,34 @@ function JOANINO_ENTITIES(): Entity[] {
 }
 
 /** Blocos especiais por tema (id do tema → cartões). */
+function REPUBLICA_ENTITIES(): Entity[] {
+  const proclamacao = { url: "https://placehold.co/600x400?text=Proclama%C3%A7%C3%A3o+da+Rep%C3%BAblica", caption: "“Proclamação da República” (1893), Henrique Bernardelli — o Marechal Deodoro da Fonseca à frente das tropas no Campo de Santana, em 15 de novembro de 1889. Acervo: Museu Histórico Nacional (RJ). Imagem provisória." };
+  const canudos = { url: "https://placehold.co/600x400?text=Canudos+1897", caption: "Registros fotográficos das tropas federais e das ruínas do arraial de Canudos em 1897, por Flávio de Barros, durante a quarta expedição militar. Acervo: Museu da República (RJ) e Biblioteca Nacional. Imagem provisória." };
+  const const1891 = { url: "https://placehold.co/600x400?text=Constitui%C3%A7%C3%A3o+de+1891", caption: "Manuscrito original da Constituição da República dos Estados Unidos do Brasil de 1891, marco jurídico do regime republicano e federativo. Acervo: Arquivo Histórico do Senado Federal (Brasília). Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("floriano", "Marechal Floriano Peixoto", ["Floriano Peixoto", "Floriano"], "Militar alagoano, vice de Deodoro, assumiu a presidência em 1891 após a renúncia do titular e governou até 1894 sem convocar nova eleição. Reprimiu duramente a Revolta da Armada e a Revolução Federalista.", ["Apelidado de 'Marechal de Ferro' e 'Consolidador da República'."], [proclamacao], "government"),
+    p("prudente-morais", "Prudente de Morais", ["Prudente de Morais"], "Advogado paulista e primeiro presidente civil do Brasil (1894–1898), eleito pelo voto direto. Seu governo enfrentou a Guerra de Canudos e sofreu um atentado em 1897.", ["Marca a passagem do poder dos militares para as oligarquias cafeeiras."], [canudos], "government"),
+    p("campos-sales", "Campos Sales", ["Campos Sales"], "Cafeicultor paulista e presidente de 1898 a 1902. Renegociou a dívida externa (Funding Loan) e criou a Política dos Governadores, base da República Oligárquica.", ["Seu governo adotou forte política de corte de gastos e recolhimento de moeda."], [const1891], "government"),
+    p("rui-barbosa", "Rui Barbosa", ["Rui Barbosa"], "Jurista e político baiano, ministro da Fazenda do Governo Provisório e principal redator da Constituição de 1891. Sua política de crédito fácil desencadeou o Encilhamento.", ["Representou o Brasil na Conferência de Haia (1907), onde ficou conhecido como 'Águia de Haia'."], [const1891]),
+    p("antonio-conselheiro", "Antônio Conselheiro", ["Antônio Conselheiro"], "Antônio Vicente Mendes Maciel, pregador leigo cearense que percorreu o sertão nordestino e fundou o arraial de Belo Monte (Canudos), na Bahia, reunindo milhares de sertanejos pobres.", ["Morreu em setembro de 1897, pouco antes da destruição do arraial."], [canudos]),
+    p("custodio-melo", "Custódio de Melo", ["Custódio de Melo"], "Almirante e ex-ministro da Marinha que liderou a Revolta da Armada contra Floriano Peixoto em 1893.", ["Depois de deixar a baía de Guanabara, tentou unir-se aos federalistas no Sul."], [proclamacao]),
+    p("silveira-martins", "Gaspar Silveira Martins", ["Silveira Martins"], "Político gaúcho, liberal do Império e líder dos federalistas ('maragatos') contra o governo de Júlio de Castilhos no Rio Grande do Sul.", ["Defendia o parlamentarismo."], [proclamacao]),
+    p("constituicao-1891", "Constituição de 1891", ["Constituição de 1891"], "Primeira Constituição republicana do Brasil, inspirada no modelo dos Estados Unidos: federalismo, presidencialismo, separação entre Igreja e Estado e voto aberto para homens alfabetizados.", ["Mulheres e analfabetos não podiam votar."], [const1891], "government"),
+    p("encilhamento", "O Encilhamento", ["Encilhamento"], "Crise econômica de 1890–1891, causada pela emissão de moeda sem lastro e pela expansão do crédito para acelerar a industrialização, que gerou especulação, inflação e falências.", ["O nome vem do momento em que se encilhavam os cavalos antes das corridas — imagem das apostas na Bolsa."], [const1891], "event"),
+    p("revolta-armada", "Revolta da Armada", ["Revolta da Armada"], "Levante da Marinha (1893–1894) na baía de Guanabara contra o governo autoritário de Floriano Peixoto.", ["Os navios rebeldes bombardearam a capital."], [proclamacao], "event"),
+    p("revolucao-federalista", "Revolução Federalista", ["Revolução Federalista"], "Guerra civil (1893–1895) no Sul entre 'maragatos' federalistas e 'pica-paus' republicanos de Júlio de Castilhos, apoiados pelo governo federal.", ["Estima-se cerca de 10 mil mortos, muitos por degola."], [proclamacao], "event"),
+    p("guerra-canudos", "Guerra de Canudos", ["Guerra de Canudos", "Canudos"], "Conflito (1896–1897) no sertão da Bahia entre o arraial de Antônio Conselheiro e o Exército republicano, que só venceu na quarta expedição.", ["Narrada por Euclides da Cunha em 'Os Sertões' (1902).", "Milhares de sertanejos foram mortos."], [canudos], "event"),
+    p("politica-governadores", "Política dos Governadores", ["Política dos Governadores"], "Acordo criado por Campos Sales: o presidente apoiava as oligarquias estaduais e estas garantiam a eleição de deputados aliados ao governo federal.", ["Base da chamada política do café com leite."], [const1891], "government"),
+    p("coronelismo", "Coronelismo", ["coronelismo", "Coronelismo"], "Sistema de poder local da Primeira República em que grandes proprietários — os 'coronéis' — controlavam os votos do interior por favores, dependência e violência.", ["Estudado por Victor Nunes Leal em 'Coronelismo, Enxada e Voto' (1949)."], [canudos], "government"),
+  ];
+}
+
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "jr-republica": [
+    { kind: "myth", myth: "Canudos era uma conspiração monarquista contra a República.", fact: "A imprensa republicana e a historiografia inicial difundiram essa versão, mas Canudos foi um movimento comunitário e messiânico de sobrevivência sertaneja diante da miséria e do abandono social." },
+    { kind: "myth", myth: "O Encilhamento foi pura incapacidade administrativa.", fact: "Foi resultado de uma tentativa de industrialização rápida com expansão do crédito bancário sem lastro, o que gerou forte especulação financeira e inflação acelerada." },
+  ],
   "jr-imperio-democracia": [
     { kind: "myth", myth: "A Independência do Brasil foi uma transição pacífica.", fact: "Exigiu guerras na Bahia, no Piauí, no Maranhão e na Cisplatina contra tropas portuguesas fiéis às Cortes de Lisboa." },
     { kind: "myth", myth: "A Confederação do Equador foi um levante isolado.", fact: "O movimento de 1824 em Pernambuco, Ceará e províncias vizinhas continuou o ideário republicano e liberal de 1817 contra o absolutismo do Poder Moderador de D. Pedro I." },
