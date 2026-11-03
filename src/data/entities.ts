@@ -63,6 +63,7 @@ export const ENTITIES: Entity[] = [
   ...EXTREMO_ORIENTE_ENTITIES(),
   ...EGEU_AMERICAS_ENTITIES(),
   ...MUNDO_ANTIGO_ENTITIES(),
+  ...IDADE_MEDIA_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -532,7 +533,93 @@ function MUNDO_ANTIGO_ENTITIES(): Entity[] {
   ];
 }
 
+function IDADE_MEDIA_ENTITIES(): Entity[] {
+  const ph = (t: string, caption: string): EntityMedia => ({ url: `https://placehold.co/600x400?text=${encodeURIComponent(t)}`, caption: caption + " Imagem provisória." });
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("atila", "Átila", ["Átila"], "Rei dos hunos (c. 434–453) que devastou os Bálcãs, a Gália e a Itália. Morreu em 453, e seu império logo se desfez.", ["Foi detido na Batalha dos Campos Cataláunicos (451)."], [ph("Átila", "'Átila e suas hordas devastam a Itália', afresco de Delacroix (1847). Palácio Bourbon (Paris).")], "government"),
+    p("lombardos", "Lombardos", ["lombardos"], "Povo germânico que invadiu a Itália em 568 e formou um reino até a conquista franca de 773–774. Deu nome à Lombardia.", [], [ph("Coroa de Ferro", "Coroa de Ferro dos lombardos. Catedral de Monza (Itália).")], "tribe"),
+    p("clovis", "Clóvis", ["Clóvis"], "Rei dos francos (481–511) que unificou as tribos, converteu-se ao catolicismo e dominou a maior parte da Gália.", ["Foi batizado em Reims, onde depois se coroavam os reis franceses."], [ph("Batismo de Clóvis", "'O batismo de Clóvis', do Mestre de Saint Gilles (c. 1500). Galeria Nacional de Arte (Washington).")], "government"),
+    p("carlos-martel", "Carlos Martel", ["Carlos Martel"], "Mordomo do Paço franco (c. 688–741) que venceu os árabes em Poitiers (732). Avô de Carlos Magno.", ["'Martel' significa 'martelo'."], [ph("Batalha de Poitiers", "'A Batalha de Poitiers', de Charles de Steuben (1837). Palácio de Versalhes.")], "person"),
+    p("poitiers", "Batalha de Poitiers", ["Batalha de Poitiers", "Poitiers ("], "Vitória dos francos de Carlos Martel sobre um exército árabe vindo da Espanha, em 732, no centro-oeste da França.", ["Historiadores discutem se foi uma invasão ou uma grande incursão."], [ph("Batalha de Poitiers", "'A Batalha de Poitiers', de Charles de Steuben (1837). Palácio de Versalhes.")], "event"),
+    p("carlos-magno", "Carlos Magno", ["Carlos Magno"], "Rei dos francos (768–814) coroado imperador pelo papa no Natal de 800. Ampliou o império e promoveu o Renascimento Carolíngio.", ["Sua capital era Aachen (Aix-la-Chapelle)."], [ph("Busto de Carlos Magno", "Busto-relicário de Carlos Magno (séc. XIV). Tesouro da Catedral de Aachen (Alemanha).")], "government"),
+    p("ávaros", "Ávaros", ["ávaros"], "Povo nômade das estepes que dominou a planície húngara e foi destruído por Carlos Magno no fim do século VIII.", [], [ph("Tesouro ávaro", "Peças de ouro do tesouro de Nagyszentmiklós. Museu de História da Arte (Viena).")], "tribe"),
+    p("vikings", "Vikings", ["vikings"], "Navegadores, piratas, mercadores e colonos escandinavos que, entre os séculos VIII e XI, atacaram e colonizaram de Dublin a Kiev e chegaram à América.", ["Os capacetes com chifres são invenção do século XIX."], [ph("Navio de Oseberg", "Navio de Oseberg (séc. IX). Museu dos Navios Vikings (Oslo).")], "tribe"),
+    p("alfredo", "Alfredo, o Grande", ["Alfredo, o Grande"], "Rei de Wessex (871–899) que resistiu aos vikings e lançou as bases do reino da Inglaterra.", [], [ph("Joia de Alfredo", "Joia de Alfredo, ouro e esmalte (séc. IX). Museu Ashmolean (Oxford).")], "government"),
+    p("canuto", "Canuto, o Grande", ["Canuto"], "Rei dinamarquês que governou a Inglaterra (1016–1035), a Dinamarca e a Noruega, num 'império do mar do Norte'.", [], [ph("Canuto", "Canuto e a rainha Ema no Liber Vitae de Winchester (1031). Biblioteca Britânica (Londres).")], "government"),
+    p("danelaw", "Danelaw", ["Danelaw"], "Região do Norte e Leste da Inglaterra onde vigoravam as leis dos colonos dinamarqueses nos séculos IX e X.", [], [ph("Danelaw", "Mapa da Inglaterra c. 878 com o Danelaw.")], "government"),
+    p("normandos", "Normandos", ["normandos"], "Descendentes dos vikings fixados na Normandia (911), que se misturaram aos francos e depois conquistaram a Inglaterra (1066) e o sul da Itália.", [], [ph("Tapeçaria de Bayeux", "Tapeçaria de Bayeux (séc. XI). Museu da Tapeçaria (Bayeux).")], "tribe"),
+    p("magiares", "Magiares", ["magiares"], "Povo nômade vindo da região do Volga que se fixou na Hungria no século IX e fundou o Reino da Hungria.", [], [ph("Chegada dos húngaros", "Panorama 'A chegada dos húngaros', de Feszty Árpád (1894). Ópusztaszer (Hungria).")], "tribe"),
+    p("oto-i", "Oto I", ["Oto I"], "Rei da Germânia (936–973) que venceu os magiares em Lechfeld (955) e foi coroado imperador em 962.", [], [ph("Oto I", "Estátua de Oto I e Edite. Catedral de Magdeburgo (Alemanha).")], "government"),
+    p("lechfeld", "Batalha de Lechfeld", ["Batalha de Lechfeld"], "Vitória de Oto I sobre os magiares em 955, perto de Augsburgo (Alemanha), que encerrou suas incursões.", [], [ph("Lechfeld", "Iluminura da Batalha de Lechfeld, Crônica de Sigmund Meisterlin (1457).")], "event"),
+    p("eslavos", "Eslavos", ["eslavos"], "Grande conjunto de povos de línguas eslavas que ocupou a Europa Central e Oriental a partir dos séculos V e VI.", ["Hoje incluem russos, poloneses, tchecos, sérvios, búlgaros e outros."], [ph("Eslavos", "'A epopeia eslava', de Alfons Mucha (1910–1928). Praga.")], "tribe"),
+    p("cirilo-metodio", "Cirilo e Metódio", ["Cirilo e Metódio", "São Cirilo"], "Irmãos missionários de Tessalônica que evangelizaram os eslavos no século IX e criaram o alfabeto glagolítico.", ["São padroeiros da Europa."], [ph("Cirilo e Metódio", "Ícone de Cirilo e Metódio. Mosteiro de Rila (Bulgária).")], "person"),
+    p("vladimir", "Vladimir de Kiev", ["Vladimir"], "Príncipe do Rus de Kiev (980–1015) que adotou o cristianismo ortodoxo por volta de 988 e batizou seu povo.", [], [ph("Batismo de Kiev", "'O batismo de Kiev', de Viktor Vasnetsov (séc. XIX). Catedral de São Vladimir (Kiev).")], "government"),
+    p("bento", "São Bento de Núrsia", ["Bento de Núrsia"], "Monge italiano (c. 480–547) que fundou Monte Cassino e escreveu a Regra de São Bento, base do monaquismo ocidental.", ["Lema beneditino: 'ora et labora' (reza e trabalha)."], [ph("São Bento", "São Bento, afresco de Fra Angelico. Convento de São Marcos (Florença).")], "person"),
+    p("patricio", "São Patrício", ["São Patrício"], "Missionário britânico do século V que difundiu o cristianismo na Irlanda; hoje é o padroeiro do país.", [], [ph("São Patrício", "Vitral de São Patrício. Catedral de São Patrício (Dublin).")], "person"),
+    p("justiniano", "Justiniano I", ["Justiniano I", "Justiniano ("], "Imperador bizantino (527–565) que reconquistou parte do Ocidente, compilou o direito romano e reconstruiu Santa Sofia.", [], [ph("Mosaico de Justiniano", "Mosaico de Justiniano e sua corte (c. 547). Basílica de São Vital (Ravena).")], "government"),
+    p("teodora", "Teodora", ["Teodora"], "Imperatriz bizantina, esposa de Justiniano, que o convenceu a resistir na Revolta de Nika (532).", [], [ph("Mosaico de Teodora", "Mosaico de Teodora (c. 547). Basílica de São Vital (Ravena).")], "government"),
+    p("santa-sofia", "Santa Sofia", ["Santa Sofia"], "Grande basílica de Constantinopla reconstruída por Justiniano (532–537), com uma cúpula de 31 metros. Depois virou mesquita e museu.", [], [ph("Santa Sofia", "Hagia Sophia, Istambul. Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("grande-cisma", "Grande Cisma do Oriente", ["Grande Cisma", "Cisma Ocidente-Oriente"], "Separação, em 1054, entre a Igreja de Roma (católica) e a de Constantinopla (ortodoxa), com excomunhões mútuas revogadas em 1965.", [], [ph("Cerulário", "Miguel Cerulário em iluminura da Crônica de Escilitzes (séc. XII). Biblioteca Nacional da Espanha.")], "event"),
+    p("maome", "Maomé", ["Maomé, mercador"], "Profeta do islamismo (c. 570–632), mercador de Meca. Fugiu para Medina em 622 (Hégira) e, ao morrer, a Arábia era quase toda muçulmana.", ["A tradição islâmica evita representá-lo em imagens."], [ph("Mesquita do Profeta", "Mesquita do Profeta, em Medina, onde fica seu túmulo.")], "person"),
+    p("hegira", "Hégira", ["Hégira"], "Migração de Maomé de Meca para Medina, em 622, que marca o ano 1 do calendário islâmico.", [], [ph("Medina", "Vista de Medina, na Arábia Saudita.")], "event"),
+    p("alcorao", "Alcorão", ["Alcorão"], "Livro sagrado do islã, com as revelações recebidas por Maomé, reunido por escrito após sua morte.", [], [ph("Manuscrito do Alcorão", "Folha do Alcorão de Birmingham (séc. VII). Universidade de Birmingham.")], "text"),
+    p("abu-bakr", "Abu Bakr", ["Abu Bakr"], "Primeiro califa (632–634), sogro e companheiro de Maomé, que unificou a Arábia e iniciou a expansão islâmica.", [], [ph("Caligrafia de Abu Bakr", "Nome de Abu Bakr em caligrafia na Hagia Sophia (Istambul).")], "government"),
+    p("abassidas", "Califado Abássida", ["abássidas"], "Dinastia de califas (750–1258) descendente de Abbas, tio de Maomé, que governou de Bagdá a era dourada do islã.", [], [ph("Bagdá", "Planta da cidade redonda de Bagdá (séc. VIII), reconstituição.")], "government"),
+    p("bagda", "Bagdá", ["Bagdá"], "Capital abássida fundada em 762 às margens do Tigre, uma das maiores cidades do mundo medieval.", ["Foi destruída pelos mongóis em 1258."], [ph("Bagdá", "Reconstituição da cidade redonda de Bagdá.")], "civilization"),
+    p("harun", "Harun al-Rashid", ["Harun al-Rashid"], "Quinto califa abássida (786–809), cuja corte em Bagdá inspirou As Mil e Uma Noites.", ["Trocou embaixadas com Carlos Magno."], [ph("Harun al-Rashid", "Harun al-Rashid em miniatura persa (séc. XVI).")], "government"),
+    p("mil-e-uma-noites", "As Mil e Uma Noites", ["As Mil e Uma Noites"], "Coletânea de contos árabes, persas e indianos narrados por Sherazade, ambientados em grande parte na Bagdá abássida.", ["Aladim e Ali Babá foram acrescentados por tradutores europeus."], [ph("Mil e Uma Noites", "Manuscrito árabe das Mil e Uma Noites (séc. XIV). Biblioteca Nacional da França.")], "text"),
+    p("al-mamun", "Al-Mamun", ["al-Mamun"], "Califa abássida (813–833) que patrocinou a Casa da Sabedoria, observatórios e a tradução de obras gregas.", [], [ph("Casa da Sabedoria", "Estudiosos numa biblioteca abássida, Maqamat de al-Hariri (1237). BnF (Paris).")], "government"),
+    p("fatimidas", "Califado Fatímida", ["fatímidas", "fatímida"], "Califado xiita (909–1171) fundado na Tunísia, que conquistou o Egito e fundou o Cairo.", [], [ph("Al-Azhar", "Mesquita de Al-Azhar, Cairo (Egito).")], "government"),
+    p("al-azhar", "Al-Azhar", ["Al-Azhar"], "Mesquita do Cairo fundada pelos fatímidas em 970, que virou uma das universidades mais antigas do mundo.", [], [ph("Al-Azhar", "Pátio da Mesquita de Al-Azhar, Cairo.")], "civilization"),
+    p("saladino", "Saladino", ["Saladino"], "Sultão curdo (1137–1193) que encerrou o califado fatímida, fundou a dinastia aiúbida e retomou Jerusalém dos cruzados em 1187.", [], [ph("Saladino", "Estátua de Saladino diante da Cidadela de Damasco (Síria).")], "government"),
+    p("gana", "Império de Gana", ["Império de Gana"], "Império da África Ocidental (c. 300–1100), nas terras dos atuais Mali e Mauritânia, que controlava o comércio de ouro e sal.", ["A capital era Koumbi Saleh."], [ph("Koumbi Saleh", "Ruínas de Koumbi Saleh (Mauritânia).")], "civilization"),
+    p("bantos", "Povos bantos", ["banto"], "Centenas de povos africanos que falam línguas do grupo banto, espalhadas do oeste ao sul e ao leste da África.", ["Muitos africanos trazidos ao Brasil falavam línguas bantas."], [ph("Expansão banto", "Mapa da expansão banto.")], "tribe"),
+    p("suaili", "Suaíli", ["suaíli"], "Língua e cultura da costa oriental da África, de base banto com muitas palavras árabes, ligada ao comércio do oceano Índico.", [], [ph("Kilwa Kisiwani", "Ruínas de Kilwa Kisiwani (Tanzânia). Patrimônio Mundial da UNESCO.")], "tribe"),
+    p("tang", "Dinastia Tang", ["dinastia Tang"], "Dinastia chinesa (618–907) de grande prosperidade, com capital em Changan, famosa pela poesia, pela porcelana e pela impressão.", [], [ph("Cavalo Tang", "Cavalo de cerâmica sancai (dinastia Tang). Museu de Xangai.")], "government"),
+    p("changan", "Changan", ["Changan"], "Capital Tang (atual Xi'an), com cerca de 1 milhão de habitantes, ponto final da Rota da Seda.", [], [ph("Pagode do Grande Ganso", "Pagode do Grande Ganso Selvagem, Xi'an (China).")], "civilization"),
+    p("shotoku", "Príncipe Shotoku", ["Shotoku"], "Regente japonês (574–622) que fortaleceu o budismo e criou um governo centralizado inspirado na China.", [], [ph("Horyu-ji", "Templo Horyu-ji, fundado por Shotoku. Nara (Japão). Patrimônio Mundial da UNESCO.")], "government"),
+    p("taika", "Reformas Taika", ["Taika"], "Reformas iniciadas em 645 que organizaram o Estado japonês em moldes chineses, com terras e funcionários sob a corte.", [], [ph("Nara", "Palácio Heijo reconstruído, Nara (Japão).")], "event"),
+    p("xintoismo", "Xintoísmo", ["xintoísmo"], "Religião tradicional do Japão, baseada no culto à natureza, aos espíritos (kami) e aos ancestrais.", [], [ph("Santuário de Ise", "Santuário de Ise, dedicado a Amaterasu (Japão).")], "text"),
+    p("fujiwara", "Clã Fujiwara", ["Fujiwara"], "Família aristocrática que dominou a corte japonesa como regentes durante o período Heian.", [], [ph("Byodo-in", "Templo Byodo-in, construído pelos Fujiwara. Uji (Japão).")], "government"),
+    p("mahmud", "Mahmud de Ghazni", ["Mahmud"], "Sultão gaznávida (998–1030) que conquistou a Pérsia oriental e fez campanhas no Norte da Índia, levando o islã à região.", [], [ph("Minarete de Ghazni", "Minarete de Ghazni (séc. XII), Afeganistão.")], "government"),
+    p("teotihuacan", "Teotihuacán", ["Teotihuacán"], "Grande cidade do México central (auge 250–650), com cerca de 150 mil habitantes, as Pirâmides do Sol e da Lua e a Avenida dos Mortos.", ["Os astecas lhe deram o nome de 'Cidade dos Deuses'."], [ph("Teotihuacán", "Avenida dos Mortos e Pirâmide do Sol, Teotihuacán (México). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("piramide-sol", "Pirâmide do Sol", ["Pirâmide do Sol"], "Maior pirâmide de Teotihuacán, com cerca de 225 m de lado e 65 m de altura.", [], [ph("Pirâmide do Sol", "Pirâmide do Sol, Teotihuacán (México).")], "civilization"),
+    p("tiahuanaco", "Tiahuanaco", ["Tiahuanaco"], "Centro cerimonial e cidade perto do lago Titicaca (Bolívia), famoso pela Porta do Sol.", [], [ph("Porta do Sol", "Porta do Sol, Tiwanaku (Bolívia). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("huari", "Huari (Wari)", ["Huari"], "Capital de um império andino perto de Ayacucho (Peru), no auge entre os séculos VII e IX.", [], [ph("Huari", "Ruínas de Huari, Ayacucho (Peru).")], "civilization"),
+    p("tikal", "Tikal", ["Tikal"], "Uma das maiores cidades maias, na floresta do Petén (Guatemala), com templos-pirâmide de mais de 60 m.", [], [ph("Tikal", "Templo do Grande Jaguar, Tikal (Guatemala). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("codices-maias", "Códices maias", ["códices"], "Livros maias pintados em papel de casca de árvore. Só quatro sobreviveram, entre eles o Códice de Dresden.", [], [ph("Códice de Dresden", "Códice de Dresden. Biblioteca Estadual da Saxônia (Dresden).")], "text"),
+    p("quetzalcoatl", "Quetzalcoatl", ["Quetzalcoatl"], "A 'Serpente Emplumada', divindade cultuada em toda a Mesoamérica, de Teotihuacán aos astecas.", [], [ph("Templo de Quetzalcoatl", "Templo da Serpente Emplumada, Teotihuacán (México).")], "text"),
+    p("tollan", "Tollan (Tula)", ["Tollan"], "Capital tolteca perto da atual Tula (Hidalgo, México), famosa pelos 'Atlantes', colunas em forma de guerreiros.", [], [ph("Atlantes de Tula", "Atlantes de Tula, Hidalgo (México).")], "civilization"),
+    p("chichen-itza", "Chichén Itzá", ["Chichén Itzá"], "Cidade maia de Iucatã (México) com influência tolteca, famosa pela pirâmide de Kukulcán.", [], [ph("Chichén Itzá", "Pirâmide de Kukulcán, Chichén Itzá (México). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("chac-mool", "Chac Mool", ["Chac Mool"], "Esculturas de figuras reclinadas com um prato sobre a barriga, provavelmente para oferendas.", [], [ph("Chac Mool", "Chac Mool de Chichén Itzá. Museu Nacional de Antropologia (Cidade do México).")], "civilization"),
+  ];
+}
+
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "im-segundas-invasoes": [
+    { kind: "myth", myth: "Os vikings usavam capacetes com chifres.", fact: "Nenhum capacete viking com chifres foi encontrado. A imagem nasceu no século XIX, com figurinos de ópera e pinturas românticas." },
+    { kind: "myth", myth: "Os vikings eram apenas saqueadores.", fact: "Também eram agricultores, artesãos e grandes comerciantes, com rotas que iam de Dublin a Bagdá." },
+  ],
+  "im-francos": [
+    { kind: "myth", myth: "Carlos Magno era um homem plenamente letrado.", fact: "Ele falava latim e incentivou as escolas, mas, segundo seu biógrafo Eginhardo, tentou aprender a escrever já adulto e não conseguiu." },
+  ],
+  "im-germanicos": [
+    { kind: "nomenclature", wrong: "Invasões bárbaras", right: "Migrações dos povos germânicos", why: "'Bárbaro' era o nome dado pelos romanos a quem não falava latim ou grego. Muitos desses povos já viviam e lutavam dentro do império havia gerações." },
+  ],
+  "im-islamismo": [
+    { kind: "myth", myth: "O islã se espalhou apenas pela espada.", fact: "As conquistas foram militares, mas a conversão dos povos foi lenta: no Egito e na Pérsia, a maioria só se tornou muçulmana séculos depois, e cristãos e judeus podiam manter sua fé pagando um imposto." },
+  ],
+  "im-africa": [
+    { kind: "nomenclature", wrong: "Gana (o país atual)", right: "Império de Gana, nos atuais Mali e Mauritânia", why: "A atual República de Gana adotou o nome em 1957 em homenagem ao antigo império, mas fica mais ao sul e não tem ligação direta com ele." },
+  ],
+  "im-maias": [
+    { kind: "myth", myth: "Os maias desapareceram misteriosamente.", fact: "O que entrou em colapso foram as cidades das terras baixas, por volta de 800–950. Os maias continuaram em Iucatã e na Guatemala, e hoje cerca de 6 milhões de pessoas falam línguas maias." },
+    { kind: "myth", myth: "O calendário maia previa o fim do mundo em 2012.", fact: "Em 2012 apenas terminava um grande ciclo do calendário, como uma virada de milênio. Nenhum texto maia fala em fim do mundo." },
+  ],
+  "im-bizancio": [
+    { kind: "nomenclature", wrong: "Império Bizantino (nome usado na época)", right: "Império Romano (do Oriente)", why: "Seus habitantes se chamavam de romanos. O nome 'bizantino' foi criado por estudiosos europeus no século XVI, a partir de Bizâncio, antigo nome de Constantinopla." },
+  ],
   "ia-persas": [
     { kind: "myth", myth: "Os persas eram bárbaros despóticos, como contam os gregos.", fact: "A imagem vem sobretudo de autores gregos, inimigos da Pérsia. O império era bem administrado, tinha estradas, correio e moeda e costumava respeitar religiões e costumes locais." },
   ],
