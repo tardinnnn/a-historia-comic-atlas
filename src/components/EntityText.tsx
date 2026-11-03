@@ -6,7 +6,7 @@ const Ctx = createContext<(id: string) => void>(() => {});
 
 const TYPE_LABEL: Record<Entity["type"], string> = {
   person: "Biografia", government: "Governo", party: "Partido", civilization: "Civilização",
-  tribe: "Povo", event: "Acontecimento", disaster: "Desastre", biology: "Ficha biológica",
+  tribe: "Povo", event: "Acontecimento", disaster: "Desastre", biology: "Ficha biológica", text: "Obra e documento",
 };
 
 export function EntityProvider({ children }: { children: ReactNode }) {
