@@ -2,6 +2,7 @@ import cap4 from "@/assets/bg-cap4.jpg";
 import cap5 from "@/assets/bg-cap5.jpg";
 import cap3 from "@/assets/bg-cap3.jpg";
 import americas from "@/assets/c1-americas.jpg";
+import oriente from "@/assets/c1-oriente.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
 
 /** Idade Moderna: estudo completo (Capítulo 4 da leitura). */
@@ -19,6 +20,7 @@ export const MODERNA_SOURCES: StudySources = {
   karnal: { book: "Estados Unidos: A Formação da Nação", author: "Leandro Karnal" },
   hobsbawm: { book: "A Era das Revoluções", author: "Eric Hobsbawm" },
   thompson: { book: "A Formação da Classe Operária Inglesa", author: "E. P. Thompson" },
+  burns: { book: "História da Civilização Ocidental, vol. 1", author: "Edward McNall Burns" },
 };
 
 const fx = { smoke: 0, fog: true, dust: 15 };
@@ -42,10 +44,11 @@ export const MODERNA_TOPICS: StudyTopic[] = [
     [
       { h: "O pioneirismo português", p: "Portugal saiu na frente por vários motivos: centralização política precoce com a Revolução de Avis (1385), aliança do rei com a burguesia mercantil, posição geográfica voltada para o Atlântico, paz interna, experiência pesqueira e o apoio do infante D. Henrique, que reuniu cartógrafos e navegadores — a chamada Escola de Sagres. Usavam a caravela (leve, com velas latinas que permitiam navegar contra o vento), o astrolábio e o quadrante para medir a latitude e a bússola para a direção." },
       { h: "O périplo africano", p: "Ceuta (1415), Madeira e Açores, a passagem do Cabo Bojador (1434), Bartolomeu Dias no Cabo da Boa Esperança (1488) e, finalmente, Vasco da Gama em Calicute, na Índia (1498). Em 1500, Pedro Álvares Cabral chegou ao Brasil a caminho das Índias." },
+      { h: "Feitorias africanas e a rota da Índia", p: "No século XV, buscando um caminho para a Ásia, os portugueses exploraram a costa africana e fundaram feitorias, onde no início trocavam mercadorias com os reinos da África Ocidental em condições relativamente iguais. Depois que Bartolomeu Dias contornou o sul da África (1488), Vasco da Gama abriu a rota marítima para a Índia (1498). Ele fez três viagens ao Oriente e morreu em 1524 como vice-rei da Índia Portuguesa. Portugal foi o primeiro país europeu a chegar a esse mercado por mar." },
       { h: "A expansão espanhola", p: "Unificada e após tomar Granada (1492), a Espanha financiou o genovês Cristóvão Colombo, que pretendia chegar às Índias navegando para o oeste. Em 12 de outubro de 1492 chegou às Antilhas, pensando estar na Ásia. Entre 1519 e 1522, a expedição de Fernão de Magalhães — português a serviço da Espanha, morto nas Filipinas — completou, sob Juan Sebastián Elcano, a primeira circunavegação do globo." },
       { h: "A partilha do mundo", p: "Para evitar guerras entre as coroas ibéricas, o papa Alexandre VI publicou a Bula Inter Coetera (1493), traçando uma linha 100 léguas a oeste de Cabo Verde: o que estivesse a oeste seria da Espanha. Portugal protestou, e pelo Tratado de Tordesilhas (1494) a linha passou para 370 léguas, garantindo aos portugueses parte do futuro Brasil. França e Inglaterra não aceitaram a divisão." },
     ],
-    ["A caravela navegava contra o vento.", "Vasco da Gama chegou à Índia em 1498.", "A volta ao mundo de Magalhães terminou em 1522.", "Tordesilhas: 370 léguas a oeste de Cabo Verde."], ["boxer", "falcon"]),
+    ["A caravela navegava contra o vento.", "Vasco da Gama chegou à Índia em 1498.", "A volta ao mundo de Magalhães terminou em 1522.", "Tordesilhas: 370 léguas a oeste de Cabo Verde."], ["burns", boxer", "falcon"]),
 
   t("imo-america-espanhola", "América Espanhola", "A Colonização da América Espanhola", "Séculos XVI–XVIII", americas, red,
     "Os espanhóis conquistaram os impérios asteca e inca e montaram um sistema colonial voltado à extração de prata e ouro.",
@@ -84,8 +87,9 @@ export const MODERNA_TOPICS: StudyTopic[] = [
       { h: "Genocídio e etnocídio", p: "A população indígena das Américas, estimada em dezenas de milhões em 1492, caiu cerca de 90% em pouco mais de um século, por epidemias, guerras, escravidão e fome. Além das mortes (genocídio), houve etnocídio: destruição de línguas, religiões, cidades e modos de vida." },
       { h: "O tráfico transatlântico de escravizados", p: "Entre os séculos XVI e XIX, cerca de 12 milhões de africanos foram embarcados à força para as Américas, em navios negreiros onde muitos morreram na travessia. O tráfico desestruturou sociedades africanas e fundou na América sociedades marcadas pelo racismo." },
       { h: "Trocas colombianas", p: "Plantas e animais cruzaram o oceano: milho, batata, tomate, cacau e mandioca foram para a Europa, África e Ásia; trigo, cana-de-açúcar, cavalos, bois e porcos vieram para a América. Doenças também viajaram — principalmente da Europa para a América." },
+      { h: "O tráfico atlântico de escravizados", p: "A escravidão já existia antes: no início da Idade Média, milhões de pessoas foram escravizadas por francos, vikings, árabes e gregos, e nos primeiros contatos europeus com a África o número de cativos foi pequeno. O tráfico atlântico em grande escala começou no fim do século XV e no século XVI (Burns escreve 'fim do século XIV', provável erro), quando portugueses e espanhóis, e depois holandeses, ingleses e franceses, criaram colônias no Novo Mundo. Em meados do século XVII havia mais de 40 fortes na costa da África Ocidental, de onde pessoas capturadas no interior eram embarcadas. O tráfico se acelerou no século XVIII. Burns calcula 12 milhões de africanos levados entre 1650 e 1850; o banco de dados Slave Voyages estima cerca de 12,5 milhões embarcados de 1500 a 1866, cerca de 40% deles para o Brasil." },
     ],
-    ["Cerca de 12 milhões de africanos foram traficados.", "A população indígena caiu cerca de 90%.", "A batata mudou a alimentação da Europa.", "O ouro americano gerou inflação europeia."], ["galeano", "boxer"]),
+    ["Cerca de 12 milhões de africanos foram traficados.", "A população indígena caiu cerca de 90%.", "A batata mudou a alimentação da Europa.", "O ouro americano gerou inflação europeia."], ["burns", galeano", "boxer"]),
 
   t("imo-renascimento", "Itália e Europa", "O Renascimento Cultural", "Séculos XIV–XVI", cap4, mus,
     "O Renascimento foi um movimento de renovação nas artes, letras e ciências, que nasceu nas ricas cidades italianas e se espalhou pela Europa.",
@@ -126,6 +130,30 @@ export const MODERNA_TOPICS: StudyTopic[] = [
       { h: "Guerras de religião", p: "As divisões religiosas provocaram conflitos como a Noite de São Bartolomeu (1572) na França, contra os huguenotes, e a Guerra dos Trinta Anos (1618–1648), encerrada pela Paz de Vestfália, que consolidou o princípio da soberania dos Estados." },
     ],
     ["Trento durou 18 anos.", "O Index existiu até 1966.", "Anchieta ajudou a fundar São Paulo.", "Vestfália (1648) encerrou a Guerra dos Trinta Anos."], ["delumeau"]),
+
+  t("imo-otomanos", "Anatólia, Bálcãs e Oriente Médio", "O Império Otomano: Ascensão, Auge e Declínio", "1299–c. 1800", oriente, red,
+    "De um pequeno emirado turco na Anatólia nasceu o império que tomou Constantinopla e, no século XVI, foi o mais poderoso do mundo.",
+    [
+      { h: "Osman e o nascimento do império", p: "Por volta de 1293–1299, num emirado da Anatólia, um bei (príncipe) chamado Osman, de cujo nome vem 'otomano', proclamou-se independente dos seljúcidas. Com a ajuda de nômades muçulmanos que fugiam dos mongóis, submeteu outros emirados e implantou um governo islâmico. Seus sucessores dominaram a maior parte da Ásia Menor e dos Bálcãs." },
+      { h: "A conquista de Constantinopla", p: "Em 1453, o sultão Mehmed II tomou Constantinopla, pondo fim ao Império Bizantino. A cidade, hoje Istambul, virou a capital otomana e o ponto de partida de um longo período de conquistas. Selim I, o Severo (1512–1520), anexou o Egito, a Síria, a Arábia ocidental e parte da Pérsia safávida; com a Palestina e a Grécia, os otomanos passaram a dominar quase todo o antigo Império Romano do Oriente." },
+      { h: "Suleiman, o Magnífico", p: "Com Suleiman (1520–1566), o império chegou ao auge. Em 1526, na Batalha de Mohács, venceu os húngaros, matou o rei Luís II e grande parte da nobreza e incorporou dois terços da Hungria; em 1529, cercou Viena pela primeira vez. No Oriente era chamado de 'Legislador', pois reorganizou as leis, e patrocinou mesquitas, palácios, hospitais e escolas, muitas obras do arquiteto Sinan. Era também poeta e ourives." },
+      { h: "Barba Ruiva e o maior império do mundo", p: "Com o almirante Hayreddin, o 'Barba Ruiva' dos europeus, Suleiman dominou o Mediterrâneo oriental. Em meados do século XVI, o império ia da Argélia ao Golfo Pérsico e englobava grande parte do Oriente Médio e da Europa Oriental; Burns o considera então o maior e mais poderoso império do mundo." },
+      { h: "Lepanto (1571)", p: "A primeira grande derrota otomana foi na Batalha de Lepanto, na costa da Grécia, em 1571: a frota da Santa Liga (Veneza, Espanha, Estados Papais, Gênova e outros) destruiu ou capturou cerca de 200 navios turcos. Mas o efeito durou pouco: os otomanos reconstruíram a frota e dominaram o leste do Mediterrâneo por mais um século." },
+      { h: "Rebeliões, Cáucaso e Creta", p: "Províncias governadas por sultões fracos começaram a se rebelar, mas o exército ainda conseguia contê-las. Murad III (1574–1595) conquistou o Azerbaijão e o Cáucaso, perdidos no início do século XVII junto com o Iraque. Na longa guerra com Veneza (1645–1669), a frota veneziana chegou a ameaçar Constantinopla, mas os otomanos venceram e tomaram Creta (Burns cita Chipre, conquistada antes, em 1571)." },
+      { h: "Viena (1683) e o 'doente da Europa'", p: "Em 1683, cerca de 150 mil soldados otomanos cercaram Viena por dois meses, mas foram derrotados por uma força europeia comandada pelo rei polonês João III Sobieski. Foi o fim da expansão otomana na Europa. Pressionados pela Áustria e pela Rússia, os turcos cederam muitos territórios europeus. No século XIX, o império ganhou o apelido de 'o doente da Europa', atribuído ao czar Nicolau I (1853)." },
+    ],
+    ["'Otomano' vem de Osman.", "Constantinopla virou Istambul após 1453.", "Suleiman era chamado de 'o Legislador'.", "Viena (1683) marcou o fim da expansão otomana."], ["burns", "anderson"]),
+
+  t("imo-safavidas", "Pérsia (atual Irã)", "O Império Safávida da Pérsia", "1501–1736", oriente, cob,
+    "Os safávidas fizeram do xiismo a religião do Irã e desenharam um Estado com fronteiras próximas às de hoje, com Isfahan como joia do mundo islâmico.",
+    [
+      { h: "Ismail I e o xiismo", p: "Os safávidas vinham da região de Ardabil e tiravam o nome do fundador da ordem religiosa, Safi al-Din. Em 1501, seu líder, Ismail I, proclamou-se xá (rei) da Pérsia. Em dez anos controlou todo o país e as províncias de Bagdá e Mossul, e impôs o xiismo a regiões antes sunitas. A dinastia (1501–1736) deu ao Irã o xiismo, que permanece até hoje, e fronteiras parecidas com as atuais." },
+      { h: "Guerra com otomanos e usbeques", p: "Em 1514, Ismail foi derrotado pelo sultão otomano Selim I na Batalha de Chaldiran. Em guerra com os otomanos sunitas a oeste e com os usbeques a leste, os safávidas perderam Bagdá e o Curdistão e mudaram a capital para o interior, primeiro Qazvin e depois, com Abbas I, Isfahan." },
+      { h: "Abbas I, o Grande", p: "Abbas I (1588–1629), um dos maiores xás da história, criou um exército permanente, expulsou os usbeques, recuperou terras tomadas pelos otomanos e, em 1622, com ajuda inglesa, retomou a ilha de Ormuz dos portugueses." },
+      { h: "Isfahan e os tapetes persas", p: "Com vitórias militares e boa administração, Abbas uniu a Pérsia, incentivou o comércio com o Ocidente, as artes e as manufaturas, como os famosos tapetes persas, e fez do país uma grande potência. Isfahan, com mesquitas amplas, minaretes e pavilhões luxuosos, tornou-se o principal centro arquitetônico do mundo islâmico ('Isfahan é metade do mundo', dizia um ditado persa)." },
+      { h: "Declínio", p: "Depois de Abbas, os safávidas entraram em lento declínio. Foram derrotados pelos afegãos em 1722, e em 1736 o general Nader Xá tomou o trono." },
+    ],
+    ["O Irã é xiita desde os safávidas.", "Xá quer dizer 'rei'.", "A Praça Naqsh-e Jahan, em Isfahan, é Patrimônio Mundial.", "Ormuz foi retomada dos portugueses em 1622."], ["burns"]),
 
   t("imo-absolutismo", "Europa", "O Absolutismo Monárquico", "Séculos XVI–XVIII", cap5, mus,
     "Nos Estados Nacionais, os reis concentraram em suas mãos todos os poderes — e filósofos criaram teorias para justificar isso.",

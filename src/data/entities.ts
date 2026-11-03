@@ -64,6 +64,7 @@ export const ENTITIES: Entity[] = [
   ...EGEU_AMERICAS_ENTITIES(),
   ...MUNDO_ANTIGO_ENTITIES(),
   ...IDADE_MEDIA_ENTITIES(),
+  ...BURNS_MOVIMENTO_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -596,7 +597,60 @@ function IDADE_MEDIA_ENTITIES(): Entity[] {
   ];
 }
 
+function BURNS_MOVIMENTO_ENTITIES(): Entity[] {
+  const ph = (t: string, caption: string): EntityMedia => ({ url: `https://placehold.co/600x400?text=${encodeURIComponent(t)}`, caption: caption + " Imagem provisória." });
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("tugril", "Tugril Beg", ["Tugril Beg"], "Fundador do Império Seljúcida, nomeado sultão pelo califa abássida em Bagdá (1055).", [], [ph("Torre de Tugril", "Torre de Tugril (séc. XII), Ray (Irã).")], "government"),
+    p("alp-arslan", "Alp Arslan", ["Alp Arslan"], "Sultão seljúcida (1063–1072) que venceu os bizantinos em Manzikert e capturou o imperador Romano IV.", [], [ph("Alp Arslan", "Miniatura de Alp Arslan com Romano IV (séc. XV). Biblioteca Nacional da França.")], "government"),
+    p("manzikert", "Batalha de Manzikert", ["Batalha de Manzikert"], "Vitória seljúcida sobre Bizâncio em 1071, no leste da Anatólia, que abriu a Ásia Menor aos turcos.", [], [ph("Manzikert", "Iluminura da Batalha de Manzikert, 'Des cas des nobles hommes' (séc. XV). BnF.")], "event"),
+    p("omar-khayyam", "Omar Khayyam", ["Omar Khayyam"], "Matemático, astrônomo e poeta persa (1048–1131), autor do Rubaiyat e reformador do calendário persa.", [], [ph("Túmulo de Khayyam", "Mausoléu de Omar Khayyam, Nishapur (Irã).")], "person"),
+    p("urbano-ii", "Urbano II", ["Urbano II"], "Papa (1088–1099) que convocou a Primeira Cruzada no Concílio de Clermont, em 1095.", [], [ph("Concílio de Clermont", "Urbano II em Clermont, iluminura do Livre des Passages d'Outre-mer (c. 1490). BnF.")], "person"),
+    p("ricardo-i", "Ricardo Coração de Leão", ["Ricardo I, 'Coração", "Ricardo Coração de Leão"], "Rei da Inglaterra (1189–1199) que liderou a Terceira Cruzada e enfrentou Saladino.", ["Passou só cerca de seis meses de seu reinado na Inglaterra."], [ph("Túmulo de Ricardo I", "Efígie de Ricardo I na Abadia de Fontevraud (França).")], "government"),
+    p("barba-ruiva-frederico", "Frederico I Barba Ruiva", ["Frederico I, 'Barba Ruiva'", "Frederico Barba-Ruiva"], "Imperador do Sacro Império (1155–1190) que morreu afogado num rio da Anatólia a caminho da Terceira Cruzada.", [], [ph("Frederico I", "Frederico Barba Ruiva como cruzado, miniatura (1188). Biblioteca do Vaticano.")], "government"),
+    p("acre", "Acre", ["capturaram Acre", "caiu Acre"], "Porto da Palestina (atual Akko, Israel), principal base cruzada após 1191. Sua queda, em 1291, encerrou as Cruzadas.", [], [ph("Acre", "Cidade velha de Akko (Israel). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("almoravidas", "Almorávidas", ["almorávidas"], "Dinastia berbere muçulmana (c. 1040–1147) que fundou Marrakech e dominou do Saara à Espanha.", [], [ph("Marrakech", "Mesquita Koutoubia, Marrakech (Marrocos).")], "government"),
+    p("almoadas", "Almôadas", ["almôadas"], "Dinastia berbere (1121–1269) que sucedeu os almorávidas e governou o Magreb e Al-Andalus até Las Navas de Tolosa.", [], [ph("Giralda", "Giralda, antigo minarete almôada de Sevilha (Espanha).")], "government"),
+    p("navas-tolosa", "Batalha de Las Navas de Tolosa", ["Las Navas de Tolosa"], "Vitória cristã sobre os almôadas em 1212, na Sierra Morena, decisiva para a Reconquista.", [], [ph("Las Navas de Tolosa", "'A Batalha de Las Navas de Tolosa', de Francisco de Paula Van Halen (1864). Senado (Madri).")], "event"),
+    p("nasridas", "Nasridas", ["nasrida"], "Última dinastia muçulmana da Península Ibérica, que governou Granada de 1238 a 1492 e construiu a Alhambra.", [], [ph("Alhambra", "Pátio dos Leões, Alhambra de Granada (Espanha). Patrimônio Mundial da UNESCO.")], "government"),
+    p("mali", "Império do Mali", ["Império do Mali"], "Império mandinga da África Ocidental (c. 1235–1600), grande produtor de ouro e senhor das rotas do Saara.", [], [ph("Djinguereber", "Mesquita de Djinguereber, Timbuctu (Mali). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("sundiata", "Sundiata Keita", ["Sundiata Keita"], "Fundador do Império do Mali (c. 1235), herói da epopeia mandinga cantada pelos griôs.", [], [ph("Epopeia de Sundiata", "Griô mandinga tocando kora, África Ocidental.")], "government"),
+    p("mansa-musa", "Mansa Musa", ["Mansa Musa"], "Imperador do Mali (c. 1312–1337) famoso pela riqueza; sua peregrinação a Meca em 1324 derrubou o preço do ouro no Cairo.", [], [ph("Atlas Catalão", "Mansa Musa no Atlas Catalão (1375). Biblioteca Nacional da França.")], "government"),
+    p("songhai", "Império Songhai", ["Songhai"], "Império da África Ocidental (c. 1464–1591), centrado em Gao, o maior império africano de sua época.", [], [ph("Túmulo de Askia", "Túmulo de Askia, Gao (Mali). Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("sonni-ali", "Sonni Ali", ["Sonni Ali"], "Primeiro grande imperador de Songhai (1464–1492), que conquistou Timbuctu e Djenné.", [], [ph("Rio Níger", "Rio Níger perto de Gao (Mali).")], "government"),
+    p("timbuctu", "Timbuctu", ["Timbuctu"], "Cidade do Mali à beira do Saara, centro comercial e de estudos islâmicos, com milhares de manuscritos antigos.", [], [ph("Manuscritos de Timbuctu", "Manuscritos do Instituto Ahmed Baba, Timbuctu (Mali).")], "civilization"),
+    p("ife", "Ifé", ["Ifé"], "Cidade sagrada dos iorubás, no sudoeste da Nigéria, famosa pelas cabeças naturalistas de latão e terracota.", [], [ph("Cabeça de Ifé", "Cabeça de latão de Ifé (séc. XIV–XV). Museu Britânico (Londres).")], "civilization"),
+    p("benim", "Reino do Benim", ["Benim"], "Reino do sul da Nigéria, com capital em Edo, famoso pelos bronzes. Saqueado pelos britânicos em 1897.", ["Não é o mesmo que o país Benim."], [ph("Bronzes do Benim", "Placa de bronze do Benim (séc. XVI). Museu Britânico (Londres).")], "civilization"),
+    p("grande-zimbabue", "Grande Zimbábue", ["Grande Zimbábue"], "Cidade de pedra dos xonas (séculos XI–XV), no atual Zimbábue, centro do comércio de ouro com o Índico.", ["Suas muralhas chegam a 11 m de altura, sem argamassa."], [ph("Grande Zimbábue", "Grande Recinto do Grande Zimbábue. Patrimônio Mundial da UNESCO.")], "civilization"),
+    p("osman", "Osman I", ["Osman"], "Fundador do Império Otomano (c. 1299–1324), bei de um pequeno emirado da Anatólia.", [], [ph("Osman I", "Retrato de Osman I, miniatura otomana (séc. XVI). Palácio Topkapi (Istambul).")], "government"),
+    p("mehmed-ii", "Mehmed II", ["Mehmed II"], "Sultão otomano (1451–1481) que conquistou Constantinopla em 1453 e a fez capital.", [], [ph("Mehmed II", "Retrato de Mehmed II por Gentile Bellini (1480). National Gallery (Londres).")], "government"),
+    p("suleiman", "Suleiman, o Magnífico", ["Suleiman"], "Sultão otomano (1520–1566) sob o qual o império chegou ao auge; venceu em Mohács e reorganizou as leis.", [], [ph("Mesquita Süleymaniye", "Mesquita de Süleymaniye, de Sinan, Istambul (Turquia).")], "government"),
+    p("hayreddin", "Hayreddin Barba Ruiva", ["Hayreddin"], "Corsário e almirante otomano (c. 1478–1546) que dominou o Mediterrâneo a serviço de Suleiman.", [], [ph("Barba Ruiva", "Retrato de Hayreddin Barbarossa (séc. XVI). Museu do Louvre (Paris).")], "person"),
+    p("lepanto", "Batalha de Lepanto", ["Batalha de Lepanto"], "Grande batalha naval (1571) em que a Santa Liga venceu a frota otomana na costa da Grécia.", ["Miguel de Cervantes lutou nela e perdeu o movimento da mão esquerda."], [ph("Lepanto", "'A Batalha de Lepanto', de Paolo Veronese (c. 1572). Galeria da Academia (Veneza).")], "event"),
+    p("viena-1683", "Cerco de Viena (1683)", ["cercaram Viena", "cercou Viena"], "Cerco otomano à capital austríaca em 1683, rompido por João III Sobieski; marcou o fim da expansão turca na Europa.", [], [ph("Sobieski em Viena", "'Sobieski em Viena', de Jan Matejko (1883). Museus Vaticanos.")], "event"),
+    p("safavidas", "Safávidas", ["safávidas"], "Dinastia persa (1501–1736) que impôs o xiismo no Irã e fez de Isfahan uma das cidades mais belas do mundo islâmico.", [], [ph("Isfahan", "Praça Naqsh-e Jahan, Isfahan (Irã). Patrimônio Mundial da UNESCO.")], "government"),
+    p("ismail-i", "Ismail I", ["Ismail I"], "Primeiro xá safávida (1501–1524), que unificou a Pérsia e impôs o xiismo.", [], [ph("Ismail I", "Retrato de Ismail I (séc. XVI). Galeria Uffizi (Florença).")], "government"),
+    p("abbas-i", "Abbas I, o Grande", ["Abbas I"], "Xá safávida (1588–1629) que reorganizou o exército, retomou Ormuz e embelezou Isfahan.", [], [ph("Abbas I", "Retrato de Abbas I por Bishandas (c. 1618). Museu Britânico (Londres).")], "government"),
+    p("isfahan", "Isfahan", ["Isfahan"], "Capital safávida desde 1598, famosa pela Praça Naqsh-e Jahan, mesquitas e pontes.", [], [ph("Isfahan", "Mesquita do Xá, Isfahan (Irã).")], "civilization"),
+  ];
+}
+
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "im-cruzadas": [
+    { kind: "myth", myth: "As Cruzadas foram apenas uma guerra religiosa de cristãos contra muçulmanos.", fact: "Também houve interesses comerciais, como o de Veneza, que desviou a 4ª Cruzada para saquear Constantinopla, cidade cristã. Judeus da Renânia e cristãos orientais também foram vítimas." },
+  ],
+  "im-mali-songhai": [
+    { kind: "myth", myth: "A África não tinha Estados nem escrita antes dos europeus.", fact: "Mali e Songhai tinham governos organizados, exércitos e moedas, e Timbuctu guardava milhares de manuscritos em árabe sobre direito, astronomia e medicina." },
+  ],
+  "im-africa-reinos": [
+    { kind: "myth", myth: "O Grande Zimbábue foi construído por fenícios ou árabes.", fact: "Essa ideia foi espalhada por colonos europeus no século XIX. A arqueologia mostra que a cidade foi erguida pelos ancestrais do povo xona." },
+  ],
+  "imo-otomanos": [
+    { kind: "nomenclature", wrong: "Turcos (para todo o Império Otomano)", right: "Otomanos", why: "O império reunia turcos, árabes, gregos, armênios, eslavos, judeus e outros povos; 'otomano' indica a dinastia, não uma etnia." },
+  ],
+  "imo-consequencias-coloniais": [
+    { kind: "nomenclature", wrong: "Escravos", right: "Pessoas escravizadas", why: "A expressão lembra que a escravidão foi imposta a pessoas livres, e não uma condição natural delas." },
+  ],
   "im-segundas-invasoes": [
     { kind: "myth", myth: "Os vikings usavam capacetes com chifres.", fact: "Nenhum capacete viking com chifres foi encontrado. A imagem nasceu no século XIX, com figurinos de ópera e pinturas românticas." },
     { kind: "myth", myth: "Os vikings eram apenas saqueadores.", fact: "Também eram agricultores, artesãos e grandes comerciantes, com rotas que iam de Dublin a Bagdá." },
