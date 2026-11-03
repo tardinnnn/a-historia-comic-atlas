@@ -61,6 +61,7 @@ export const ENTITIES: Entity[] = [
   ...LOCAL_ENTITIES(),
   ...ANTIGA_ENTITIES(),
   ...EXTREMO_ORIENTE_ENTITIES(),
+  ...EGEU_AMERICAS_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -421,7 +422,48 @@ function EXTREMO_ORIENTE_ENTITIES(): Entity[] {
   ];
 }
 
+function EGEU_AMERICAS_ENTITIES(): Entity[] {
+  const ph = (t: string, caption: string): EntityMedia => ({ url: `https://placehold.co/600x400?text=${encodeURIComponent(t)}`, caption: caption + " Imagem provisória." });
+  const cnossos = ph("Palácio de Cnossos", "Ruínas restauradas do Palácio de Cnossos, perto de Heraklion (Creta).");
+  const touro = ph("Afresco do Salto do Touro", "Afresco do salto sobre o touro, de Cnossos (c. 1450 a.C.). Acervo: Museu Arqueológico de Heraklion.");
+  const lineara = ph("Linear A", "Tabuleta de argila com escrita Linear A, de Hagia Triada. Acervo: Museu Arqueológico de Heraklion.");
+  const evans = ph("Arthur Evans", "Retrato de Sir Arthur Evans, por William Richmond (1907). Acervo: Museu Ashmolean (Oxford).");
+  const thera = ph("Akrotiri - Santorini", "Sítio de Akrotiri, cidade soterrada pela erupção de Thera, Santorini (Grécia).");
+  const agamenon = ph("Máscara de Agamenon", "Máscara funerária de ouro dita 'de Agamenon', dos túmulos de poço de Micenas (c. 1550 a.C.). Acervo: Museu Arqueológico Nacional (Atenas).");
+  const leoes = ph("Porta dos Leões - Micenas", "Porta dos Leões de Micenas (c. 1250 a.C.), Peloponeso. Sítio do Patrimônio Mundial da UNESCO.");
+  const linearb = ph("Linear B", "Tabuleta em Linear B do palácio de Pilos. Acervo: Museu Arqueológico Nacional (Atenas).");
+  const troia = ph("Troia", "Muralhas de Troia (Hisarlik, Turquia). Sítio do Patrimônio Mundial da UNESCO.");
+  const cabeca = ph("Cabeça olmeca", "Cabeça colossal olmeca nº 1 de San Lorenzo. Acervo: Museu de Antropologia de Xalapa (Veracruz, México).");
+  const laventa = ph("La Venta", "Parque-Museu La Venta, Villahermosa (Tabasco, México), com esculturas trazidas do sítio olmeca.");
+  const chavin = ph("Chavín de Huántar", "Templo de Chavín de Huántar, Áncash (Peru). Sítio do Patrimônio Mundial da UNESCO.");
+  const lanzon = ph("Lanzón", "Monólito Lanzón, nas galerias de Chavín de Huántar (Peru).");
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("minoicos", "Minoicos", ["minoicos", "minoica"], "Civilização da ilha de Creta (c. 3000–1450 a.C.), a primeira da Europa. Rica pelo comércio marítimo, construiu grandes palácios e criou a escrita Linear A.", ["O nome vem do lendário rei Minos, dado por Arthur Evans."], [cnossos, touro], "civilization"),
+    p("cnossos", "Cnossos", ["Cnossos"], "Maior palácio minoico, em Creta, descoberto em 1900 por Arthur Evans. É associado ao labirinto do Minotauro.", ["Parte do palácio foi reconstruída em concreto por Evans, o que ainda gera polêmica."], [cnossos, touro], "civilization"),
+    p("arthur-evans", "Arthur Evans", ["Arthur Evans"], "Arqueólogo inglês (1851–1941) que escavou Cnossos a partir de 1900 e revelou ao mundo a civilização minoica.", ["Criou os nomes 'minoico', 'Linear A' e 'Linear B'."], [evans], "person"),
+    p("minotauro", "Minotauro", ["Minotauro"], "Monstro da lenda grega, metade homem e metade touro, preso no labirinto do rei Minos em Creta e morto por Teseu.", ["O touro era sagrado para os minoicos."], [touro], "text"),
+    p("linear-a", "Linear A", ["Linear A"], "Escrita de sinais silábicos dos minoicos, usada em Creta. Ainda não foi decifrada.", [], [lineara], "text"),
+    p("thera", "Erupção de Thera", ["Thera"], "Enorme erupção vulcânica na ilha de Thera (Santorini), datada por Burns em c. 1500 a.C. e por estudos recentes em c. 1600 a.C. Provocou um maremoto que devastou o litoral de Creta.", ["Soterrou a cidade de Akrotiri, a 'Pompeia do Egeu'."], [thera], "disaster"),
+    p("micenicos", "Micênicos (aqueus)", ["micênicos"], "Povo guerreiro e comerciante da Grécia continental (c. 1600–1120 a.C.), com cidades fortificadas como Micenas, Tirinto e Pilos.", ["Usavam a escrita Linear B, uma forma antiga de grego."], [leoes, agamenon], "civilization"),
+    p("micenas", "Micenas", ["Micenas"], "Cidadela fortificada na planície de Argos que deu nome à civilização micênica. Famosa pela Porta dos Leões e pelos túmulos de poço.", ["A lenda a liga ao rei Agamenon."], [leoes, agamenon], "civilization"),
+    p("pilos", "Pilos", ["Pilos"], "Cidade micênica no Peloponeso. Seu palácio guardava centenas de tabuletas em Linear B.", [], [linearb], "civilization"),
+    p("linear-b", "Linear B", ["Linear B"], "Escrita dos micênicos, adaptada da Linear A para uma forma antiga de grego. Foi decifrada em 1952 por Michael Ventris.", ["Os textos citam Zeus, Poseidon e outros deuses gregos."], [linearb], "text"),
+    p("troia", "Troia", ["Troia"], "Cidade na costa egeia da Anatólia (atual Turquia), cenário da guerra narrada por Homero na Ilíada.", ["Heinrich Schliemann escavou o sítio de Hisarlik a partir de 1870."], [troia], "civilization"),
+    p("olmecas", "Olmecas", ["olmecas", "olmeca"], "Primeira civilização da Mesoamérica (c. 1500–400 a.C.), nas terras baixas do golfo do México. Criou cabeças colossais de pedra e um estilo artístico ligado ao jaguar.", ["Sua língua é desconhecida."], [cabeca], "civilization"),
+    p("la-venta", "La Venta", ["La Venta"], "Grande sítio cerimonial olmeca, no atual estado de Tabasco (México), com pirâmide de terra e cabeças colossais. Durou até cerca de 400 a.C.", [], [laventa, cabeca], "civilization"),
+    p("chavin", "Chavín de Huántar", ["Chavín de Huántar"], "Centro cerimonial nos Andes do Peru, sede da civilização chavín (c. 900–200 a.C.) e provável centro de peregrinação.", ["Ali foram achadas cerca de duzentas esculturas de pedra."], [chavin, lanzon], "civilization"),
+  ];
+}
+
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "ia-grecia-origens": [
+    { kind: "myth", myth: "A erupção de Thera destruiu de vez a civilização minoica e deu origem à lenda de Atlântida.", fact: "Creta se recuperou da erupção e continuou próspera por gerações; o fim veio com o domínio micênico, por volta de 1450 a.C. A ligação com Atlântida é só uma hipótese." },
+    { kind: "myth", myth: "A Guerra de Troia aconteceu como Homero conta na Ilíada.", fact: "Escavações mostram que Troia existiu e foi destruída mais de uma vez, mas não há prova de uma guerra de dez anos. Burns lembra que Homero provavelmente exagerou muito a expedição." },
+  ],
+  "ia-olmecas-chavin": [
+    { kind: "nomenclature", wrong: "Olmecas (nome que eles usavam)", right: "Olmecas, nome dado pelos arqueólogos", why: "'Olmeca' vem do náuatle dos astecas e significa 'povo da terra da borracha'. Não se sabe como eles se chamavam, nem que língua falavam." },
+  ],
   "ia-india": [
     { kind: "myth", myth: "Os arianos invadiram e destruíram a civilização do Indo.", fact: "O declínio das cidades do Indo começou por volta de 1900 a.C., antes da chegada dos arianos. Hoje se fala em migrações graduais, e não em uma grande invasão; clima, rios e solo pesaram mais." },
     { kind: "nomenclature", wrong: "Raça ariana", right: "Povos indo-arianos (grupo de línguas)", why: "'Ariano' indica quem falava línguas indo-arianas, como o sânscrito. A ideia de uma 'raça ariana' superior foi inventada no século XIX e usada pelo nazismo." },
