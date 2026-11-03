@@ -1,4 +1,4 @@
-export type EntityType = "person" | "government" | "party" | "civilization" | "tribe" | "event" | "disaster" | "biology";
+export type EntityType = "person" | "government" | "party" | "civilization" | "tribe" | "event" | "disaster" | "biology" | "text";
 
 export type EntityMedia = { url: string; caption: string };
 
@@ -60,6 +60,7 @@ export const ENTITIES: Entity[] = [
   ...REPUBLICA_ENTITIES(),
   ...LOCAL_ENTITIES(),
   ...ANTIGA_ENTITIES(),
+  ...EXTREMO_ORIENTE_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -390,7 +391,45 @@ function ANTIGA_ENTITIES(): Entity[] {
   ];
 }
 
+function EXTREMO_ORIENTE_ENTITIES(): Entity[] {
+  const ph = (t: string, caption: string): EntityMedia => ({ url: `https://placehold.co/600x400?text=${encodeURIComponent(t)}`, caption: caption + " Imagem provisória." });
+  const rei = ph("Rei-Sacerdote", "Estátua do 'Rei-Sacerdote' de Mohenjo-Daro (c. 2000 a.C.), em pedra-sabão. Acervo: Museu Nacional do Paquistão (Karachi).");
+  const mohenjo = ph("Mohenjo-Daro", "Ruínas de Mohenjo-Daro e o Grande Banho, província de Sindh (Paquistão). Sítio do Patrimônio Mundial da UNESCO.");
+  const selo = ph("Selo do Indo", "Selo de pedra-sabão com unicórnio e sinais da escrita do Indo. Acervo: Museu Nacional de Nova Délhi.");
+  const dholavira = ph("Dholavira", "Reservatórios e cidadela de Dholavira, Gujarat (Índia). Sítio do Patrimônio Mundial da UNESCO.");
+  const rigveda = ph("Rigveda", "Manuscrito do Rigveda em sânscrito (devanágari, séc. XIX). Acervo: Instituto Bhandarkar (Pune), Memória do Mundo da UNESCO.");
+  const osso = ph("Osso oracular", "Casco de tartaruga com inscrição oracular da dinastia Shang (c. 1200 a.C.). Acervo: Museu Nacional da China (Pequim).");
+  const bronze = ph("Bronze Shang", "Vaso ritual de bronze (ding) da dinastia Shang. Acervo: Museu de Xangai.");
+  const yinxu = ph("Yinxu - Anyang", "Sítio de Yinxu, última capital Shang, em Anyang (Henan). Sítio do Patrimônio Mundial da UNESCO.");
+  const erlitou = ph("Erlitou", "Sítio de Erlitou (Henan), associado por parte dos arqueólogos à dinastia Xia.");
+  const zhou = ph("Bronze Zhou", "Vaso de bronze com inscrição da dinastia Zhou Ocidental. Acervo: Museu de Baoji (Shaanxi).");
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("harappa", "Harappa", ["Harappa"], "Uma das maiores cidades da civilização do Vale do Indo, no atual Paquistão, com 30 a 40 mil habitantes. Deu nome à 'civilização harappiana'.", ["Foi o primeiro sítio da civilização do Indo a ser identificado, na década de 1920."], [selo], "civilization"),
+    p("mohenjo-daro", "Mohenjo-Daro", ["Mohenjo-Daro"], "Grande cidade do Vale do Indo, no atual Paquistão, famosa pelas ruas em grade, pelas casas de tijolo cozido e pelos esgotos que corriam sob as ruas.", ["Quase todas as casas tinham vaso sanitário ligado ao esgoto.", "O 'Grande Banho' é uma das construções mais conhecidas."], [mohenjo, rei], "civilization"),
+    p("dholavira", "Dholavira", ["Dholavira"], "Cidade do Vale do Indo no atual estado de Gujarat (Índia), conhecida pelos reservatórios de água escavados na rocha.", [], [dholavira], "civilization"),
+    p("arianos", "Arianos (indo-arianos)", ["arianos"], "Povos da Ásia Central, falantes de uma forma antiga de sânscrito, que chegaram ao Norte da Índia por volta de 1500 a.C. Criavam cavalos e gado e viviam em tribos.", ["'Ariano' significava 'nobre'.", "Hoje o termo designa um grupo linguístico, não uma raça."], [rigveda], "tribe"),
+    p("vedas", "Vedas", ["Vedas"], "Quatro livros sagrados escritos em sânscrito durante a Era Védica (c. 1500–800 a.C.), considerados os antecessores históricos do hinduísmo.", ["São o Rigveda, o Samaveda, o Yajurveda e o Atharvaveda."], [rigveda], "text"),
+    p("rigveda", "Rigveda", ["Rigveda"], "O mais antigo dos Vedas: hinos aos deuses Indra, Agni e Surya. É a principal fonte sobre a vida dos arianos.", [], [rigveda], "text"),
+    p("xia", "Dinastia Xia", ["Xia"], "Primeira dinastia chinesa citada pela tradição, que teria surgido por volta de 2100 a.C. no vale do rio Amarelo. Sua existência ainda é discutida.", ["Alguns arqueólogos a associam ao sítio de Erlitou."], [erlitou], "government"),
+    p("shang", "Dinastia Shang", ["Shang"], "Dinastia chinesa (c. 1600–1046 a.C.; 1766 a.C. pela data tradicional) conhecida pelos bronzes, pelo jade e pelos ossos oraculares, origem da escrita chinesa.", ["O reino teria cerca de 650 mil km²."], [bronze, osso], "government"),
+    p("anyang", "Anyang", ["Anyang"], "Cidade da província de Henan, na China, onde fica Yinxu, a última capital da dinastia Shang.", ["Ali foram achados milhares de ossos oraculares."], [yinxu], "civilization"),
+    p("ossos-oraculares", "Ossos oraculares", ["ossos oraculares"], "Cascos de tartaruga e ossos de animais que os Shang aqueciam para prever o futuro. As rachaduras eram lidas e as perguntas e respostas eram gravadas neles.", ["São os registros mais antigos da escrita chinesa.", "Mais de 100 mil peças já foram encontradas."], [osso], "text"),
+    p("zhou", "Dinastia Zhou", ["Zhou"], "Dinastia chinesa (c. 1046–256 a.C.), a mais longa da história do país. Criou a ideia do 'Mandato do Céu' e viu nascer o confucionismo e o taoísmo.", ["Em 771 a.C. a capital passou de Hao para Luoyang."], [zhou], "government"),
+    p("luoyang", "Luoyang", ["Luoyang"], "Cidade às margens do rio Amarelo que se tornou capital dos Zhou em 771 a.C. Depois foi capital de várias outras dinastias.", [], [zhou], "civilization"),
+    p("cinco-classicos", "Cinco Clássicos", ["Cinco Clássicos"], "Conjunto de obras reunidas na época Zhou (poesia, história, ritos, adivinhação e crônicas) que formam a base do ensino confucionista.", ["Incluem o Livro das Mutações (I Ching) e o Livro das Odes."], [zhou], "text"),
+  ];
+}
+
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "ia-india": [
+    { kind: "myth", myth: "Os arianos invadiram e destruíram a civilização do Indo.", fact: "O declínio das cidades do Indo começou por volta de 1900 a.C., antes da chegada dos arianos. Hoje se fala em migrações graduais, e não em uma grande invasão; clima, rios e solo pesaram mais." },
+    { kind: "nomenclature", wrong: "Raça ariana", right: "Povos indo-arianos (grupo de línguas)", why: "'Ariano' indica quem falava línguas indo-arianas, como o sânscrito. A ideia de uma 'raça ariana' superior foi inventada no século XIX e usada pelo nazismo." },
+  ],
+  "ia-china": [
+    { kind: "myth", myth: "A dinastia Xia está comprovada como a primeira dinastia chinesa.", fact: "Não há textos da própria época que citem os Xia. Os arqueólogos discutem se o sítio de Erlitou corresponde a ela; os primeiros registros escritos são dos Shang." },
+    { kind: "myth", myth: "O feudalismo chinês dos Zhou era igual ao europeu.", fact: "Havia senhores locais e laços de lealdade, mas baseados em parentesco e rituais, não em contratos de vassalagem como na Europa medieval. Por isso muitos historiadores evitam a palavra 'feudal'." },
+  ],
   "ia-mesopotamia-povos": [
     { kind: "myth", myth: "Os Jardins Suspensos da Babilônia são um fato comprovado.", fact: "Nenhuma escavação na Babilônia encontrou vestígios seguros dos jardins, e os textos babilônicos não os citam. Alguns pesquisadores acham que ficavam em Nínive." },
     { kind: "myth", myth: "As Dez Tribos de Israel desapareceram misteriosamente.", fact: "A deportação pelos assírios sob Sargão II é histórica. Os deportados se misturaram a outros povos do império; o 'desaparecimento' é uma lenda posterior." },
