@@ -692,6 +692,7 @@ function BURNS_MUNDO_MOVIMENTO_2_ENTITIES(): Entity[] {
 }
 
 export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  ...BURNS_REV_CARDS,
   "im-mongois": [
     { kind: "myth", myth: "Os mongóis eram só bárbaros destruidores.", fact: "Foram muito violentos, mas também protegeram a Rota da Seda, criaram um correio a cavalo e toleravam várias religiões. A chamada Pax Mongolica ligou a China à Europa." },
   ],
