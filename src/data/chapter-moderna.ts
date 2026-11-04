@@ -5,6 +5,7 @@ import americas from "@/assets/c1-americas.jpg";
 import oriente from "@/assets/c1-oriente.jpg";
 import china from "@/assets/c1-china.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
+import { mergeBurnsRev, REV_MODERNA_AFTER, REV_MODERNA_EXTRA } from "@/data/burns-revolucoes";
 
 /** Idade Moderna: estudo completo (Capítulo 4 da leitura). */
 export const MODERNA_SOURCES: StudySources = {
@@ -30,7 +31,7 @@ type S = { h: string; p: string };
 const t = (id: string, region: string, title: string, period: string, bg: string, accent: string, intro: string, sections: S[], facts: string[], sources: string[]): StudyTopic =>
   ({ id, region, title, period, bg, accent, fx, intro, sections, facts, sources });
 
-export const MODERNA_TOPICS: StudyTopic[] = [
+const BASE_TOPICS: StudyTopic[] = [
   t("imo-transicao", "Europa", "Da Idade Média à Idade Moderna", "Séculos XIV–XV", cap3, mus,
     "A Idade Moderna (1453–1789) nasce das ruínas do feudalismo: cidades, comércio e reis fortes substituem aos poucos o mundo dos senhores feudais.",
     [
@@ -319,3 +320,5 @@ export const MODERNA_TOPICS: StudyTopic[] = [
     ],
     ["James Watt aperfeiçoou a máquina a vapor.", "Enclosures expulsaram camponeses para as cidades.", "Ludistas quebravam máquinas.", "Cartistas lutavam pelo voto universal masculino."], ["hobsbawm", "thompson"]),
 ];
+
+export const MODERNA_TOPICS: StudyTopic[] = mergeBurnsRev(BASE_TOPICS, REV_MODERNA_AFTER, REV_MODERNA_EXTRA);
