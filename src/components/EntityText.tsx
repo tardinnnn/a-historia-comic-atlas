@@ -30,12 +30,30 @@ export function InteractiveEntity({ id, children }: { id: string; children: Reac
   );
 }
 
-/** Destaca a primeira ocorrência de cada entidade conhecida dentro do texto. */
+const isLetter = (c?: string) => !!c && /[\p{L}\p{N}]/u.test(c);
+let cachedMatches: { id: string; m: string }[] | null = null;
+/** Termos de todas as entidades, do mais longo ao mais curto (evita "Tupi" dentro de "Tupiniquins"). */
+function matchList() {
+  if (!cachedMatches) {
+    cachedMatches = ENTITIES.flatMap((e) => e.match.map((m) => ({ id: e.id, m }))).sort((a, b) => b.m.length - a.m.length);
+  }
+  return cachedMatches;
+}
+
+/** Destaca a primeira ocorrência de cada entidade conhecida dentro do texto, só em palavras inteiras. */
 export function EntityText({ text }: { text: string }) {
   const hits: { start: number; end: number; id: string }[] = [];
-  for (const e of ENTITIES) for (const m of e.match) {
-    const i = text.indexOf(m);
-    if (i >= 0 && !hits.some((h) => i < h.end && i + m.length > h.start)) { hits.push({ start: i, end: i + m.length, id: e.id }); break; }
+  const done = new Set<string>();
+  for (const { id, m } of matchList()) {
+    if (done.has(id)) continue;
+    let i = text.indexOf(m);
+    while (i >= 0) {
+      const wordEdge = !isLetter(text[i - 1]) && !isLetter(text[i + m.length]);
+      if (wordEdge && !hits.some((h) => i < h.end && i + m.length > h.start)) {
+        hits.push({ start: i, end: i + m.length, id }); done.add(id); break;
+      }
+      i = text.indexOf(m, i + 1);
+    }
   }
   hits.sort((a, b) => a.start - b.start);
   const out: ReactNode[] = [];
