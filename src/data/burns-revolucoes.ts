@@ -5,6 +5,7 @@ import oriente from "@/assets/c1-oriente.jpg";
 import china from "@/assets/c1-china.jpg";
 import guerra from "@/assets/c1-guerra.jpg";
 import type { StudyTopic } from "@/data/chapter-types";
+import { AMERICAS_MODERNA_EXTRA, AMERICAS_CONTEMP_EXTRA, AMERICAS_CONTEMP_AFTER } from "@/data/burns-americas-oceania";
 
 /**
  * Burns — "Revoluções e Imperialismo Europeu (1700–1900)".
@@ -90,6 +91,7 @@ export const REV_MODERNA_AFTER: Record<string, StudyTopic[]> = {
 };
 
 export const REV_MODERNA_EXTRA: Record<string, S[]> = {
+  ...AMERICAS_MODERNA_EXTRA,
   "imo-iluminismo": [
     { h: "Raízes científicas", p: "Segundo Burns, a Era da Razão nasceu do desenvolvimento científico do século XVII, sobretudo com o filósofo e matemático francês René Descartes (1596–1650) e, depois, com o inglês Isaac Newton (1642–1727), cujas leis da gravitação e do movimento mostraram que a natureza segue regras que a razão pode descobrir." },
     { h: "Smith, Hume e Paine", p: "Na Grã-Bretanha, o escocês Adam Smith defendeu o liberalismo econômico, e David Hume, o empirismo — o conhecimento vem da experiência. O escritor e ativista Thomas Paine escreveu a favor da independência norte-americana (Senso Comum, 1776) e da Revolução Francesa (Os Direitos do Homem, 1791)." },
@@ -198,10 +200,11 @@ export const REV_CONTEMP_AFTER: Record<string, StudyTopic[]> = {
   "ic-revolucoes-liberais": [CRIMEIA],
   "ic-eua-xix": [TRAFICO],
   "ic-ideologias": [MIGRACOES, EXPLORADORES],
-  "ic-imperialismo": [SUL_AFRICA, INDIA, OPIO, MEIJI],
+  "ic-imperialismo": [SUL_AFRICA, INDIA, OPIO, MEIJI, ...AMERICAS_CONTEMP_AFTER],
 };
 
 export const REV_CONTEMP_EXTRA: Record<string, S[]> = {
+  ...AMERICAS_CONTEMP_EXTRA,
   "ic-revolucao-francesa": [
     { h: "Um paradigma da Velha Europa", p: "Segundo Burns, a França pré-revolucionária era o modelo do Antigo Regime: Luís XV e Luís XVI, sucessores do Rei-Sol, não fizeram reformas convincentes e continuaram a viver em esplendor. A aristocracia e o clero tinham isenções fiscais, enquanto a burguesia e os pobres sustentavam o país. Guerras caras — como o apoio à independência dos EUA — levaram à falência do Estado, e as péssimas colheitas dos anos 1780 elevaram o preço do pão." },
     { h: "Dos Estados Gerais à Bastilha", p: "Em 1789, o rei convocou os Estados Gerais, que não se reuniam desde 1614. Como nobreza e clero podiam vencer o Terceiro Estado na votação por ordem, os deputados burgueses se proclamaram Assembleia Nacional. Em 14 de julho de 1789, uma multidão tomou a prisão da Bastilha, em Paris, e revoltas camponesas (o 'Grande Medo') se espalharam pelo país. A Assembleia aboliu os privilégios feudais e aprovou a Declaração dos Direitos do Homem e do Cidadão." },
