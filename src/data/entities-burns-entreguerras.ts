@@ -1,0 +1,44 @@
+import type { Entity, EntityMedia, EntityType, MythCard, NomenclatureCard } from "@/data/entities";
+
+/** Fichas clicáveis e quadros do trecho de Burns sobre Américas e Oceania (1900–1945). */
+export function BURNS_ENTREGUERRAS_ENTITIES(): Entity[] {
+  const ph = (t: string, caption: string): EntityMedia => ({ url: `https://placehold.co/600x400?text=${encodeURIComponent(t)}`, caption: caption + " Imagem provisória." });
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media: EntityMedia[], type: EntityType): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    // Estados Unidos
+    p("henry-ford", "Henry Ford", ["Henry Ford"], "Industrial norte-americano (1863–1947) que popularizou o automóvel com o Modelo T (1908) e a linha de montagem móvel (1913).", ["Mais de 15 milhões de Modelos T foram vendidos até 1927.", "Pagava 5 dólares por dia, o dobro da média, para reter operários."], [ph("Ford Modelo T", "Ford Modelo T (1910). The Henry Ford Museum (Dearborn).")], "person"),
+    p("franklin-roosevelt", "Franklin D. Roosevelt", ["Franklin D. Roosevelt", "Roosevelt"], "32º presidente dos EUA (1933–1945), do Partido Democrata; lançou o New Deal e conduziu o país na Segunda Guerra Mundial.", ["Único presidente eleito quatro vezes.", "Teve paralisia nas pernas desde 1921."], [ph("FDR", "Fotografia de Franklin D. Roosevelt (1933). Biblioteca Presidencial FDR.")], "person"),
+    p("new-deal", "New Deal", ["New Deal"], "Conjunto de programas do governo Roosevelt (1933–1939) contra a Depressão: obras públicas, frentes de trabalho, regulação bancária e a Lei de Seguridade Social (1935).", ["A expressão significa 'novo acordo' ou 'nova distribuição de cartas'."], [ph("New Deal", "Cartaz da Works Progress Administration (c. 1936). Biblioteca do Congresso.")], "government"),
+    // América Latina
+    p("porfirio-diaz", "Porfirio Díaz", ["Porfirio Díaz"], "General e presidente do México (1876–1911, com intervalo em 1880–1884); seu longo governo, o Porfiriato, terminou com a Revolução Mexicana.", ["Morreu exilado em Paris, em 1915."], [ph("Porfirio Díaz", "Retrato de Porfirio Díaz (c. 1910).")], "person"),
+    p("revolucao-mexicana", "Revolução Mexicana", ["Revolução Mexicana"], "Revolução e guerra civil (1910–1920) que derrubou Porfirio Díaz, envolveu líderes como Madero, Zapata, Villa e Carranza e produziu a Constituição de 1917.", ["Foi a primeira grande revolução social do século XX."], [ph("Revolução Mexicana", "Revolucionárias mexicanas, as 'adelitas' (c. 1914). Arquivo Casasola.")], "event"),
+    p("pri", "Partido Revolucionário Institucional (PRI)", ["Partido Revolucionário Institucional", "PRI"], "Partido criado em 1929 (como PNR) que governou o México sem interrupção até 2000.", ["O escritor Mario Vargas Llosa chamou o regime de 'ditadura perfeita' (1990)."], [ph("PRI", "Emblema do PRI.")], "party"),
+    p("vicente-fox", "Vicente Fox", ["Vicente Fox"], "Empresário e político do PAN, presidente do México (2000–2006); sua eleição encerrou 71 anos de governos do PRI.", [], [ph("Vicente Fox", "Fotografia de Vicente Fox (c. 2003).")], "person"),
+    p("getulio-vargas", "Getúlio Vargas", ["Getúlio Vargas", "Vargas"], "Político gaúcho (1882–1954) que governou o Brasil de 1930 a 1945 — como ditador no Estado Novo (1937–1945) — e de novo, eleito, de 1951 a 1954.", ["Criou a CLT (1943) e a CSN.", "Suicidou-se no Palácio do Catete em 1954."], [ph("Vargas", "Fotografia de Getúlio Vargas (c. 1930). CPDOC/FGV.")], "person"),
+    p("haya-de-la-torre", "Víctor Raúl Haya de la Torre", ["Víctor Raúl Haya de la Torre", "Haya de la Torre"], "Político e pensador peruano (1895–1979) que fundou a APRA em 1924, no exílio no México.", ["Passou cinco anos asilado na embaixada da Colômbia em Lima (1949–1954)."], [ph("Haya de la Torre", "Fotografia de Haya de la Torre (c. 1931).")], "person"),
+    p("apra", "Aliança Popular Revolucionária Americana (APRA)", ["Aliança Popular Revolucionária Americana", "APRA"], "Movimento fundado em 1924 contra o imperialismo norte-americano e pela unidade da 'Indo-América'; tornou-se o Partido Aprista Peruano.", ["Chegou à presidência do Peru com Alan García (1985–1990 e 2006–2011)."], [ph("APRA", "Emblema do Partido Aprista Peruano.")], "party"),
+    p("sanchez-cerro", "Luis Sánchez Cerro", ["Luis Sánchez Cerro"], "Militar e presidente do Peru (1930–1931 e 1931–1933), assassinado em abril de 1933 por um militante aprista.", [], [ph("Sánchez Cerro", "Fotografia de Luis Sánchez Cerro (c. 1931).")], "person"),
+    p("lazaro-cardenas", "Lázaro Cárdenas", ["Lázaro Cárdenas"], "Presidente do México (1934–1940) que fez ampla reforma agrária e nacionalizou o petróleo em 1938, criando a Pemex.", ["O 18 de março é celebrado no México como dia da expropriação petrolífera."], [ph("Cárdenas", "Fotografia de Lázaro Cárdenas (c. 1938).")], "person"),
+    // Oceania
+    p("commonwealth-australia", "Commonwealth da Austrália", ["Commonwealth da Austrália"], "Federação criada em 1º de janeiro de 1901 pela união das seis colônias australianas, autônoma mas ligada à Coroa Britânica.", ["O primeiro primeiro-ministro foi Edmund Barton."], [ph("Federação", "Abertura do primeiro Parlamento federal, Tom Roberts (1903). Parlamento da Austrália.")], "government"),
+    p("canberra", "Canberra", ["Canberra"], "Capital da Austrália, planejada pelos arquitetos norte-americanos Walter Burley Griffin e Marion Mahony Griffin; fundada em 1913.", ["Foi escolhida como meio-termo entre as rivais Sydney e Melbourne."], [ph("Canberra", "Antigo Parlamento de Canberra (1927).")], "event"),
+    p("anzac", "Anzac", ["Anzac"], "Corpo de Exército Australiano e Neozelandês, formado na Primeira Guerra Mundial; seu desembarque em Galípoli (25/4/1915) deu origem ao Dia do Anzac.", ["Cerca de 8.700 australianos e 2.800 neozelandeses morreram em Galípoli."], [ph("Anzac", "Desembarque na enseada Anzac, Galípoli (1915). Australian War Memorial.")], "event"),
+    p("geracoes-roubadas", "Gerações Roubadas", ["Gerações Roubadas"], "Crianças aborígenes e das ilhas do Estreito de Torres retiradas à força de suas famílias por governos e igrejas australianos, do fim do século XIX até a década de 1970.", ["O relatório Bringing Them Home (1997) documentou os casos.", "O governo pediu desculpas oficiais em 13 de fevereiro de 2008."], [ph("Gerações Roubadas", "Memorial às Gerações Roubadas (Canberra).")], "disaster"),
+    p("michael-savage", "Michael Joseph Savage", ["Michael Joseph Savage"], "Primeiro primeiro-ministro trabalhista da Nova Zelândia (1935–1940), criador do Estado de bem-estar social neozelandês.", ["Seu retrato era pendurado em muitas casas neozelandesas."], [ph("Savage", "Fotografia de Michael Joseph Savage (c. 1935). Biblioteca Alexander Turnbull.")], "person"),
+    p("batalhao-maori", "28º Batalhão (Maori)", ["28º Batalhão"], "Unidade de voluntários maoris na Segunda Guerra Mundial, que lutou na Grécia, em Creta, no Norte da África e na Itália.", ["Teve uma das mais altas taxas de baixas e de condecorações do exército neozelandês."], [ph("Batalhão Maori", "Soldados do 28º Batalhão executam o haka no Egito (1941). Biblioteca Alexander Turnbull.")], "event"),
+  ];
+}
+
+export const BURNS_ENTREGUERRAS_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "ic-crise-1929": [
+    { kind: "myth", myth: "O New Deal acabou sozinho com a Grande Depressão.", fact: "O New Deal reduziu o desemprego e criou redes de proteção duradouras, mas a economia recaiu em 1937–1938. O pleno emprego só voltou com os enormes gastos militares da Segunda Guerra Mundial." },
+  ],
+  "ic-america-latina-1910-1945": [
+    { kind: "myth", myth: "A Revolução de 1930 foi causada pela fome no Brasil.", fact: "A crise do café pesou, mas o estopim foi político: a ruptura entre paulistas e mineiros, a eleição contestada de Júlio Prestes e o assassinato de João Pessoa." },
+    { kind: "myth", myth: "Vargas fez reforma agrária e melhorou a vida de todos os pobres.", fact: "Vargas criou leis trabalhistas e salário mínimo para os trabalhadores urbanos, mas não fez reforma agrária, e os trabalhadores rurais — maioria da população — ficaram de fora da CLT." },
+    { kind: "nomenclature", wrong: "Unificar os índios norte-americanos", right: "Unificar a 'Indo-América'", why: "A APRA chamava a América Latina de 'Indo-América' para valorizar suas raízes indígenas; seu objetivo era a unidade latino-americana contra o imperialismo dos EUA, não a dos povos indígenas da América do Norte." },
+  ],
+  "ic-australia-nova-zelandia": [
+    { kind: "myth", myth: "A Nova Zelândia ficou totalmente independente em 1947.", fact: "Em 1947 ela adotou o Estatuto de Westminster e ganhou plena soberania legislativa, mas o Parlamento britânico só perdeu todo poder sobre o país com a Lei Constitucional de 1986. O monarca britânico continua chefe de Estado." },
+  ],
+};
