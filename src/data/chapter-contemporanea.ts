@@ -7,6 +7,7 @@ import b1943 from "@/assets/bg-1943.jpg";
 import b1945 from "@/assets/bg-1945.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
+import { mergeBurnsRev, REV_CONTEMP_AFTER, REV_CONTEMP_EXTRA } from "@/data/burns-revolucoes";
 
 /** Idade Contemporânea: estudo completo (Capítulo 5 da leitura). */
 export const CONTEMP_SOURCES: StudySources = {
@@ -27,6 +28,7 @@ export const CONTEMP_SOURCES: StudySources = {
   gaddis: { book: "História da Guerra Fria", author: "John Lewis Gaddis" },
   said: { book: "A Questão da Palestina", author: "Edward Said" },
   santos: { book: "Por uma Outra Globalização", author: "Milton Santos" },
+  burns: { book: "História da Civilização Ocidental", author: "Edward McNall Burns" },
   schwab: { book: "A Quarta Revolução Industrial", author: "Klaus Schwab" },
 };
 
@@ -36,7 +38,7 @@ type S = { h: string; p: string };
 const t = (id: string, region: string, title: string, period: string, bg: string, accent: string, intro: string, sections: S[], facts: string[], sources: string[]): StudyTopic =>
   ({ id, region, title, period, bg, accent, fx, intro, sections, facts, sources });
 
-export const CONTEMP_TOPICS: StudyTopic[] = [
+const BASE_TOPICS: StudyTopic[] = [
   // 1. ERA DAS REVOLUÇÕES
   t("ic-revolucao-francesa", "França", "A Revolução Francesa", "1789–1799", cap5, red,
     "A Idade Contemporânea começa em 1789, quando a França derrubou o Antigo Regime e espalhou pelo mundo os ideais de 'Liberdade, Igualdade e Fraternidade'.",
@@ -249,3 +251,5 @@ export const CONTEMP_TOPICS: StudyTopic[] = [
     ],
     ["Lehman Brothers quebrou em 2008.", "Acordo de Paris: 2015.", "Uberização = trabalho por aplicativo sem direitos.", "Mais de 100 milhões de deslocados forçados."], ["schwab", "santos"]),
 ];
+
+export const CONTEMP_TOPICS: StudyTopic[] = mergeBurnsRev(BASE_TOPICS, REV_CONTEMP_AFTER, REV_CONTEMP_EXTRA);

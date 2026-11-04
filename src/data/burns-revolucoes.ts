@@ -137,7 +137,7 @@ const SUL_AFRICA = tc("ic-sul-africa", "Sul da África", "O Sul da África: Bôe
     { h: "Ouro, diamantes e Cecil Rhodes", p: "A descoberta de diamantes em Kimberley (1867) e de ouro no Transvaal (1886) mudou tudo. Londres era o centro financeiro do mundo e precisava de um fluxo constante de ouro. O magnata imperialista Cecil Rhodes, primeiro-ministro do Cabo, apoiou secretamente o fracassado Ataque Jameson (1895–1896) para derrubar o governo bôer do Transvaal." },
     { h: "A Guerra Anglo-Bôer (1899–1902)", p: "Os bôeres venceram as primeiras batalhas, mas foram derrotados por reforços britânicos e pela política de 'terra arrasada' de Horatio Kitchener: fazendas foram queimadas e civis bôeres e africanos foram internados em campos de concentração, onde morreram dezenas de milhares, muitas delas crianças. A paz de 1902 reconheceu a soberania britânica, e em 1910 os territórios formaram a União Sul-Africana — com direitos políticos quase só para brancos, base do futuro apartheid." },
   ],
-  ["Os bôeres falavam holandês, que deu origem ao africâner.", "Isandhlwana (1879) foi a pior derrota britânica para um exército africano.", "Ouro no Transvaal: 1886.", "União Sul-Africana: 1910."], ["burns"]);
+  ["Os bôeres falavam holandês, que deu origem ao africâner.", "Isandhlwana (1879) foi uma das piores derrotas britânicas na era colonial.", "Ouro no Transvaal: 1886.", "União Sul-Africana: 1910."], ["burns"]);
 
 const INDIA = tc("ic-india-britanica", "Sul da Ásia · Índia", "Os Britânicos na Índia", "1757–1876", oriente, mus,
   "Uma empresa comercial privada, com exército próprio, conquistou o subcontinente indiano — até que a Coroa Britânica assumiu diretamente o controle.",
