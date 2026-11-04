@@ -6,6 +6,7 @@ import china from "@/assets/c1-china.jpg";
 import guerra from "@/assets/c1-guerra.jpg";
 import type { StudyTopic } from "@/data/chapter-types";
 import { AMERICAS_MODERNA_EXTRA, AMERICAS_CONTEMP_EXTRA, AMERICAS_CONTEMP_AFTER } from "@/data/burns-americas-oceania";
+import { NOVA_ORDEM_AFTER, NOVA_ORDEM_AFTER_IMPERIALISMO } from "@/data/burns-nova-ordem";
 
 /**
  * Burns — "Revoluções e Imperialismo Europeu (1700–1900)".
@@ -200,7 +201,8 @@ export const REV_CONTEMP_AFTER: Record<string, StudyTopic[]> = {
   "ic-revolucoes-liberais": [CRIMEIA],
   "ic-eua-xix": [TRAFICO],
   "ic-ideologias": [MIGRACOES, EXPLORADORES],
-  "ic-imperialismo": [SUL_AFRICA, INDIA, OPIO, MEIJI, ...AMERICAS_CONTEMP_AFTER],
+  "ic-imperialismo": [SUL_AFRICA, INDIA, OPIO, MEIJI, ...AMERICAS_CONTEMP_AFTER, ...NOVA_ORDEM_AFTER_IMPERIALISMO],
+  ...NOVA_ORDEM_AFTER,
 };
 
 export const REV_CONTEMP_EXTRA: Record<string, S[]> = {
