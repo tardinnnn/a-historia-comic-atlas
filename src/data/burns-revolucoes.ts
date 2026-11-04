@@ -7,6 +7,7 @@ import guerra from "@/assets/c1-guerra.jpg";
 import type { StudyTopic } from "@/data/chapter-types";
 import { AMERICAS_MODERNA_EXTRA, AMERICAS_CONTEMP_EXTRA, AMERICAS_CONTEMP_AFTER } from "@/data/burns-americas-oceania";
 import { NOVA_ORDEM_AFTER, NOVA_ORDEM_AFTER_IMPERIALISMO } from "@/data/burns-nova-ordem";
+import { EUROPA_GUERRAS_EXTRA } from "@/data/burns-europa-guerras";
 
 /**
  * Burns — "Revoluções e Imperialismo Europeu (1700–1900)".
@@ -207,6 +208,7 @@ export const REV_CONTEMP_AFTER: Record<string, StudyTopic[]> = {
 
 export const REV_CONTEMP_EXTRA: Record<string, S[]> = {
   ...AMERICAS_CONTEMP_EXTRA,
+  ...EUROPA_GUERRAS_EXTRA,
   "ic-revolucao-francesa": [
     { h: "Um paradigma da Velha Europa", p: "Segundo Burns, a França pré-revolucionária era o modelo do Antigo Regime: Luís XV e Luís XVI, sucessores do Rei-Sol, não fizeram reformas convincentes e continuaram a viver em esplendor. A aristocracia e o clero tinham isenções fiscais, enquanto a burguesia e os pobres sustentavam o país. Guerras caras — como o apoio à independência dos EUA — levaram à falência do Estado, e as péssimas colheitas dos anos 1780 elevaram o preço do pão." },
     { h: "Dos Estados Gerais à Bastilha", p: "Em 1789, o rei convocou os Estados Gerais, que não se reuniam desde 1614. Como nobreza e clero podiam vencer o Terceiro Estado na votação por ordem, os deputados burgueses se proclamaram Assembleia Nacional. Em 14 de julho de 1789, uma multidão tomou a prisão da Bastilha, em Paris, e revoltas camponesas (o 'Grande Medo') se espalharam pelo país. A Assembleia aboliu os privilégios feudais e aprovou a Declaração dos Direitos do Homem e do Cidadão." },

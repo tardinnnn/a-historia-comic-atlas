@@ -5,6 +5,7 @@ import guerra from "@/assets/c1-guerra.jpg";
 import b1939 from "@/assets/bg-1939.jpg";
 import b1945 from "@/assets/bg-1945.jpg";
 import type { StudyTopic } from "@/data/chapter-types";
+import { EUROPA_AFTER_PRIMEIRA, EUROPA_AFTER_TOTALITARISMOS } from "@/data/burns-europa-guerras";
 
 /**
  * Burns — "Uma Nova Ordem Mundial (1900–1945)": Oriente Médio, África e Extremo Oriente.
@@ -101,7 +102,7 @@ export const NOVA_ORDEM_AFTER_IMPERIALISMO: StudyTopic[] = [RESISTENCIA, SA_ETIO
 
 /** Demais temas, por tema-âncora. */
 export const NOVA_ORDEM_AFTER: Record<string, StudyTopic[]> = {
-  "ic-primeira-guerra": [OTOMANO, PALESTINA],
-  "ic-totalitarismos": [JAPAO],
+  "ic-primeira-guerra": [...EUROPA_AFTER_PRIMEIRA, OTOMANO, PALESTINA],
+  "ic-totalitarismos": [...EUROPA_AFTER_TOTALITARISMOS, JAPAO],
   "ic-segunda-guerra": [GUERRA_CIVIL_CHINA, INDIA],
 };

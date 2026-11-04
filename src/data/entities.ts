@@ -1,6 +1,7 @@
 import { BURNS_REV_ENTITIES, BURNS_REV_CARDS } from "@/data/entities-burns-rev";
 import { BURNS_AMERICAS_ENTITIES, BURNS_AMERICAS_CARDS } from "@/data/entities-burns-americas";
 import { BURNS_NOVA_ORDEM_ENTITIES, BURNS_NOVA_ORDEM_CARDS } from "@/data/entities-burns-nova-ordem";
+import { BURNS_EUROPA_ENTITIES, BURNS_EUROPA_CARDS } from "@/data/entities-burns-europa";
 export type EntityType = "person" | "government" | "party" | "civilization" | "tribe" | "event" | "disaster" | "biology" | "text";
 
 export type EntityMedia = { url: string; caption: string };
@@ -72,6 +73,7 @@ export const ENTITIES: Entity[] = [
   ...BURNS_REV_ENTITIES(),
   ...BURNS_AMERICAS_ENTITIES(),
   ...BURNS_NOVA_ORDEM_ENTITIES(),
+  ...BURNS_EUROPA_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -699,6 +701,7 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
   ...BURNS_REV_CARDS,
   ...BURNS_AMERICAS_CARDS,
   ...BURNS_NOVA_ORDEM_CARDS,
+  ...BURNS_EUROPA_CARDS,
   "im-mongois": [
     { kind: "myth", myth: "Os mongóis eram só bárbaros destruidores.", fact: "Foram muito violentos, mas também protegeram a Rota da Seda, criaram um correio a cavalo e toleravam várias religiões. A chamada Pax Mongolica ligou a China à Europa." },
   ],
