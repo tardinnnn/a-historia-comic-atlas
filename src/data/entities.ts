@@ -889,7 +889,7 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
     { kind: "myth", myth: "Salvador nasceu como uma vila espontânea.", fact: "Foi a primeira cidade planejada do Brasil, com forte defesa na Cidade Alta por medo de ataques indígenas e estrangeiros." },
   ],
   "jr-descobrimento": [
-    { kind: "myth", myth: "O Brasil foi descoberto em 3 de maio.", fact: "A tradição fixou o dia da Invenção da Santa Cruz, mas a carta de Caminha confirma que a terra foi avistada em 22 de abril de 1500. A diferença não se explica só pela reforma do calendário gregoriano." },
+    { kind: "myth", myth: "O Brasil foi descoberto em 3 de maio.", fact: "A tradição fixou o dia da Invenção da Santa Cruz, mas a carta de Caminha confirma que a terra foi avistada em 22 de abril de 1500. Nem a reforma do calendário explica a diferença: com os dez dias suprimidos, 22 de abril viraria 2 de maio, e cronistas já falavam em 3 de maio antes de 1582." },
     { kind: "myth", myth: "Cabral chegou por acaso, desviado por tempestades.", fact: "O afastamento da costa africana foi a 'volta do mar', manobra planejada para aproveitar ventos e explorar terras dentro do limite do Tratado de Tordesilhas." },
     { kind: "myth", myth: "Na Idade Média, todos achavam que a Terra era plana.", fact: "Os eruditos sabiam desde a Antiguidade que a Terra era esférica. O debate com Colombo era sobre o tamanho do planeta: ele subestimou a distância até a Ásia." },
     { kind: "myth", myth: "O nome Brasil vem da ilha lendária Hy-Brasil, dos mapas medievais.", fact: "O país herdou o nome do pau-brasil. A palavra 'brasil' já designava na Europa uma madeira de tinta vermelha da Ásia, por causa da cor de brasa; a ilha lendária tem origem gaélica e não tem relação com o país." },
