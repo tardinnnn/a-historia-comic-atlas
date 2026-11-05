@@ -931,12 +931,20 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
     { kind: "myth", myth: "Os franceses vieram ao Brasil por motivos religiosos.", fact: "Embora abrigassem calvinistas e católicos, os projetos franceses eram movidos sobretudo por armadores de Dieppe e Honfleur, interessados em quebrar o monopólio do pau-brasil e das especiarias." },
     { kind: "myth", myth: "A luta contra os holandeses mostrou um nacionalismo brasileiro.", fact: "Brancos, indígenas (terço de Camarão) e negros (terço de Henrique Dias) se uniram por alianças estratégicas e pontuais, não por um sentimento nacional como o entendemos hoje." },
   ],
+  "jr-terra-habitantes": [
+    { kind: "myth", myth: "Os indígenas não trabalhavam porque eram preguiçosos.", fact: "Plantavam roças, pescavam, caçavam e construíam aldeias. O que recusavam era o trabalho escravo nos engenhos, um regime estranho e violento. A ideia de 'índio preguiçoso' serviu para justificar a escravidão africana e indígena." },
+    { kind: "myth", myth: "Os povos indígenas chegaram ao Brasil pouco antes dos portugueses.", fact: "Ribeiro achava que as grandes migrações cabiam num século. A arqueologia mostra ocupação de pelo menos 12 mil anos, como na região de Lagoa Santa (MG), onde foi achado o crânio de 'Luzia'." },
+  ],
+  "jr-capitanias": [
+    { kind: "myth", myth: "As capitanias hereditárias trouxeram o feudalismo ao Brasil.", fact: "Os donatários tinham poderes quase senhoriais, como escreve Ribeiro, mas a terra era voltada a produzir açúcar e pau-brasil para o mercado europeu, com trabalho escravo. Por isso a maioria dos historiadores fala em um sistema mercantil, e não feudal." },
+  ],
   "jr-governo-geral": [
     { kind: "myth", myth: "A briga entre o bispo Sardinha e Álvaro da Costa foi só um desentendimento religioso.", fact: "Foi uma crise política e moral profunda sobre o controle e o tratamento dado aos colonos e aos indígenas." },
     { kind: "myth", myth: "A morte do bispo pelos Caetés foi apenas uma tragédia isolada.", fact: "O episódio foi usado pela Coroa e pelos colonos para decretar 'guerra justa' e escravizar sistematicamente os Caetés." },
     { kind: "myth", myth: "Salvador nasceu como uma vila espontânea.", fact: "Foi a primeira cidade planejada do Brasil, com forte defesa na Cidade Alta por medo de ataques indígenas e estrangeiros." },
   ],
   "jr-descobrimento": [
+    { kind: "myth", myth: "Caramuru dominou os indígenas porque eles se assustaram com um tiro de espingarda.", fact: "A cena do tiro é lenda. Diogo Álvares ganhou influência pelo casamento com Paraguaçu e pelas alianças de parentesco com os Tupinambás, que contavam muito na sociedade indígena." },
     { kind: "myth", myth: "O Brasil foi descoberto em 3 de maio.", fact: "A tradição fixou o dia da Invenção da Santa Cruz, mas a carta de Caminha confirma que a terra foi avistada em 22 de abril de 1500. Nem a reforma do calendário explica a diferença: com os dez dias suprimidos, 22 de abril viraria 2 de maio, e cronistas já falavam em 3 de maio antes de 1582." },
     { kind: "myth", myth: "Cabral chegou por acaso, desviado por tempestades.", fact: "O afastamento da costa africana foi a 'volta do mar', manobra planejada para aproveitar ventos e explorar terras dentro do limite do Tratado de Tordesilhas." },
     { kind: "myth", myth: "Na Idade Média, todos achavam que a Terra era plana.", fact: "Os eruditos sabiam desde a Antiguidade que a Terra era esférica. O debate com Colombo era sobre o tamanho do planeta: ele subestimou a distância até a Ásia." },
