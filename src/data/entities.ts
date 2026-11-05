@@ -529,6 +529,19 @@ function JOANINO_ENTITIES(): Entity[] {
     p("labatut", "Pierre Labatut", ["Labatut"], "General francês contratado por D. Pedro para comandar o Exército Pacificador na Bahia (1822–1823).", ["Foi substituído por José Joaquim de Lima e Silva."], [chegada]),
     p("madeira-melo", "Inácio Luís Madeira de Melo", ["General Madeira", "Madeira de Melo"], "General português que resistiu em Salvador até deixar a cidade em 2 de julho de 1823.", [], [chegada]),
     p("grenfell", "John Pascoe Grenfell", ["Grenfell", "Grenffel"], "Oficial britânico da Marinha brasileira que obteve a adesão do Pará em 1823 fingindo anunciar uma grande esquadra.", ["Em Belém, ficou ligado à tragédia do brigue Palhaço, onde morreram centenas de presos."], [chegada]),
+    p("antonio-carlos", "Antônio Carlos Ribeiro de Andrada", ["Antônio Carlos"], "Irmão de José Bonifácio, veterano de 1817 e orador de maior prestígio da Constituinte de 1823, onde dirigiu a comissão do projeto de Constituição.", ["Foi preso e deportado para a França após a dissolução da Assembleia."], [ipiranga]),
+    p("martim-francisco", "Martim Francisco Ribeiro de Andrada", ["Martim Francisco"], "Irmão de José Bonifácio, ministro da Fazenda (1822–1823) e deputado exaltado da Constituinte.", ["Deportado com os irmãos em novembro de 1823."], [ipiranga]),
+    p("montezuma-br", "Francisco Jê Acaiaba de Montezuma", ["Jê Acaiaba de Montezuma"], "Jornalista e deputado baiano, aliado dos Andradas na Constituinte; deportado em 1823. Mais tarde foi ministro e Visconde de Jequitinhonha.", ["Adotou o nome indígena e o de Montezuma por nativismo; nasceu Francisco Gomes Brandão."], [ipiranga]),
+    p("noite-agonia", "Noite da Agonia (11–12 de novembro de 1823)", ["Noite da Agonia"], "Sessão permanente da Constituinte enquanto tropas cercavam a Assembleia; terminou com a dissolução por D. Pedro I e a prisão dos Andradas.", [], [ipiranga], "event"),
+    p("david-pamplona", "David Pamplona Corte Real", ["David Pamplona", "Pamplona"], "Boticário açoriano espancado por oficiais portugueses em 1823, acusado de escrever na Sentinela; o caso precipitou a crise da Constituinte.", [], [ipiranga]),
+    p("o-tamoio", "O Tamoio (jornal)", ["O Tamoio"], "Jornal dos Andradas (1823) que fazia oposição radical ao governo; o nome lembrava os indígenas aliados dos franceses contra os portugueses.", [], [ipiranga], "text"),
+    p("constituicao-mandioca", "Constituição da Mandioca", ["Constituição da Mandioca"], "Apelido do projeto da Constituinte de 1823, que media a renda exigida dos eleitores em alqueires de farinha de mandioca.", ["Nunca entrou em vigor."], [ipiranga], "text"),
+    p("poder-moderador", "Poder Moderador", ["Poder Moderador"], "Quarto poder da Constituição de 1824, exclusivo do imperador: nomeava senadores e ministros, dissolvia a Câmara e suspendia magistrados.", ["Inspirado no 'poder neutro' de Benjamin Constant."], [ipiranga], "government"),
+    p("paes-andrade", "Manuel de Carvalho Paes de Andrade", ["Paes de Andrade"], "Veterano de 1817 e presidente de Pernambuco que proclamou a Confederação do Equador em 2 de julho de 1824.", ["Fugiu num navio inglês e voltou ao Brasil depois de 1831."], [ipiranga]),
+    p("pais-barreto", "Francisco Pais Barreto (Marquês do Recife)", ["Pais Barreto", "Marquês do Recife"], "Senhor de engenho pernambucano nomeado presidente da província em 1824; chefiou os voluntários monarquistas contra a Confederação do Equador.", [], [ipiranga]),
+    p("lima-silva-francisco", "Francisco de Lima e Silva", ["Francisco de Lima e Silva"], "General que comandou as tropas contra a Confederação do Equador (1824); pai do futuro Duque de Caxias e depois regente do Império.", [], [ipiranga]),
+    p("tristao-araripe", "Tristão Gonçalves de Alencar Araripe", ["Tristão Gonçalves de Alencar Araripe", "Tristão Araripe"], "Líder cearense da Confederação do Equador, morto em combate em 1824. Era filho de Bárbara de Alencar.", [], [ipiranga]),
+    p("ratcliff", "João Guilherme Ratcliff", ["João Guilherme Ratcliff", "Ratcliff"], "Nascido em Portugal, participou da Confederação do Equador e foi enforcado no Rio de Janeiro em 1825.", [], [ipiranga]),
     p("revolucao-porto", "Revolução Liberal do Porto (1820)", ["Revolução do Porto"], "Movimento constitucionalista português que exigiu uma Constituição, a volta de D. João VI e a retomada do controle sobre o Brasil, levando à crise final da união luso-brasileira.", ["As Cortes de Lisboa tentaram recolonizar o Brasil."], [chegada], "event"),
   ];
 }
@@ -1090,6 +1103,8 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
   ],
   "jr-imperio-democracia": [
     { kind: "myth", myth: "A Independência do Brasil foi uma transição pacífica.", fact: "Exigiu guerras na Bahia, no Piauí, no Maranhão e na Cisplatina contra tropas portuguesas fiéis às Cortes de Lisboa." },
+    { kind: "myth", myth: "O 7 de setembro foi o ato oficial que tornou o Brasil independente.", fact: "O grito do Ipiranga não gerou nenhum documento oficial. A ruptura já vinha nos decretos e manifestos de agosto de 1822, e o novo Estado se firmou com a aclamação de 12 de outubro e a guerra de 1822–1824." },
+    { kind: "myth", myth: "A Constituição de 1824 foi votada pelos representantes do povo.", fact: "A Constituinte eleita foi dissolvida à força em novembro de 1823. A Carta de 1824 foi escrita por uma comissão escolhida pelo imperador e outorgada por ele." },
     { kind: "myth", myth: "A Confederação do Equador foi um levante isolado.", fact: "O movimento de 1824 em Pernambuco, Ceará e províncias vizinhas continuou o ideário republicano e liberal de 1817 contra o absolutismo do Poder Moderador de D. Pedro I." },
   ],
   "jr-1817-constitucionalismo": [
