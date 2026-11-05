@@ -1,7 +1,7 @@
 import bg from "@/assets/bg-cap1.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
-import { HARARI_EVOLUCAO, HARARI_POVOAMENTO, REVOLUCAO_COGNITIVA } from "@/data/harari-sapiens";
+import { HARARI_EVOLUCAO, HARARI_POVOAMENTO, REVOLUCAO_COGNITIVA, CACADORES_COLETORES } from "@/data/harari-sapiens";
 
 /** Pré-História: estudo completo (Capítulo 1 da leitura). */
 export const PRE_SOURCES: StudySources = {
@@ -52,6 +52,7 @@ export const PRE_TOPICS: StudyTopic[] = [
     sources: ["harari", "diamond", "mithen"],
   },
   REVOLUCAO_COGNITIVA,
+  CACADORES_COLETORES,
   {
     id: "paleolitico", region: "África, Europa e Ásia", title: "Paleolítico: a Idade da Pedra Lascada", period: "c. 2,5 milhões–10 mil a.C.",
     bg, accent: mus, fx,
