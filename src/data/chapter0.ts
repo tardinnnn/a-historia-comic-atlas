@@ -1,7 +1,7 @@
 import bg from "@/assets/bg-cap1.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
-import { HARARI_EVOLUCAO, HARARI_POVOAMENTO, REVOLUCAO_COGNITIVA, CACADORES_COLETORES, INUNDACAO, REVOLUCAO_AGRICOLA_SAPIENS, ORDENS_IMAGINADAS, SOBRECARGA_MEMORIA, SEM_JUSTICA_HISTORIA, SETA_HISTORIA } from "@/data/harari-sapiens";
+import { HARARI_EVOLUCAO, HARARI_POVOAMENTO, REVOLUCAO_COGNITIVA, CACADORES_COLETORES, INUNDACAO, REVOLUCAO_AGRICOLA_SAPIENS, ORDENS_IMAGINADAS, SOBRECARGA_MEMORIA, SEM_JUSTICA_HISTORIA, SETA_HISTORIA, CHEIRO_DINHEIRO, VISOES_IMPERIAIS } from "@/data/harari-sapiens";
 
 /** Pré-História: estudo completo (Capítulo 1 da leitura). */
 export const PRE_SOURCES: StudySources = {
@@ -59,6 +59,8 @@ export const PRE_TOPICS: StudyTopic[] = [
   SOBRECARGA_MEMORIA,
   SEM_JUSTICA_HISTORIA,
   SETA_HISTORIA,
+  CHEIRO_DINHEIRO,
+  VISOES_IMPERIAIS,
   {
     id: "paleolitico", region: "África, Europa e Ásia", title: "Paleolítico: a Idade da Pedra Lascada", period: "c. 2,5 milhões–10 mil a.C.",
     bg, accent: mus, fx,
