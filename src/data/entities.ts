@@ -325,6 +325,7 @@ function FORMACAO_ENTITIES(): Entity[] {
   const ph = (t: string) => `https://placehold.co/600x400?text=${encodeURIComponent(t)}`;
   const band = { url: ph("Bandeirantes"), caption: "Representação dos bandeirantes paulistas em expedição rumo ao interior — obras de Henrique Bernardelli e Benedito Calixto, Museu Paulista da USP (Museu do Ipiranga). Imagem provisória." };
   const ouro = { url: ph("Lavagem de ouro"), caption: "O trabalho de extração do ouro de aluvião nas minas do século XVIII — gravuras de Carlos Julião e Rugendas, Biblioteca Nacional / Museu da Inconfidência. Imagem provisória." };
+  const rio = { url: ph("Duguay-Trouin no Rio"), caption: "A tomada do Rio de Janeiro por Duguay-Trouin (1711), gravura francesa do século XVIII — Biblioteca Nacional da França. Imagem provisória." };
   const navio = { url: ph("Navio negreiro"), caption: "“Navio negreiro” (c. 1835), Johann Moritz Rugendas — condições do transporte transatlântico de africanos escravizados. Museu Afro Brasil. Imagem provisória." };
   const p = (id: string, name: string, match: string[], summary: string, facts: string[], media = [band], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
   return [
@@ -351,6 +352,21 @@ function FORMACAO_ENTITIES(): Entity[] {
     p("estrada-real", "Estrada Real", ["Estrada Real"], "Caminhos oficiais que ligavam as minas aos portos de Paraty e do Rio de Janeiro.", [], [ouro], "government"),
     p("tumbeiros", "Tumbeiros (navios negreiros)", ["tumbeiros", "Tumbeiros"], "Navios do tráfico transatlântico, apelidados assim pela alta mortalidade a bordo.", [], [navio], "event"),
     p("guaira", "Missões Jesuíticas (Guairá)", ["Missões Jesuíticas (Guairá)", "Guairá"], "Reduções guarani no atual Paraná, destruídas pelas bandeiras paulistas por volta de 1628–1632.", [], [band], "civilization"),
+    p("castro-caldas", "Sebastião de Castro e Caldas", ["Sebastião de Castro e Caldas", "Castro e Caldas"], "Governador de Pernambuco que elevou o Recife a vila (1710), foi ferido num atentado e fugiu para a Bahia no início da Guerra dos Mascates.", []),
+    p("bispo-alvares-costa", "D. Manuel Álvares da Costa", ["Manuel Álvares da Costa"], "Bispo de Olinda que governou Pernambuco durante a Guerra dos Mascates, oscilando entre os dois lados.", []),
+    p("joao-da-mota", "João da Mota", ["João da Mota"], "Militar que comandou a defesa do Recife leal ao rei em 1711.", []),
+    p("maia-da-gama", "João da Maia da Gama", ["João da Maia da Gama"], "Capitão-mor da Paraíba que apoiou o Recife na Guerra dos Mascates; depois governou o Maranhão.", []),
+    p("machado-mendonca", "Félix José Machado de Mendonça", ["Félix José Machado de Mendonça"], "Governador de Pernambuco que chegou em outubro de 1711 e encerrou a Guerra dos Mascates.", []),
+    p("henriques", "Terço dos Henriques", ["Henriques"], "Regimento de soldados negros criado na guerra holandesa e nomeado em homenagem a Henrique Dias.", [], [band], "government"),
+    p("amaral-coutinho", "Bento do Amaral Coutinho", ["Bento do Amaral Coutinho", "Amaral Coutinho"], "Chefe emboaba responsável pela matança de paulistas rendidos no Capão da Traição (1709).", [], [ouro]),
+    p("lencastre", "D. Fernando Martins Mascarenhas de Lencastre", ["Mascarenhas de Lencastre"], "Governador do Rio de Janeiro (1705–1709) que foi às minas durante a Guerra dos Emboabas e recuou diante de Nunes Viana.", [], [ouro]),
+    p("albuquerque-coelho", "Antônio de Albuquerque Coelho de Carvalho", ["Antônio de Albuquerque Coelho de Carvalho", "Antônio de Albuquerque"], "Governador que pacificou as minas depois da Guerra dos Emboabas e primeiro governador da capitania de São Paulo e Minas do Ouro (1709).", ["Em 1711 levou tropas de Minas para socorrer o Rio de Janeiro."], [ouro]),
+    p("amador-bueno-veiga", "Amador Bueno da Veiga", ["Amador Bueno da Veiga"], "Chefe da expedição paulista de vingança contra os emboabas no rio das Mortes (1709).", [], [ouro]),
+    p("duclerc", "Jean-François Duclerc", ["Jean-François Duclerc", "Duclerc"], "Oficial francês que atacou o Rio de Janeiro em 1710, foi derrotado, preso e assassinado em 1711.", [], [rio]),
+    p("duguay-trouin", "René Duguay-Trouin", ["René Duguay-Trouin", "Duguay-Trouin"], "Corsário e oficial francês que tomou o Rio de Janeiro em setembro de 1711 e só a devolveu mediante resgate.", ["Os armadores da expedição lucraram 92%, segundo suas memórias."], [rio]),
+    p("castro-morais", "Francisco de Castro Morais", ["Francisco de Castro Morais", "Castro Morais"], "Governador do Rio de Janeiro durante os ataques de 1710 e 1711; condenado a degredo perpétuo pela rendição da cidade.", [], [rio]),
+    p("bento-amaral-gurgel", "Bento do Amaral Gurgel", ["Bento do Amaral Gurgel"], "Comandante dos estudantes que resistiram a Duclerc no Rio de Janeiro em 1710.", [], [rio]),
+    p("maquines", "Gaspar da Costa de Ataíde (o Maquinês)", ["Gaspar da Costa de Ataíde", "Maquinês"], "Comandante da frota portuguesa no Rio que, em 1711, incendiou os próprios navios diante de Duguay-Trouin.", [], [rio]),
     p("companhia-maranhao", "Companhia de Comércio do Maranhão", ["Companhia de Comércio do Maranhão"], "Companhia criada em 1682 com o monopólio do comércio do Estado do Maranhão, incluindo o fornecimento de africanos escravizados. Seu mau serviço provocou a Revolta de Beckman.", ["Foi extinta em 1685, depois da revolta."], [band], "government"),
     p("gomes-freire-1685", "Gomes Freire de Andrade (governador do Maranhão)", ["Gomes Freire"], "Militar português que chegou a São Luís em maio de 1685, desfez sem combate a Revolta de Beckman e governou o Estado do Maranhão até 1687. Homônimo do futuro conde de Bobadela.", ["Comprou em leilão os bens confiscados de Beckman e os devolveu à família."]),
     p("jorge-sampaio", "Jorge de Sampaio", ["Jorge de Sampaio"], "Um dos líderes da Revolta de Beckman, enforcado com ele em São Luís em 1685.", []),
@@ -1014,6 +1030,8 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
     { kind: "myth", myth: "Pombal foi o libertador dos indígenas.", fact: "A lei de 1757 proibiu a escravidão indígena, mas o objetivo principal era torná-los vassalos pagadores de impostos e desmontar o poder das missões jesuíticas." },
   ],
   "jr-rebelioes-nativistas": [
+    { kind: "myth", myth: "Na Guerra dos Mascates, Olinda lutou pela independência do Brasil.", fact: "A ideia de república foi de uma minoria e logo abandonada. O conflito era local: dívidas, cargos municipais e a autonomia do Recife. Os dois lados acabaram se dizendo leais ao rei." },
+    { kind: "myth", myth: "Duguay-Trouin tomou o Rio porque a cidade não tinha defesas.", fact: "Havia fortalezas, uma frota e cerca de 3 mil homens, e Lisboa tinha avisado do ataque. A cidade caiu por erros de comando: a frota foi incendiada pelo próprio comandante, e o governador não organizou a resistência." },
     { kind: "myth", myth: "A Revolta de Beckman queria a independência do Maranhão.", fact: "Os rebeldes queriam acabar com o monopólio da Companhia e com o poder dos jesuítas sobre os indígenas, e prometiam mandar um procurador ao rei. Era uma revolta local, sem projeto de separação de Portugal." },
   ],
   "jr-formacao-bandeiras": [
