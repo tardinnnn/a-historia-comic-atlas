@@ -522,6 +522,22 @@ function LOCAL_ENTITIES(): Entity[] {
     p("brito-peixoto", "Domingos de Brito Peixoto", ["Domingos de Brito Peixoto"], "Bandeirante vicentino que fundou Laguna (SC), ponto de partida da ocupação portuguesa do extremo sul.", ["De Laguna saíram as expedições para achar um caminho por terra até Sacramento."], [sul]),
     p("acorianos", "Imigração açoriana", ["açorianos"], "Vinda de casais dos Açores e da Madeira, sobretudo entre 1748 e 1756, para povoar Santa Catarina e o Rio Grande do Sul.", ["Deixaram marcas na arquitetura, na renda de bilro e na festa do Divino."], [sul], "event"),
     p("silva-paes", "José da Silva Paes", ["José da Silva Paes"], "Brigadeiro e engenheiro militar que fundou em 1737 o presídio Jesus-Maria-José, na barra do Rio Grande, origem da cidade de Rio Grande (RS).", ["Também planejou as fortalezas da ilha de Santa Catarina."], [sul], "government"),
+    p("gedeon-morris", "Gedeon Morris de Jonge", ["Gedeon Morris de Jonge", "Gedeon Morris"], "Holandês que conheceu de perto o Estado do Maranhão e sugeriu à Companhia das Índias Ocidentais conquistá-lo.", [], [amazonas]),
+    p("berredo", "Bernardo Pereira de Berredo", ["Bernardo Pereira de Berredo"], "Governador do Maranhão (1718–1722) e autor dos Anais Históricos do Estado do Maranhão (1749).", [], [amazonas]),
+    p("wallace", "Alfred Russel Wallace", ["Alfred Russel Wallace"], "Naturalista inglês (1823–1913) que viajou pelo Amazonas entre 1848 e 1852 e formulou, junto com Darwin, a teoria da seleção natural.", [], [amazonas]),
+    p("xumbergas", "Jerônimo de Mendonça Furtado (Xumbergas)", ["Jerônimo de Mendonça Furtado", "Xumbergas"], "Governador de Pernambuco (1664–1666), deposto e preso numa procissão em 1666 e condenado a degredo na Índia.", [], [pernambuco]),
+    p("barros-rego", "André de Barros Rego", ["André de Barros Rego"], "Líder pernambucano que prendeu o governador Mendonça Furtado em 1666.", [], [pernambuco]),
+    p("papel-forte", "Papel Forte", ["Papel Forte"], "Parecer do padre Antônio Vieira (1648) que aconselhava entregar Pernambuco à Holanda para salvar o resto do império português.", [], [pernambuco], "text"),
+    p("capitao-do-mato", "Capitão do mato", ["capitães do mato", "capitão do mato"], "Caçador de escravizados fugidos, pago por captura, com amplos poderes dados pelas leis coloniais.", [], [palmares], "government"),
+    p("vasco-cesar", "Vasco Fernandes César de Meneses", ["Vasco Fernandes César de Meneses"], "Vice-rei do Brasil (1720–1735), a partir de quem todo governador-geral passou a ter o título de vice-rei.", [], [bahia]),
+    p("conde-assumar", "Conde de Assumar", ["conde de Assumar"], "D. Pedro de Almeida, governador de São Paulo e Minas (1717–1721), que reprimiu a Revolta de Vila Rica (1720).", [], [sertao]),
+    p("moncoes", "Monções", ["monções"], "Expedições fluviais que, no século XVIII, levavam gente e mercadorias de São Paulo a Cuiabá pelos rios Tietê, Paraná e Paraguai.", [], [sertao], "event"),
+    p("eschwege", "Wilhelm Ludwig von Eschwege", ["Eschwege"], "Geólogo alemão (1777–1855) que trabalhou em Minas Gerais e calculou a produção histórica de ouro do Brasil.", [], [minas]),
+    p("caldeira-brant", "Felisberto Caldeira Brant", ["Felisberto Caldeira Brant"], "Contratador dos diamantes do Tejuco (1749–1752), preso por dívidas e fraudes e morto em Lisboa.", [], [minas]),
+    p("garimpeiros", "Garimpeiros", ["garimpeiros"], "Mineradores clandestinos de diamantes que fugiam dos fiscais pelas 'grimpas' das serras; daí o nome.", [], [minas], "event"),
+    p("real-extracao", "Real Extração", ["Real Extração"], "Administração direta dos diamantes pela Coroa, criada por Pombal em 1771 no lugar dos contratos.", [], [minas], "government"),
+    p("piet-heyn", "Piet Heyn", ["Piet Heyn"], "Almirante holandês que atacou Vitória em 1625 e capturou a frota da prata espanhola em 1628.", [], [sul]),
+    p("joao-amaro", "João Amaro Maciel Parente", ["João Amaro Maciel Parente"], "Bandeirante paulista contratado pela Bahia para guerrear os povos indígenas do sertão, por volta de 1671–1673.", [], [bahia]),
   ];
 }
 
@@ -1009,6 +1025,7 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
     { kind: "nomenclature", wrong: "Fenícios (nome que eles usavam)", right: "Cananeus, ou pelo nome de cada cidade (tírios, sidônios)", why: "'Fenícia' é um nome grego, ligado à púrpura. Os próprios habitantes se identificavam pela cidade de origem." },
   ],
   "jr-historia-local": [
+    { kind: "myth", myth: "Zumbi se atirou de um penhasco para não ser capturado.", fact: "É uma lenda que Ribeiro repete. Zumbi resistiu depois da queda do quilombo de Macaco (1694) e foi morto numa emboscada em 20 de novembro de 1695, hoje Dia da Consciência Negra." },
     { kind: "myth", myth: "Palmares foi uma lenda exagerada, como escreveu João Ribeiro.", fact: "Documentos coloniais e escavações arqueológicas na Serra da Barriga confirmam um quilombo de milhares de pessoas que resistiu por quase cem anos. A visão de Ribeiro reflete o preconceito de 1900." },
     { kind: "myth", myth: "O Diretório de Pombal libertou os indígenas da Amazônia.", fact: "A lei declarava a liberdade, mas entregava as aldeias a diretores leigos que exploravam o trabalho indígena. O próprio Ribeiro a chamou de 'escravidão disfarçada'." },
     { kind: "myth", myth: "O Brasil colonial era um único país governado de Salvador.", fact: "O Estado do Maranhão respondia direto a Lisboa, e cada região teve economia e conflitos próprios. A unidade do governo-geral foi, nas palavras de Ribeiro, 'ilusória e fugaz'." },
