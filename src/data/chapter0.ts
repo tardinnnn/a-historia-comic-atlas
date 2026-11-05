@@ -1,6 +1,7 @@
 import bg from "@/assets/bg-cap1.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
+import { HARARI_EVOLUCAO, HARARI_POVOAMENTO, REVOLUCAO_COGNITIVA } from "@/data/harari-sapiens";
 
 /** Pré-História: estudo completo (Capítulo 1 da leitura). */
 export const PRE_SOURCES: StudySources = {
@@ -31,6 +32,7 @@ export const PRE_TOPICS: StudyTopic[] = [
       { h: "Homo erectus: o fogo e a saída da África", p: "O Homo erectus (c. 1,9 milhão a 110 mil anos atrás) tinha corpo semelhante ao nosso, fabricava machados de mão bifaciais (indústria acheulense) e foi o primeiro a deixar a África, chegando à Ásia (Homem de Java, Homem de Pequim) e à Europa. Há indícios de que já controlava o fogo, que trouxe calor, proteção contra predadores, alimento cozido e convívio ao redor da fogueira." },
       { h: "Homo neanderthalensis: adaptação ao frio", p: "Os neandertais viveram na Europa e no Oriente Médio entre cerca de 400 mil e 40 mil anos atrás. Corpo robusto, nariz largo e membros curtos ajudavam a conservar o calor durante as glaciações. Tinham cérebro tão grande quanto o nosso, cuidavam de doentes, enterravam seus mortos e produziam adornos. Cruzaram com o Homo sapiens: boa parte das pessoas fora da África carrega de 1% a 2% de DNA neandertal." },
       { h: "Homo sapiens: linguagem, arte e pensamento abstrato", p: "Nossa espécie surgiu na África há cerca de 300 mil anos (fósseis de Jebel Irhoud, Marrocos). Seu grande diferencial foi a chamada revolução cognitiva: linguagem complexa, capacidade de imaginar, planejar, contar histórias e criar símbolos. Daí nasceram a arte, os mitos, as trocas a longa distância e a cooperação em grandes grupos — o que permitiu ao sapiens ocupar todos os continentes." },
+      ...HARARI_EVOLUCAO,
     ],
     facts: ["A evolução humana é uma árvore com vários ramos, não uma linha reta.", "O bipedismo veio antes do cérebro grande.", "Neandertais e sapiens conviveram e tiveram filhos juntos.", "Todo ser humano atual descende de populações africanas."],
     sources: ["darwin", "leakey", "harari"],
@@ -44,10 +46,12 @@ export const PRE_TOPICS: StudyTopic[] = [
       { h: "Rotas pela Ásia, Oceania e Europa", p: "Uma das primeiras rotas seguiu o litoral do sul da Ásia, alcançando a Austrália há pelo menos 50 mil anos — o que exigiu atravessar o mar em jangadas ou canoas. A Europa foi ocupada há cerca de 45 mil anos. As glaciações baixavam o nível do mar em até 120 metros, criando pontes de terra e encurtando as travessias." },
       { h: "Teoria do Estreito de Bering", p: "É a explicação mais conhecida para a chegada às Américas: durante a última glaciação, o mar baixou e surgiu a Beríngia, uma faixa de terra entre a Sibéria e o Alasca. Caçadores teriam passado por ela e depois descido para o sul por um corredor livre de gelo entre as geleiras do Canadá, há cerca de 13 mil anos." },
       { h: "Rotas costeiras e transoceânicas", p: "Hoje muitos pesquisadores defendem uma rota costeira pelo Pacífico: grupos teriam descido de barco ao longo do litoral, vivendo de peixes, mariscos e algas (a 'rodovia das algas'), antes mesmo da abertura do corredor interior. Hipóteses de travessias transoceânicas — da Polinésia ou da Austrália diretamente para a América do Sul — já foram propostas para explicar sítios muito antigos, mas não têm comprovação sólida." },
+      ...HARARI_POVOAMENTO,
     ],
     facts: ["A Austrália foi alcançada pelo mar há mais de 50 mil anos.", "A Beríngia ligava a Ásia à América durante a Era do Gelo.", "A rota costeira do Pacífico ganha força com novos achados.", "O DNA confirma a origem africana de toda a humanidade."],
     sources: ["harari", "diamond", "mithen"],
   },
+  REVOLUCAO_COGNITIVA,
   {
     id: "paleolitico", region: "África, Europa e Ásia", title: "Paleolítico: a Idade da Pedra Lascada", period: "c. 2,5 milhões–10 mil a.C.",
     bg, accent: mus, fx,
