@@ -493,6 +493,16 @@ function JOANINO_ENTITIES(): Entity[] {
     p("abertura-portos", "Abertura dos Portos às Nações Amigas (1808)", ["Abertura dos Portos", "Abriu os portos"], "Carta régia de 28 de janeiro de 1808, assinada em Salvador, que permitiu o comércio direto do Brasil com nações amigas e quebrou o pacto colonial.", ["A Inglaterra foi a grande beneficiada.", "Os tratados de 1810 deram tarifas preferenciais aos ingleses."], [chegada], "event"),
     p("reino-unido", "Reino Unido de Portugal, Brasil e Algarves", ["Reino Unido"], "Elevação do Brasil, em 1815, à condição de reino ao lado de Portugal, deixando oficialmente de ser colônia.", ["Facilitou a presença de Portugal no Congresso de Viena."], [chegada], "government"),
     p("revolucao-1817", "Revolução Pernambucana de 1817", ["Revolução Pernambucana", "1817"], "Revolta republicana e emancipatória iniciada no Recife, contra os impostos cobrados para sustentar a Corte no Rio e inspirada no liberalismo. Instalou um governo provisório, mas foi reprimida em cerca de 75 dias.", ["Espalhou-se pela Paraíba, Rio Grande do Norte, Ceará e Alagoas.", "Data magna de Pernambuco: 6 de março."], [bandeira], "event"),
+    p("armitage", "John Armitage", ["Armitage"], "Comerciante inglês que viveu no Rio e publicou em 1836 a 'História do Brasil' de 1808 a 1831, fonte usada por Ribeiro sobre a corte de D. João.", [], [chegada]),
+    p("cairu", "Visconde de Cairu (José da Silva Lisboa)", ["Cairu"], "Economista e político baiano (1756–1835), defensor do livre comércio e conselheiro na Abertura dos Portos de 1808.", [], [chegada]),
+    p("conceicao-veloso", "Frei José Mariano da Conceição Veloso", ["Conceição Veloso"], "Naturalista mineiro (1742–1811), autor da 'Flora Fluminensis' e diretor da tipografia do Arco do Cego, em Lisboa.", [], [chegada]),
+    p("hipolito-da-costa", "Hipólito José da Costa", ["Hipólito da Costa"], "Jornalista nascido na Colônia do Sacramento (1774–1823); publicou em Londres o Correio Braziliense (1808–1822), primeiro jornal brasileiro, fora da censura.", [], [chegada]),
+    p("morais-silva", "Antônio de Morais Silva", ["Morais, o lexicógrafo"], "Dicionarista carioca (1755–1824), autor do 'Dicionário da Língua Portuguesa' (1789), base dos dicionários posteriores.", [], [chegada]),
+    p("artigas", "José Gervasio Artigas", ["Artigas"], "Caudilho oriental (1764–1850), líder federalista da Banda Oriental, considerado herói nacional do Uruguai. Derrotado em 1820, exilou-se no Paraguai.", [], [chegada]),
+    p("elio", "Francisco Javier de Elío", ["Xavier Elio"], "Militar espanhol, vice-rei do Rio da Prata em Montevidéu (1811), que pediu ajuda às tropas portuguesas contra os revolucionários.", [], [chegada]),
+    p("lecor", "Carlos Frederico Lecor", ["Lecor"], "General português que comandou a invasão da Banda Oriental (1816–1817) e governou a Cisplatina; depois visconde de Laguna.", [], [chegada]),
+    p("cisplatina", "Província Cisplatina", ["Província Cisplatina", "Cisplatina"], "Nome da Banda Oriental (atual Uruguai) incorporada ao Reino Unido em 1821 e ao Império em 1822; independente em 1828.", ["A Guerra da Cisplatina (1825–1828) terminou com a criação do Uruguai, sob mediação britânica."], [chegada], "event"),
+    p("olivenca", "Olivença", ["Olivença"], "Vila portuguesa tomada pela Espanha em 1801; Portugal nunca reconheceu a perda e ainda a reivindica oficialmente.", [], [chegada], "event"),
     p("revolucao-porto", "Revolução Liberal do Porto (1820)", ["Revolução do Porto"], "Movimento constitucionalista português que exigiu uma Constituição, a volta de D. João VI e a retomada do controle sobre o Brasil, levando à crise final da união luso-brasileira.", ["As Cortes de Lisboa tentaram recolonizar o Brasil."], [chegada], "event"),
   ];
 }
@@ -1057,6 +1067,8 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
     { kind: "myth", myth: "A Confederação do Equador foi um levante isolado.", fact: "O movimento de 1824 em Pernambuco, Ceará e províncias vizinhas continuou o ideário republicano e liberal de 1817 contra o absolutismo do Poder Moderador de D. Pedro I." },
   ],
   "jr-1817-constitucionalismo": [
+    { kind: "myth", myth: "D. João VI era apenas um rei glutão, medroso e incapaz.", fact: "Esse retrato vem da propaganda liberal e de autores como Ribeiro. Historiadores como Oliveira Lima mostram um governante hábil, que preservou a dinastia e o império e lançou as bases do Estado no Brasil." },
+    { kind: "myth", myth: "Montevidéu caiu depois de um longo cerco em 1817.", fact: "As tropas de Lecor entraram na cidade em janeiro de 1817 praticamente sem resistência; a guerra de verdade foi contra as guerrilhas de Artigas, até 1820." },
     { kind: "myth", myth: "A adesão do Ceará e do Nordeste às revoltas liberais foi superficial e 'palavrosa'.", fact: "Como retificou Araripe Júnior na 2.ª edição, houve combates sangrentos e execuções no patíbulo de líderes como Padre Mororó e Tristão Gonçalves." },
   ],
   "jr-fronteiras-pombal": [
