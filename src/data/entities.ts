@@ -55,6 +55,7 @@ export const ENTITIES: Entity[] = [
     media: [{ url: "https://placehold.co/600x400?text=Casa+de+Fundi%C3%A7%C3%A3o", caption: "Casa de Fundição e barras de ouro quintadas — imagem provisória" }],
   },
   ...DESCOBRIMENTO_ENTITIES(),
+  ...EXPLORACOES_ENTITIES(),
   ...GOVERNO_GERAL_ENTITIES(),
   ...INVASOES_ENTITIES(),
   ...FORMACAO_ENTITIES(),
@@ -195,6 +196,53 @@ function DESCOBRIMENTO_ENTITIES(): Entity[] {
     p("tupiniquins", "Tupiniquins", ["Tupiniquins", "Tupiniquim"], "Povo tupi do litoral baiano e paulista; os primeiros a encontrar a armada de Cabral.", ["Aliaram-se a João Ramalho em São Vicente."], [missa], "tribe"),
     p("tupinambas", "Tupinambás", ["Tupinambás", "Tupinambá"], "Povo tupi do litoral, descrito por Hans Staden e Jean de Léry.", ["Praticavam a antropofagia ritual."], [atlas], "tribe"),
     p("botocudos", "Botocudos / Aimorés", ["Botocudos", "Aimoré"], "Povos Jê do interior da Bahia e Espírito Santo, assim chamados pelos botoques nos lábios e orelhas.", ["Resistiram fortemente à ocupação portuguesa."], [atlas], "tribe"),
+  ];
+}
+
+function EXPLORACOES_ENTITIES(): Entity[] {
+  const ph = (t: string) => `https://placehold.co/600x400?text=${encodeURIComponent(t)}`;
+  const mapa = { url: ph("Terra Brasilis"), caption: "Mapa 'Terra Brasilis', do Atlas Miller (1519) — Biblioteca Nacional da França. Imagem provisória." };
+  const povos = { url: ph("Povos indigenas"), caption: "Aquarela de povos indígenas, Viagem pelo Brasil, de Spix e Martius (1823–1831). Imagem provisória." };
+  const capit = { url: ph("Capitanias"), caption: "Mapa das capitanias hereditárias, de Luís Teixeira (c. 1586) — Biblioteca da Ajuda (Lisboa). Imagem provisória." };
+  const p = (id: string, name: string, match: string[], summary: string, facts: string[], media = [mapa], type: EntityType = "person"): Entity => ({ id, type, name, match, summary, facts, media });
+  return [
+    p("goncalo-coelho", "Gonçalo Coelho", ["Gonçalo Coelho"], "Navegador português apontado por muitos autores como comandante da expedição de 1501–1502 e, com certeza, da de 1503–1504, ambas com Américo Vespúcio.", ["Ribeiro diz que não se sabe quem comandou a frota de 1501.", "Na viagem de 1503–1504 foi fundada a feitoria de Cabo Frio."]),
+    p("fernao-noronha", "Fernão de Noronha", ["Fernão de Noronha"], "Mercador cristão-novo de Lisboa que liderou o consórcio que arrendou o comércio do pau-brasil (1502).", ["Recebeu a ilha que hoje leva seu nome, a primeira capitania doada no Brasil (1504).", "O contrato obrigava a mandar navios e explorar a costa."]),
+    p("nau-bretoa", "Nau Bretoa", ["nau Bretoa"], "Navio do consórcio de Fernão de Noronha cuja viagem de 1511 ao Cabo Frio deixou o mais antigo diário de bordo conhecido de uma carga de pau-brasil.", ["Levou cerca de 5 mil toras, animais e 36 indígenas escravizados.", "Ribeiro a data, por engano, de 1519."], [mapa], "event"),
+    p("santa-rita-durao", "Frei José de Santa Rita Durão", ["Santa Rita Durão"], "Frade e poeta mineiro (1722–1784), autor do poema épico Caramuru (1781), sobre Diogo Álvares Correia e Paraguaçu.", ["É um dos primeiros poemas a tomar o indígena como tema.", "Idealizou Paraguaçu como mulher branca e cristã."]),
+    p("gaffarel", "Paul Gaffarel", ["Paul Gaffarel"], "Historiador francês (1843–1920) que estudou a presença francesa no Brasil e retomou lendas sobre viagens pré-colombianas.", ["Ribeiro o cita a propósito da lenda de João Ramalho."]),
+    p("bartira", "Bartira (Isabel Dias)", ["Bartira"], "Filha do chefe tupiniquim Tibiriçá e companheira de João Ramalho; batizada Isabel Dias.", ["Sua família foi base das alianças que sustentaram a vila de São Vicente e São Paulo."], [povos]),
+    p("tibirica", "Tibiriçá", ["Tibiriçá"], "Chefe tupiniquim do planalto de Piratininga, aliado de João Ramalho e dos jesuítas; batizado Martim Afonso.", ["Defendeu São Paulo no ataque indígena de 1562.", "Morreu no mesmo ano, de doença."], [povos]),
+    p("martius", "Carl Friedrich Philipp von Martius", ["Martius"], "Naturalista alemão (1794–1868) que percorreu o Brasil com Spix (1817–1820) e escreveu sobre botânica e povos indígenas.", ["Autor da Flora Brasiliensis.", "Em 1844 escreveu 'Como se deve escrever a história do Brasil', sobre a mistura de três povos."], [povos]),
+    p("ehrenreich", "Paul Ehrenreich", ["Paul Ehrenreich", "Ehrenreich"], "Etnólogo alemão (1855–1914) que acompanhou von den Steinen ao Xingu (1887–1888) e estudou os Karajá e os Botocudos.", ["Propôs uma das primeiras classificações dos povos sul-americanos."], [povos]),
+    p("von-den-steinen", "Karl von den Steinen", ["Karl von den Steinen", "von den Steinen"], "Médico e etnólogo alemão (1855–1929) que liderou as expedições ao Xingu de 1884 e 1887–1888, fundadoras da etnologia brasileira.", ["Estudou os Bakairi e outros povos do alto Xingu.", "Ribeiro grafa o nome como 'von den Stein'."], [povos]),
+    p("nimuendaju", "Curt Nimuendajú", ["Curt Nimuendajú"], "Etnólogo alemão naturalizado brasileiro (1883–1945) que viveu décadas entre povos indígenas e estudou os Guarani e os Jê.", ["Adotou o nome guarani Nimuendajú.", "Fez o Mapa Etno-Histórico do Brasil (1944)."], [povos]),
+    p("sambaquis", "Sambaquis", ["sambaquis"], "Grandes montes de conchas, ossos e terra erguidos por povos pescadores no litoral, alguns com cerca de 8 mil anos.", ["Serviam de marco, moradia e cemitério.", "Ribeiro os via como vestígio de uma 'raça pré-histórica desconhecida'."], [povos], "civilization"),
+    p("lingua-geral", "Língua geral", ["língua geral"], "Língua de base tupi usada por colonos, mestiços, jesuítas e indígenas no Brasil colonial.", ["Anchieta publicou sua gramática em 1595.", "Pombal proibiu seu uso em 1758; o nheengatu, sua forma amazônica, ainda é falado."], [povos], "text"),
+    p("mundurucus", "Mundurucus", ["Mundurucus"], "Povo de língua tupi do vale do Tapajós, famoso guerreiro e mestre na arte plumária.", ["Hoje os Munduruku lutam contra o garimpo ilegal em suas terras."], [povos], "tribe"),
+    p("tamoios", "Tamoios", ["Tamoios"], "Nome dado aos Tupinambás do litoral entre o Rio de Janeiro e São Paulo, aliados dos franceses.", ["Formaram a Confederação dos Tamoios (1554–1567)."], [povos], "tribe"),
+    p("potiguaras", "Potiguaras", ["Potiguara", "potiguares"], "Povo tupi do litoral da Paraíba e do Rio Grande do Norte, aliado dos franceses no século XVI.", ["Vivem até hoje na Baía da Traição (PB)."], [povos], "tribe"),
+    p("kayapos", "Kayapós", ["Kayapós"], "Povo de língua jê do Pará e de Mato Grosso, conhecido pelas aldeias circulares e pela defesa da floresta.", ["O líder Raoni tornou-se símbolo internacional da causa indígena."], [povos], "tribe"),
+    p("xavantes", "Xavantes", ["Xavantes"], "Povo de língua jê de Mato Grosso, que só aceitou o contato permanente com não indígenas na década de 1940.", ["São cerca de 20 mil pessoas hoje."], [povos], "tribe"),
+    p("bakairis", "Bakairis", ["Bakairis"], "Povo de língua karib de Mato Grosso, estudado por von den Steinen nas expedições ao Xingu.", ["Vivem hoje nas Terras Indígenas Bakairi e Santana."], [povos], "tribe"),
+    p("bororos", "Bororos", ["Bororos"], "Povo de Mato Grosso famoso pelas aldeias circulares e por rituais funerários complexos.", ["Foram estudados por Claude Lévi-Strauss na década de 1930."], [povos], "tribe"),
+    p("karajas", "Karajás", ["Karajás"], "Povo da Ilha do Bananal e do rio Araguaia, conhecido pelas bonecas de cerâmica ritxòkò.", ["As bonecas Karajá são patrimônio cultural do Brasil desde 2012."], [povos], "tribe"),
+    p("kiriris", "Kiriris", ["Kiriris"], "Povo do sertão da Bahia, aldeado por jesuítas no século XVII, que Ribeiro julgava extinto.", ["Hoje vivem na Terra Indígena Kiriri, em Banzaê (BA)."], [povos], "tribe"),
+    p("capistrano", "Capistrano de Abreu", ["Capistrano de Abreu"], "Historiador cearense (1853–1927), autor de Capítulos de História Colonial (1907), que renovou o estudo do Brasil colonial.", ["Valorizou o sertão, os caminhos e a ocupação do interior.", "Era amigo e fonte frequente de João Ribeiro."]),
+    p("nuno-manuel", "D. Nuno Manuel", ["D. Nuno Manuel"], "Fidalgo português que, com o mercador Cristóvão de Haro, armou expedições à costa sul do Brasil e ao Prata (c. 1511–1514).", ["Capistrano de Abreu atribui a essa armada o reconhecimento do Rio da Prata antes de Solís."]),
+    p("mairs-peros", "Mairs e perós", ["mairs"], "Nomes tupis para franceses ('mair') e portugueses ('peró'), que marcavam alianças indígenas rivais no século XVI.", ["Tupinambás apoiavam os mairs; Tupiniquins, os perós."], [povos], "event"),
+    p("joao-iii", "D. João III", ["D. João III"], "Rei de Portugal (1521–1557), o 'Piedoso', que criou as capitanias hereditárias (1534) e o Governo-Geral (1548).", ["Trouxe a Inquisição e os jesuítas para Portugal e o Brasil."], [capit], "government"),
+    p("pero-lopes", "Pero Lopes de Sousa", ["Pero Lopes de Sousa", "Pero Lopes"], "Navegador, irmão de Martim Afonso, autor do Diário da Navegação (1530–1532), primeiro relato detalhado do litoral sul.", ["Recebeu as capitanias de Santo Amaro, Santana e Itamaracá.", "Morreu num naufrágio perto de Madagascar (1539)."], [capit]),
+    p("diogo-leite", "Diogo Leite", ["Diogo Leite"], "Navegador da expedição de Martim Afonso que, com duas caravelas, explorou o litoral norte até o rio Gurupi (1531).", ["Ribeiro o considera o primeiro a revelar a curva atlântica do Brasil numa só viagem."]),
+    p("francisco-chaves", "Francisco Chaves", ["Francisco Chaves"], "Degredado que vivia em Cananeia e servia de intérprete ('língua'); prometeu guiar uma entrada em busca de prata.", ["A entrada de Pero Lobo, com 80 homens, foi destruída pelos Carijós (1531)."]),
+    p("santo-andre", "Santo André da Borda do Campo", ["Santo André da Borda do Campo"], "Povoação de João Ramalho no planalto paulista, elevada a vila por Tomé de Sousa em 1553.", ["Foi extinta em 1560, e seus moradores mudados para São Paulo."], [capit], "civilization"),
+    p("diogo-gouveia", "Diogo de Gouveia", ["Diogo de Gouveia"], "Teólogo português (c. 1471–1557), reitor do Colégio de Santa Bárbara em Paris, que aconselhou D. João III a povoar o Brasil.", ["Indicou os primeiros jesuítas ao rei."]),
+    p("duarte-coelho", "Duarte Coelho Pereira", ["Duarte Coelho"], "Fidalgo e militar com experiência na Ásia, donatário de Pernambuco (1534), a capitania mais próspera.", ["Fundou Olinda (1535) e incentivou os engenhos de açúcar.", "Chamava sua terra de Nova Lusitânia."], [capit]),
+    p("pereira-coutinho", "Francisco Pereira Coutinho", ["Francisco Pereira Coutinho"], "Donatário da Bahia que, após revoltas dos Tupinambás, foi morto e comido em Itaparica (1547).", ["Sua capitania foi comprada pela Coroa para sediar o Governo-Geral."], [capit]),
+    p("tourinho", "Pero do Campo Tourinho", ["Pero do Campo Tourinho"], "Donatário de Porto Seguro, acusado de heresia pelos colonos e levado preso à Inquisição de Lisboa (1546).", ["Foi absolvido, mas não voltou ao Brasil."], [capit]),
+    p("joao-de-barros", "João de Barros", ["João de Barros"], "Historiador português (1496–1570), autor das Décadas da Ásia, que recebeu com Aires da Cunha a capitania do Maranhão.", ["A expedição de 1535 naufragou e matou Aires da Cunha."], [capit]),
+    p("sesmarias", "Sesmarias", ["sesmarias"], "Lotes de terra doados para cultivo, segundo a lei portuguesa de 1375, do rei D. Fernando; no Brasil, deram origem aos latifúndios.", ["O sistema só acabou em 1822.", "A Lei de Terras de 1850 passou a exigir compra."], [capit], "event"),
+    p("la-pelerine", "La Pèlerine", ["La Pèlerine"], "Navio francês de Marselha que tomou e arrasou a feitoria portuguesa de Pernambuco em 1531; foi capturado na volta.", ["O episódio levou Portugal a acelerar a colonização."], [capit], "event"),
   ];
 }
 
