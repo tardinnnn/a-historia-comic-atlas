@@ -537,7 +537,6 @@ function LOCAL_ENTITIES(): Entity[] {
     p("garimpeiros", "Garimpeiros", ["garimpeiros"], "Mineradores clandestinos de diamantes que fugiam dos fiscais pelas 'grimpas' das serras; daí o nome.", [], [minas], "event"),
     p("real-extracao", "Real Extração", ["Real Extração"], "Administração direta dos diamantes pela Coroa, criada por Pombal em 1771 no lugar dos contratos.", [], [minas], "government"),
     p("piet-heyn", "Piet Heyn", ["Piet Heyn"], "Almirante holandês que atacou Vitória em 1625 e capturou a frota da prata espanhola em 1628.", [], [sul]),
-    p("joao-amaro", "João Amaro Maciel Parente", ["João Amaro Maciel Parente"], "Bandeirante paulista contratado pela Bahia para guerrear os povos indígenas do sertão, por volta de 1671–1673.", [], [bahia]),
   ];
 }
 
