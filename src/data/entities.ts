@@ -3,7 +3,7 @@ import { BURNS_AMERICAS_ENTITIES, BURNS_AMERICAS_CARDS } from "@/data/entities-b
 import { BURNS_NOVA_ORDEM_ENTITIES, BURNS_NOVA_ORDEM_CARDS } from "@/data/entities-burns-nova-ordem";
 import { BURNS_EUROPA_ENTITIES, BURNS_EUROPA_CARDS } from "@/data/entities-burns-europa";
 import { BURNS_ENTREGUERRAS_ENTITIES, BURNS_ENTREGUERRAS_CARDS } from "@/data/entities-burns-entreguerras";
-import { HARARI_ENTITIES, HARARI_CARDS } from "@/data/entities-harari";
+import { HARARI_ENTITIES, HARARI_CARDS, LUIS_XIV_IMG } from "@/data/entities-harari";
 export type EntityType = "person" | "government" | "party" | "civilization" | "tribe" | "event" | "disaster" | "biology" | "text";
 
 export type EntityMedia = { url: string; caption: string };
@@ -1011,7 +1011,7 @@ function BURNS_MUNDO_MOVIMENTO_2_ENTITIES(): Entity[] {
     p("akbar", "Akbar", ["Akbar"], "Imperador mogol (1556–1605) conhecido pela tolerância religiosa e pela administração eficiente.", [], [ph("Fatehpur Sikri", "Fatehpur Sikri, cidade de Akbar (Índia). Patrimônio Mundial da UNESCO.")], "government"),
     p("taj-mahal", "Taj Mahal", ["Taj Mahal"], "Mausoléu de mármore em Agra, construído pelo xá Jahan (1632–1653) para a esposa Mumtaz Mahal.", [], [ph("Taj Mahal", "Taj Mahal, Agra (Índia). Patrimônio Mundial da UNESCO.")], "civilization"),
     p("guru-nanak", "Guru Nanak", ["Guru Nanak"], "Fundador do siquismo (1469–1539), que pregava um Deus único e a igualdade entre as pessoas.", [], [ph("Templo Dourado", "Templo Dourado (Harmandir Sahib), Amritsar (Índia).")], "person"),
-    p("luis-xiv", "Luís XIV", ["Luís XIV"], "Rei da França (1643–1715), o Rei-Sol, modelo do absolutismo, que construiu Versalhes.", ["Seu reinado de 72 anos é o mais longo de um monarca europeu."], [ph("Luís XIV", "Retrato de Luís XIV, de Hyacinthe Rigaud (1701). Museu do Louvre.")], "government"),
+    p("luis-xiv", "Luís XIV", ["Luís XIV"], "Rei da França (1643–1715), o Rei-Sol, modelo do absolutismo, que construiu Versalhes.", ["Seu reinado de 72 anos é o mais longo de um monarca europeu."], [{ url: LUIS_XIV_IMG, caption: "Retrato de Luís XIV, de Hyacinthe Rigaud (1701). Museu do Louvre. Masculinidade no século XVIII: peruca, meia-calça, salto alto e espada." }], "government"),
     p("richelieu", "Cardeal Richelieu", ["Richelieu"], "Primeiro-ministro de Luís XIII (1624–1642) que fortaleceu o poder real e a França.", [], [ph("Richelieu", "Retrato do cardeal Richelieu, de Philippe de Champaigne (c. 1640). National Gallery (Londres).")], "government"),
     p("cromwell", "Oliver Cromwell", ["Cromwell"], "Líder parlamentarista que venceu Carlos I e governou a Inglaterra como Lorde Protetor (1653–1658).", [], [ph("Cromwell", "Retrato de Oliver Cromwell, de Samuel Cooper (1656). National Portrait Gallery (Londres).")], "government"),
     p("lutero", "Martinho Lutero", ["Lutero"], "Monge alemão (1483–1546) cujas 95 Teses (1517) iniciaram a Reforma Protestante.", [], [ph("Lutero", "Retrato de Lutero, de Lucas Cranach (1529).")], "person"),
