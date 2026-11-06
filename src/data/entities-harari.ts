@@ -36,6 +36,8 @@ import estacaoMumbai from "@/assets/harari/estacao-mumbai.jpg.asset.json";
 import tajMahal from "@/assets/harari/taj-mahal.jpg.asset.json";
 import mapa1459 from "@/assets/harari/mapa-1459.jpg.asset.json";
 import mapaSalviati from "@/assets/harari/mapa-salviati.jpg.asset.json";
+import pintosEsteira from "@/assets/harari/pintos-esteira.jpg.asset.json";
+import macacoHarlow from "@/assets/harari/macaco-harlow.jpg.asset.json";
 import mapaAstecasIncas from "@/assets/harari/mapa-astecas-incas.jpg.asset.json";
 export const TAJ_MAHAL_IMG = tajMahal.url;
 export const LUIS_XIV_IMG = luisXiv.url;
@@ -308,10 +310,26 @@ export function HARARI_ENTITIES(): Entity[] {
     p("navarino", "Batalha de Navarino", ["Navarino"], "Batalha naval de 1827 em que frotas britânica, francesa e russa destruíram a armada otomano-egípcia, garantindo a independência grega.", ["Foi a última grande batalha só com navios a vela.", "A Grécia foi reconhecida como independente em 1830."], [ph("Navarino", "Pintura da batalha de Navarino.")], "event"),
     p("trafico-atlantico", "Tráfico atlântico de escravizados", ["comércio de escravos no Atlântico"], "Comércio forçado de africanos escravizados para as Américas, do século XVI ao XIX.", ["Cerca de 12,5 milhões de pessoas foram embarcadas.", "O Brasil proibiu o tráfico em 1850 (Lei Eusébio de Queirós) e aboliu a escravidão em 1888."], [ph("Trafico atlantico", "Planta de navio negreiro.")], "event"),
     p("estado-livre-congo", "Estado Livre do Congo", ["Estado Livre do Congo"], "Território da bacia do Congo que foi propriedade pessoal do rei Leopoldo II (1885–1908), marcado por trabalho forçado e mutilações na extração de borracha.", ["Foi anexado pela Bélgica em 1908.", "A República Democrática do Congo se tornou independente em 1960."], [ph("Congo", "Fotografia da campanha contra os abusos no Congo.")], "government"),
+    p("motor-vapor", "Motor a vapor", ["motor a vapor"], "Máquina que queima combustível para ferver água; o vapor empurra um pistão e converte calor em movimento.", ["Thomas Newcomen construiu a primeira máquina prática em 1712.", "James Watt a tornou muito mais eficiente a partir de 1769."], [ph("Motor a vapor", "Máquina a vapor de Newcomen.")], "text"),
+    p("liverpool-manchester", "Ferrovia Liverpool–Manchester", ["Liverpool a Manchester"], "Primeira ferrovia interurbana movida só a vapor e com horários regulares, inaugurada em 15 de setembro de 1830.", ["Usou a locomotiva Rocket, de George e Robert Stephenson.", "No dia da inauguração, o político William Huskisson morreu atropelado por uma locomotiva."], [ph("Liverpool-Manchester", "Locomotiva Rocket.")], "event"),
+    p("aluminio", "Alumínio", ["alumínio"], "Metal leve isolado nos anos 1820 que, de mais caro que o ouro, virou material barato depois do processo Hall–Héroult (1886).", ["Napoleão III tinha talheres de alumínio.", "O Brasil está entre os grandes produtores de bauxita, o minério do alumínio."], [ph("Alumínio", "Lingotes de alumínio.")], "text"),
+    p("fritz-haber", "Fritz Haber", ["Fritz Haber"], "Químico alemão (1868–1934) que desenvolveu a síntese da amônia a partir do nitrogênio do ar e liderou o uso de gás venenoso na Primeira Guerra.", ["Recebeu o Nobel de Química de 1918.", "Carl Bosch levou o processo à escala industrial.", "De origem judaica, deixou a Alemanha em 1933, com a ascensão nazista."], [ph("Fritz Haber", "Retrato de Fritz Haber.")], "person"),
+    p("pecuaria-industrial", "Pecuária industrial", ["pecuária industrial", "chocadeira"], "Criação intensiva de animais em instalações parecidas com fábricas, voltada à máxima produção.", ["Dezenas de bilhões de animais são abatidos por ano.", "Pintinhos machos são descartados na indústria de ovos; Alemanha e França proibiram a prática nos anos 2020."], [img(pintosEsteira.url, "Pintinhos numa esteira de chocadeira comercial; machos e fêmeas 'imperfeitos' são descartados." + book)], "text"),
+    p("harry-harlow", "Harry Harlow", ["Harry Harlow", "Harlow"], "Psicólogo norte-americano (1905–1981) que, nos anos 1950, mostrou com macacos-rhesus a importância do vínculo afetivo entre mãe e filhote.", ["Os filhotes preferiam a 'mãe' de pano à de arame com leite.", "Seus experimentos são hoje citados como exemplo de crueldade em pesquisa."], [img(macacoHarlow.url, "Um dos macacos órfãos de Harlow agarra a mãe de pano enquanto mama na de arame." + book)], "person"),
+    p("consumismo", "Consumismo", ["consumismo", "consumista"], "Ética que vê o consumo crescente de bens e serviços como algo positivo e a frugalidade como problema.", ["Para Harari, complementa o capitalismo: os ricos investem, os demais compram."], [ph("Consumismo", "Vitrine de liquidação.")], "text"),
+    p("greenwich", "Hora de Greenwich", ["Greenwich"], "Hora do Observatório Real de Greenwich, em Londres, adotada pelas ferrovias britânicas em 1847 e base dos fusos horários mundiais desde 1884.", ["O Brasil adotou fusos horários em 1913."], [ph("Greenwich", "Observatório Real de Greenwich.")], "civilization"),
   ];
 }
 
 export const HARARI_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
+  "engrenagens-industria": [
+    { kind: "myth", myth: "A Revolução Industrial foi só fábricas e chaminés nas cidades.", fact: "Para Harari, ela foi acima de tudo uma Segunda Revolução Agrícola: sem mecanizar o campo, não haveria trabalhadores para as fábricas." },
+    { kind: "myth", myth: "James Watt inventou a máquina a vapor.", fact: "Já havia máquinas de Savery (1698) e Newcomen (1712); Watt as tornou muito mais eficientes a partir de 1769." },
+    { kind: "myth", myth: "Animais de criação não sentem emoções.", fact: "A ciência mostra que mamíferos e aves têm vida emocional complexa e sofrem física e psicologicamente." },
+  ],
+  "revolucao-permanente": [
+    { kind: "myth", myth: "Os horários e fusos sempre existiram.", fact: "Cada cidade tinha sua hora solar; foram os trens que exigiram a padronização, com Greenwich (1847, 1884)." },
+  ],
   "credo-capitalista": [
     { kind: "myth", myth: "O tráfico de escravizados foi obra só do mercado, sem participação dos Estados.", fact: "Estados concederam monopólios, cobraram impostos e criaram leis que tratavam pessoas como propriedade; Portugal e o Brasil estiveram no centro desse comércio." },
     { kind: "myth", myth: "Wall Street tem esse nome por causa das paredes dos bancos.", fact: "O nome vem do muro de madeira erguido em 1653 pelos holandeses de Nova Amsterdã." },
