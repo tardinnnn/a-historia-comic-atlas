@@ -3,6 +3,7 @@ import { BURNS_AMERICAS_ENTITIES, BURNS_AMERICAS_CARDS } from "@/data/entities-b
 import { BURNS_NOVA_ORDEM_ENTITIES, BURNS_NOVA_ORDEM_CARDS } from "@/data/entities-burns-nova-ordem";
 import { BURNS_EUROPA_ENTITIES, BURNS_EUROPA_CARDS } from "@/data/entities-burns-europa";
 import { BURNS_ENTREGUERRAS_ENTITIES, BURNS_ENTREGUERRAS_CARDS } from "@/data/entities-burns-entreguerras";
+import { LEGOFF_ENTITIES, LEGOFF_CARDS } from "@/data/entities-legoff";
 import { HARARI_ENTITIES, HARARI_CARDS, LUIS_XIV_IMG, TAJ_MAHAL_IMG } from "@/data/entities-harari";
 export type EntityType = "person" | "government" | "party" | "civilization" | "tribe" | "event" | "disaster" | "biology" | "text";
 
@@ -79,6 +80,7 @@ export const ENTITIES: Entity[] = [
   ...BURNS_EUROPA_ENTITIES(),
   ...BURNS_ENTREGUERRAS_ENTITIES(),
   ...HARARI_ENTITIES(),
+  ...LEGOFF_ENTITIES(),
 ];
 
 function INVASOES_ENTITIES(): Entity[] {
@@ -1033,6 +1035,7 @@ export const TOPIC_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
   ...BURNS_EUROPA_CARDS,
   ...BURNS_ENTREGUERRAS_CARDS,
   ...HARARI_CARDS,
+  ...LEGOFF_CARDS,
   "im-mongois": [
     { kind: "myth", myth: "Os mongóis eram só bárbaros destruidores.", fact: "Foram muito violentos, mas também protegeram a Rota da Seda, criaram um correio a cavalo e toleravam várias religiões. A chamada Pax Mongolica ligou a China à Europa." },
   ],
