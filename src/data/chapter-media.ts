@@ -6,6 +6,7 @@ import china from "@/assets/c1-china.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import egitoNovo from "@/assets/c1-egito-novo.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
+import { LEGOFF_INSTALACAO } from "@/data/legoff-medieval";
 
 /** Idade Média: estudo completo (Capítulo 3 da leitura). */
 export const MEDIA_SOURCES: StudySources = {
@@ -44,6 +45,8 @@ export const MEDIA_TOPICS: StudyTopic[] = [
       { h: "Fusão de direitos e costumes", p: "O direito romano, escrito, encontrou o direito consuetudinário germânico, baseado nos costumes orais de cada povo. Dos germânicos vieram o comitatus — fidelidade pessoal dos guerreiros ao seu chefe — e, do mundo romano tardio, o beneficium — a concessão de terras em troca de serviços. Juntos, deram origem às relações de vassalagem e ao feudo." },
     ],
     ["476 marca convencionalmente o início da Idade Média.", "Os hunos, liderados por Átila, empurraram os germânicos.", "O colono é o antecessor do servo.", "Comitatus + beneficium = base do feudalismo."], ["franco", "brown", "legoff", "burns"]),
+
+  LEGOFF_INSTALACAO,
 
   t("im-francos", "Alta Idade Média · Gália", "O Reino e o Império Carolíngio", "481–843", cap3, mus,
     "Entre os reinos germânicos, o dos francos foi o mais duradouro e chegou a reconstruir um império no Ocidente, em aliança com a Igreja.",
