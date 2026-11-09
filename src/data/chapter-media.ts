@@ -6,7 +6,7 @@ import china from "@/assets/c1-china.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import egitoNovo from "@/assets/c1-egito-novo.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
-import { LEGOFF_INSTALACAO, LEGOFF_CAROLINGIOS, LEGOFF_CRISTANDADE, LEGOFF_PODERES, LEGOFF_CRISE, LEGOFF_GENESE, LEGOFF_ESPACO, LEGOFF_ALEM, LEGOFF_TEMPO, LEGOFF_MATERIAL, LEGOFF_ECONOMIA, LEGOFF_FOME, LEGOFF_MOEDA, LEGOFF_ORDENS, LEGOFF_SOCIEDADE } from "@/data/legoff-medieval";
+import { LEGOFF_INSTALACAO, LEGOFF_CAROLINGIOS, LEGOFF_CRISTANDADE, LEGOFF_PODERES, LEGOFF_CRISE, LEGOFF_GENESE, LEGOFF_ESPACO, LEGOFF_ALEM, LEGOFF_TEMPO, LEGOFF_MATERIAL, LEGOFF_ECONOMIA, LEGOFF_FOME, LEGOFF_MOEDA, LEGOFF_ORDENS, LEGOFF_SOCIEDADE, LEGOFF_LUTAS } from "@/data/legoff-medieval";
 
 /** Idade Média: estudo completo (Capítulo 3 da leitura). */
 export const MEDIA_SOURCES: StudySources = {
@@ -61,6 +61,7 @@ export const MEDIA_TOPICS: StudyTopic[] = [
   LEGOFF_MOEDA,
   LEGOFF_ORDENS,
   LEGOFF_SOCIEDADE,
+  LEGOFF_LUTAS,
 
   t("im-francos", "Alta Idade Média · Gália", "O Reino e o Império Carolíngio", "481–843", cap3, mus,
     "Entre os reinos germânicos, o dos francos foi o mais duradouro e chegou a reconstruir um império no Ocidente, em aliança com a Igreja.",
