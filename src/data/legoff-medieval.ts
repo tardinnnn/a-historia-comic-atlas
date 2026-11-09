@@ -469,6 +469,7 @@ export const LEGOFF_ESPACO: StudyTopic = {
     "1114: sínodo de Compostela organiza a caça aos lobos.",
     "1204: cruzados saqueiam Constantinopla.",
     "1217: Carta da Floresta na Inglaterra.",
+    "1245–1255: missões franciscanas aos mongóis.",
     "1274 e 1439: tentativas de união das Igrejas em Lyon e Florença.",
   ],
   sources: ["legoff", "franco", "burns"],
@@ -527,8 +528,8 @@ export const LEGOFF_ALEM: StudyTopic = {
   facts: [
     "325: o Concílio de Niceia define Cristo como igual ao Pai.",
     "863: Cirilo e Metódio chegam à Grande Morávia.",
-    "c. 1122: Abelardo dedica um oratório ao Paracleto.",
     "1025: Geraldo de Cambrai compara as ordens do céu às da terra.",
+    "c. 1122: Abelardo dedica um oratório ao Paracleto.",
     "Fim do século XII: surge a ideia de Purgatório.",
     "1245–1255: missões de Pian del Carpine e Rubruck aos mongóis.",
     "1266: São Luís cunha o escudo de ouro com 'Christus vincit'.",
