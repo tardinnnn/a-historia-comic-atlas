@@ -8,6 +8,7 @@ import b1945 from "@/assets/bg-1945.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
 import { mergeBurnsRev, REV_CONTEMP_AFTER, REV_CONTEMP_EXTRA } from "@/data/burns-revolucoes";
+import { HOBS_MUNDO_1780 } from "@/data/hobsbawm-revolucoes";
 
 /** Idade Contemporânea: estudo completo (Capítulo 5 da leitura). */
 export const CONTEMP_SOURCES: StudySources = {
@@ -40,6 +41,7 @@ const t = (id: string, region: string, title: string, period: string, bg: string
 
 const BASE_TOPICS: StudyTopic[] = [
   // 1. ERA DAS REVOLUÇÕES
+  HOBS_MUNDO_1780,
   t("ic-revolucao-francesa", "França", "A Revolução Francesa", "1789–1799", cap5, red,
     "A Idade Contemporânea começa em 1789, quando a França derrubou o Antigo Regime e espalhou pelo mundo os ideais de 'Liberdade, Igualdade e Fraternidade'.",
     [
