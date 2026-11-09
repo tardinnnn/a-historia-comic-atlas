@@ -78,7 +78,7 @@ export function HOBSBAWM_ENTITIES(): Entity[] {
 export const HOBSBAWM_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
   "ic-revolucao-industrial-hobsbawm": [
     { kind: "nomenclature", wrong: "As guerras de 1738–1815", right: "As guerras de 1793–1815", why: "No original, Hobsbawm fala das guerras de 1793–1815, as revolucionárias e napoleônicas. '1738' é erro de digitação da edição." },
-    { kind: "nomenclature", wrong: "Lancashire e Arkwright inventaram tudo sozinhos", right: "Kay, Hargreaves, Arkwright, Crompton e Cartwright", why: "As máquinas do algodão foram de vários inventores: a lançadeira volante de John Kay (1733), a spinning jenny de Hargreaves (c. 1765), a water frame de Arkwright (1769), a mule de Crompton (1779) e o tear mecânico de Cartwright (1785)." },
+    { kind: "myth", myth: "Arkwright inventou sozinho as máquinas do algodão.", fact: "As máquinas do algodão foram de vários inventores: a lançadeira volante de John Kay (1733), a spinning jenny de Hargreaves (c. 1765), a water frame de Arkwright (1769), a mule de Crompton (1779) e o tear mecânico de Cartwright (1785)." },
     { kind: "myth", myth: "James Watt inventou a máquina a vapor.", fact: "Thomas Newcomen já usava máquinas a vapor para tirar água das minas desde 1712. Watt criou o condensador separado (1769) e a versão rotativa (1781–1784), que gastava muito menos carvão e podia mover fábricas." },
     { kind: "myth", myth: "Os luditas eram ignorantes que odiavam o progresso.", fact: "Eram artesãos qualificados que quebravam máquinas usadas para baixar salários e burlar regras do ofício. E. P. Thompson mostrou que a quebra era uma forma de pressão — e Hobsbawm lembra que muitos patrões simpatizavam com eles." },
   ],
