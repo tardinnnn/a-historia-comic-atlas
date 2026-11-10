@@ -397,7 +397,6 @@ export const HOBSBAWM_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
     { kind: "myth", myth: "A Revolução Francesa acabou com a nobreza.", fact: "Acabou com os privilégios legais, não com os títulos. Napoleão criou uma nova nobreza em 1808, que se juntou à antiga depois de 1815; o que mudou foi que o dinheiro, e não o nascimento, passou a mandar." },
   ],
   "ic-mundo-industrial-hobsbawm": [
-    { kind: "nomenclature", wrong: "Harriete Wilson", right: "Harriette Wilson", why: "A grafia correta do nome da cortesã londrina é Harriette." },
     { kind: "myth", myth: "A Grã-Bretanha venceu porque deixou tudo para o mercado; o continente, porque o Estado ajudou.", fact: "Os dois tiveram Estado: a Grã-Bretanha protegeu sua indústria com tarifas e a marinha por séculos antes de pregar o livre comércio. A diferença é que, no continente, o governo também planejou ferrovias, bancos e minas." },
     { kind: "myth", myth: "O Egito era atrasado demais para se industrializar.", fact: "Mohammed Ali criou fábricas de tecido, arsenais e estaleiros com dezenas de milhares de operários. O projeto foi interrompido sobretudo de fora: pelo tratado de 1838 e pela derrota imposta pelas potências em 1840–1841." },
     { kind: "nomenclature", wrong: "invenção do selo adesivo em 1841", right: "Penny Black, maio de 1840", why: "O primeiro selo adesivo do mundo, o Penny Black, começou a valer em 6 de maio de 1840, com a reforma de Rowland Hill." },
