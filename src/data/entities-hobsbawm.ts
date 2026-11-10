@@ -648,11 +648,15 @@ export function HOBSBAWM_ENTITIES(): Entity[] {
     p("galicia-1846", "Massacre da Galícia (1846)", ["Galícia austríaca"], "Revolta de camponeses servos da Galícia austríaca contra os nobres poloneses em 1846, com cerca de mil mortos.", [], [ph("Galícia 1846", "Gravura do massacre da Galícia (1846).")], "disaster"),
     p("sonderbund", "Guerra do Sonderbund", ["Sonderbund"], "Breve guerra civil suíça (novembro de 1847) entre cantões liberais e a liga dos cantões católicos; levou à Constituição federal de 1848.", [], [ph("Sonderbund", "Batalha de Gisikon (1847).")], "event"),
     p("lola-montez", "Lola Montez", ["Lola Montez"], "Dançarina irlandesa (1821–1861), amante do rei Luís I da Baviera; o escândalo ajudou a derrubá-lo em 1848.", [], [ph("Lola Montez", "Retrato de Lola Montez, Joseph Stieler (1847).")], "person"),
+    p("campanha-banquetes", "Campanha dos banquetes", ["campanha de banquetes"], "Série de cerca de 70 banquetes políticos (1847–1848) em que a oposição francesa pedia reforma eleitoral, contornando a proibição de reuniões. A proibição do banquete de Paris, em 22 de fevereiro de 1848, desencadeou a revolução.", [], [ph("Banquetes", "Banquete reformista, gravura (1847).")], "event"),
+    p("insurreicao-palermo", "Insurreição de Palermo (1848)", ["insurreição de Palermo"], "Revolta siciliana de 12 de janeiro de 1848 contra os Bourbon de Nápoles, a primeira das revoluções de 1848.", [], [ph("Palermo 1848", "Barricadas em Palermo, gravura (1848).")], "event"),
   ];
 }
 
 export const HOBSBAWM_CARDS: Record<string, (MythCard | NomenclatureCard)[]> = {
   "ic-rumo-1848-hobsbawm": [
+    { kind: "nomenclature", wrong: "Eleitorado de 176 mil em 1831", right: "Cerca de 166–170 mil", why: "A lei de 1831 reduziu o censo eleitoral e deu cerca de 166 mil eleitores; em 1846 eram 241 mil." },
+    { kind: "nomenclature", wrong: "Flanders", right: "Flandres", why: "Forma portuguesa do nome da região belga, mantida em inglês na tradução." },
     { kind: "nomenclature", wrong: "Iturbide (Agostinho I), de 1822 a 1833", right: "De 1822 a 1823", why: "Iturbide reinou só dez meses: abdicou em março de 1823 e foi fuzilado em 1824." },
     { kind: "nomenclature", wrong: "Escravidão abolida nas colônias francesas e espanholas durante e depois da Revolução", right: "França: 1794, restaurada em 1802 e abolida de vez em 1848; Espanha: Porto Rico 1873 e Cuba 1886", why: "Napoleão restabeleceu a escravidão; a Espanha manteve escravidão em Cuba até 1886." },
     { kind: "nomenclature", wrong: "Professor Wheastone", right: "Charles Wheatstone", why: "Erro de grafia do nome do físico inglês." },
