@@ -11,12 +11,14 @@ import micenas from "@/assets/c1-micenas.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import cap2 from "@/assets/bg-cap2.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
+import { CARDOSO_POLITICA_RELIGIAO, CARDOSO_MESOPOTAMIA } from "@/data/cardoso-oriente";
 
 /** Idade Antiga: estudo completo (Capítulo 2 da leitura). */
 export const ANTIGA_SOURCES: StudySources = {
   pinsky: { book: "As Primeiras Civilizações", author: "Jaime Pinsky" },
   kramer: { book: "A História Começa na Suméria", author: "Samuel Noah Kramer" },
   cardoso: { book: "O Egito Antigo", author: "Ciro Flamarion Cardoso" },
+  cardosoOriente: { book: "Antiguidade Oriental: Política e Religião", author: "Ciro Flamarion Cardoso" },
   shaw: { book: "Egito Antigo: Uma Breve Introdução", author: "Ian Shaw" },
   finkelstein: { book: "A Bíblia Desenterrada", author: "Israel Finkelstein e Neil Asher Silberman" },
   vernant: { book: "As Origens do Pensamento Grego", author: "Jean-Pierre Vernant" },
@@ -49,6 +51,9 @@ export const ANTIGA_TOPICS: StudyTopic[] = [
       { h: "Modo de produção asiático", p: "Conceito proposto por Karl Marx para sociedades em que o Estado, personificado num rei divinizado, era o grande dono das terras e controlava as obras de irrigação. As comunidades camponesas pagavam tributos em produtos e trabalho (servidão coletiva) e uma burocracia de sacerdotes e escribas administrava os excedentes. Os historiadores discutem até que ponto o modelo se aplica, mas ele ajuda a entender o peso do Estado nessas civilizações." },
     ],
     ["A escrita nasceu para fazer contas e controlar impostos.", "Champollion decifrou os hieróglifos em 1822.", "O controle da água deu enorme poder aos governantes.", "Também é chamada de 'civilizações hidráulicas'."], ["pinsky", "kramer", "anderson"]),
+
+  CARDOSO_POLITICA_RELIGIAO,
+  CARDOSO_MESOPOTAMIA,
 
   t("ia-mesopotamia-povos", "Mesopotâmia", "Mesopotâmia: os Povos entre Rios", "c. 3500–539 a.C.", babilonia, red,
     "Mesopotâmia significa 'terra entre rios' (Tigre e Eufrates, no atual Iraque). Planície aberta e sem defesas naturais, foi dominada por uma sucessão de povos.",
