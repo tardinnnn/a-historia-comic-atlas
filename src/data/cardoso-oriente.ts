@@ -53,7 +53,7 @@ export const CARDOSO_POLITICA_RELIGIAO: StudyTopic = {
     "c. 1267–1237 a.C.: reinado do hitita Hattusili III e da rainha Puduhepa.",
     "c. 1200 a.C.: começa a Idade do Ferro na Ásia Ocidental; caem o reino hitita e muitos palácios.",
     "334 a.C.: Alexandre, o Grande, invade o Império Persa e encerra o período.",
-    "1975: decifração dos arquivos de Ebla, no norte da Síria.",
+    "1974–1975: descoberta dos arquivos de tabuletas de Ebla, no norte da Síria.",
     "2018: incêndio do Museu Nacional destrói a maior coleção egípcia da América Latina.",
   ],
   sources: ["cardosoOriente"],
