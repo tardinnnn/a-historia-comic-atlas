@@ -6,6 +6,7 @@ import b1945 from "@/assets/bg-1945.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
 import { withRibeiro } from "@/data/chapter-brasil-ribeiro";
+import { withRepublicaDidatico } from "@/data/didatico-imperialismo-republica";
 
 /** História do Brasil: estudo completo (Capítulo 6 da leitura). */
 export const BRASIL_SOURCES: StudySources = {
@@ -27,6 +28,8 @@ export const BRASIL_SOURCES: StudySources = {
   napolitano: { book: "1964: História do Regime Militar Brasileiro", author: "Marcos Napolitano" },
   nobre: { book: "Imobilismo em Movimento", author: "Marcos Nobre" },
   ribeiro: { book: "História do Brasil (Biblioteca Básica Brasileira)", author: "João Ribeiro" },
+  sevcenko: { book: "Literatura como Missão", author: "Nicolau Sevcenko" },
+  limabarreto: { book: "Vida Urbana (crônicas)", author: "Lima Barreto" },
 };
 
 const fx = { smoke: 6, fog: true, dust: 20 };
@@ -183,4 +186,4 @@ const BASE_TOPICS: StudyTopic[] = [
     ],
     ["Constituição de 1988: a mais duradoura da República.", "Plano Real: julho de 1994.", "Dois impeachments: Collor (1992) e Dilma (2016).", "8 de janeiro de 2023: ataque aos Três Poderes."], ["schwarcz", "carvalho", "nobre"]),
 ];
-export const BRASIL_TOPICS: StudyTopic[] = withRibeiro(BASE_TOPICS);
+export const BRASIL_TOPICS: StudyTopic[] = withRepublicaDidatico(withRibeiro(BASE_TOPICS));

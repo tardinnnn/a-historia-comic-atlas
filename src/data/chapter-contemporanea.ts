@@ -7,6 +7,7 @@ import b1943 from "@/assets/bg-1943.jpg";
 import b1945 from "@/assets/bg-1945.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
+import { withImperialismoDidatico } from "@/data/didatico-imperialismo-republica";
 import { mergeBurnsRev, REV_CONTEMP_AFTER, REV_CONTEMP_EXTRA } from "@/data/burns-revolucoes";
 import { HOBS_MUNDO_1780, HOBS_REV_INDUSTRIAL, HOBS_REV_FRANCESA, HOBS_REV_FRANCESA_CURSO, HOBS_GUERRA, HOBS_PAZ, HOBS_REVOLUCOES, HOBS_NACIONALISMO, HOBS_TERRA, HOBS_MUNDO_INDUSTRIAL, HOBS_CARREIRA, HOBS_POBRES, HOBS_RELIGIAO, HOBS_IDEOLOGIA, HOBS_ARTES, HOBS_CIENCIA, HOBS_CONCLUSAO } from "@/data/hobsbawm-revolucoes";
 
@@ -31,6 +32,10 @@ export const CONTEMP_SOURCES: StudySources = {
   santos: { book: "Por uma Outra Globalização", author: "Milton Santos" },
   burns: { book: "História da Civilização Ocidental", author: "Edward McNall Burns" },
   schwab: { book: "A Quarta Revolução Industrial", author: "Klaus Schwab" },
+  achebe: { book: "A Educação de uma Criança sob o Protetorado Britânico", author: "Chinua Achebe" },
+  oliva: { book: "Os Africanos entre Representações (artigo)", author: "Anderson Ribeiro Oliva" },
+  sakurai: { book: "Os Japoneses", author: "Célia Sakurai" },
+  hernandez: { book: "Movimentos de Resistência na África (artigo)", author: "Leila Leite Hernandez" },
 };
 
 const fx = { smoke: 10, fog: false, dust: 25 };
@@ -270,4 +275,4 @@ const BASE_TOPICS: StudyTopic[] = [
     ["Lehman Brothers quebrou em 2008.", "Acordo de Paris: 2015.", "Uberização = trabalho por aplicativo sem direitos.", "Mais de 100 milhões de deslocados forçados."], ["schwab", "santos"]),
 ];
 
-export const CONTEMP_TOPICS: StudyTopic[] = mergeBurnsRev(BASE_TOPICS, REV_CONTEMP_AFTER, REV_CONTEMP_EXTRA);
+export const CONTEMP_TOPICS: StudyTopic[] = withImperialismoDidatico(mergeBurnsRev(BASE_TOPICS, REV_CONTEMP_AFTER, REV_CONTEMP_EXTRA));
