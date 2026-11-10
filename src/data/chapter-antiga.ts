@@ -11,7 +11,7 @@ import micenas from "@/assets/c1-micenas.jpg";
 import americas from "@/assets/c1-americas.jpg";
 import cap2 from "@/assets/bg-cap2.jpg";
 import type { StudySources, StudyTopic } from "@/data/chapter-types";
-import { CARDOSO_POLITICA_RELIGIAO, CARDOSO_MESOPOTAMIA, CARDOSO_EGITO, CARDOSO_ANATOLIA } from "@/data/cardoso-oriente";
+import { CARDOSO_POLITICA_RELIGIAO, CARDOSO_MESOPOTAMIA, CARDOSO_EGITO, CARDOSO_ANATOLIA, CARDOSO_ISRAEL } from "@/data/cardoso-oriente";
 
 /** Idade Antiga: estudo completo (Capítulo 2 da leitura). */
 export const ANTIGA_SOURCES: StudySources = {
@@ -56,6 +56,7 @@ export const ANTIGA_TOPICS: StudyTopic[] = [
   CARDOSO_MESOPOTAMIA,
   CARDOSO_EGITO,
   CARDOSO_ANATOLIA,
+  CARDOSO_ISRAEL,
 
   t("ia-mesopotamia-povos", "Mesopotâmia", "Mesopotâmia: os Povos entre Rios", "c. 3500–539 a.C.", babilonia, red,
     "Mesopotâmia significa 'terra entre rios' (Tigre e Eufrates, no atual Iraque). Planície aberta e sem defesas naturais, foi dominada por uma sucessão de povos.",
